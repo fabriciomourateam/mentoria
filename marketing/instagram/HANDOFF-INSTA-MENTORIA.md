@@ -1,0 +1,76 @@
+# Instagram da Mentoria — handoff completo (atualizado 02/12/2026)
+
+Documento de passagem para o chat responsável SÓ pelo Instagram da mentoria (@fabriciomoura.mentoria).
+Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, decisão do Fabricio, mudança de estilo).
+
+## 1. Conta, público e objetivo
+
+- Conta: **@fabriciomoura.mentoria** — nome "Fabricio Moura | Mentoria Fitness", ~14,4k seguidores.
+- A conta principal **@fabriciomourateam** (consultoria) é OUTRA: posta pelo mLabs, separada. **Não mexer nela.**
+- Público: treinador e nutricionista que **já atende** e quer escalar a consultoria online.
+- Objetivo do conteúdo: educação e audiência (estrutura de uma boa consultoria online, mentalidade de empresário).
+  Os carrosséis educativos NÃO vendem a mentoria no corpo; o CTA padrão vai no final/legenda.
+- Produto: Mentoria 12 meses, **Método C.E.O.** (Clareza, Estrutura, Operação). Venda por call com closer (Guilherme).
+  Preço normal R$ 12.000 (12x 1.200); oferta na call R$ 8.000 Pix ou 12x R$ 800; garantia incondicional de 7 dias.
+
+## 2. Regras de conteúdo (obrigatórias)
+
+- Tratar por **"você"** (nunca "tu"/"teu"). **Sem travessão** (—). **Sem a estrutura "não é X, é Y"**.
+- Falar **"aluno"**, não "paciente".
+- Sem promessa de faturamento pro seguidor ("você vai faturar X"). O Fabricio se preocupa com os alunos da consultoria
+  vendo faturamento: evitar números de renda; prova de autoridade OK com moderação (+2 mil transformações, +200 alunos ativos).
+- Nome sempre **"Fabricio"** (sem acento). Nunca citar mentorias de terceiros mapeadas (NSF, Córtex etc.).
+- CTA padrão: "Comenta MENTORIA que eu te chamo pra uma avaliação gratuita do seu cenário. Ou toca no link da bio."
+  Hashtags: #consultoriaonline #nutricionista #personaltrainer #mentoria #empreendedorismodigital
+- **Antes de publicar, SEMPRE mostrar slides + legenda pro Fabricio aprovar.** Nada vai pro ar sem ok dele.
+- Fatos da história dele que você não sabe: perguntar, não inventar.
+
+## 3. Estilo visual aprovado ("glassflow")
+
+- Gerador: `marketing/instagram/business/gen.py` + conteúdo em `posts.py` (dict POSTS: caption + 8 slides).
+  Markup: `**negrito**`, `[[laranja]]`. Tipos de slide: cover, stmt, red (bloco laranja), dark (bloco creme), final.
+  Campos opcionais: photo, phstyle (CSS extra da foto da capa), nw, hs/bs/bigs (tamanhos).
+- Gerar: `cd marketing/instagram/business && python3 gen.py glassflow <slug>` → `<slug>-glassflow/index.html`
+  (panorama 8640×1350 = 8 slides 1080×1350). Render: script Playwright que espera `document.body.dataset.ready==='1'`
+  e recorta `slide-0N.png` + `pano.png` (ver commits anteriores; é ~10 linhas de node com `chromium.launch()`).
+- Visual: fundo escuro âmbar, vidro (glass), títulos **Anton em CAIXA ALTA**, destaque em gradiente laranja,
+  slides **emendados** (painel contínuo ao arrastar), linha/gráfico contínuo atravessando os 8 slides com legendas
+  por tema (`FLOWTXT` no gen.py: título, antes, depois, fim, 4 marcos), slide 4 em **bloco laranja** e slide 6 em
+  **bloco creme**, com **cortes retos** na borda da página e um fio de luz suave na divisão.
+- Capa: foto do Fabricio com escurecimento **em tom PRETO** (não alaranjado), um pouco clara (decisão 25/11).
+- Fotos em `business/fotos/` (palco-tijolo, retrato, palco-microfone, trofeus-edit = placas com valores BORRADOS e
+  pele suavizada; `retouch-trofeus.py` refaz o tratamento). As originais em alta ele mandou no chat; peça mais se precisar.
+  Não usar foto com logo de terceiros (ex.: painel "Mansão Chronos").
+
+## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
+
+- Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
+  JSON `{ images: [base64 JPEG ×8], caption, scheduledFor: "2026-12-05T19:00:00-03:00" }`. Converter PNG→JPEG antes.
+- Publicar o que venceu: `POST https://vira-los.fly.dev/api/ig-accounts/run-due` (acorda a máquina Fly, publica,
+  ela dorme sozinha). Listar: `GET /api/ig-accounts/schedules`. Cancelar: `DELETE /api/ig-accounts/schedules/<id>`.
+- **NUNCA usar `/api/instagram/*` nem `/api/platforms`** (são da conta principal).
+- Rotina: horário padrão **19h BRT**; agendar um lembrete (send_later) para 19h01 que roda run-due, confere
+  `status: done` + `mediaId` e avisa o Fabricio. Desde 25/11 o ViralOS repete sozinho quando a Meta dá erro 9007.
+  Para trocar um post na fila: agenda o novo e depois DELETE no antigo (só se pending).
+
+## 5. O que já foi publicado (série "estrutura de uma boa consultoria online")
+
+| Dia | Post | Status |
+|---|---|---|
+| 19/11 | post de apresentação da mentoria | publicado |
+| 20–23/11 | c01 estrutura, c02 hora, c03 agenda cheia, c04 hora real | publicados (c01–c04 ainda no estilo antigo claro/escuro) |
+| 24/11 | c05 semana 1 (glassflow) | publicado |
+| 25/11 | c06 renovação | publicado (2ª tentativa, 19h06 — 1ª falhou com erro 9007; pedir pro Fabricio checar duplicado) |
+| 26/11 | c07 os 4 números | publicado |
+| 27/11 | c08 bastidor das placas (autoridade + chama pra mentoria) | publicado |
+
+Fila vazia desde 27/11. Próximos temas a propor (ainda não feitos): preço/ticket, retenção/jornada, conversão no
+WhatsApp/call, captação por indicação, finanças (pró-labore, preço mínimo), rotina do dono; alternar educativo e
+bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
+
+## 6. Outros materiais da mentoria (contexto, não são deste chat)
+
+- Deck do closer no Canva "MENTORIA - APRESENTAÇÃO DE VENDA (CLOSER)" (design DAHbXnHymS8), 21 slides, Método C.E.O.
+- `marketing/apresentacao-comercial/` (deck 15 slides + `resumo-guilherme.md`).
+- Bio sugerida sem promessa de renda (ex.: "+200 alunos ativos no meu time"); handle @fabriciomoura.mentoria.
+- Prospecção ativa por DM: a API da Meta não manda DM fria (só resposta em 24h ou 1 resposta privada a comentário).
