@@ -19,57 +19,80 @@ ICON = {
 # Markup: **negrito**, [[laranja]]. Tipos: hero (título grande + texto), list (título + itens), cta.
 D = [
   ("SOBRE", "sobre", [
-    dict(k="hero", photo="policial.jpg", lab="Quem fala com você", h="Eu era [[policial militar]]",
-         b="Trabalho estável, salário certo. E uma consultoria online que eu tocava nas horas vagas."),
-    dict(k="hero", lab="A virada", h="Parei de vender [[hora]]",
-         b="Organizei a consultoria como empresa: programa, processo, números e time. Foi isso que mudou o jogo."),
-    dict(k="hero", photo="palco-tijolo.jpg", lab="Hoje", h="[[+200]] alunos ativos no meu time",
-         b="Mais de **2 mil transformações** acompanhadas na consultoria online."),
-    dict(k="hero", lab="Por que a mentoria", h="Te entregar o [[processo]]",
-         b="Pra você, treinador ou nutricionista que já atende, montar a mesma estrutura sem precisar trabalhar mais horas."),
+    dict(k="hero", photo="policial.jpg", lab="Antes de tudo", h="Eu era [[policial militar]]",
+         b="Farda, escala e salário certo todo mês. **O tipo de estabilidade que muita gente passa a vida tentando conquistar.**"),
+    dict(k="hero", lab="Em paralelo", h="Eu tinha uma [[consultoria online]]",
+         b="Atendia nas horas vagas, entre um plantão e outro. **Era ali que eu queria crescer.**"),
+    dict(k="hero", lab="O problema", h="Bati no [[teto]]",
+         b="Mais aluno era mais hora. A agenda enchia e o negócio não andava junto. **Eu era o gargalo da minha própria consultoria.**"),
+    dict(k="hero", lab="A virada", h="Mudei a [[forma de vender]]",
+         b="Saí da consulta avulsa e passei a vender acompanhamento. **Processo na entrada, na entrega e na renovação.** Aplicado todo dia, sem pular etapa."),
+    dict(k="hero", lab="O que aconteceu", h="Em [[15 dias]] o jogo virou",
+         b="O resultado apareceu já nas primeiras semanas. Depois veio o time, os números olhados toda semana e eu **saindo do operacional.**"),
+    dict(k="hero", photo="palco-tijolo.jpg", lab="Hoje", h="[[+200]] alunos ativos",
+         b="Mais de **2 mil transformações** na consultoria online. Com time, processo e sem eu precisar estar em todo atendimento."),
+    dict(k="cta", photo="trofeus-edit.jpg", lab="Agora é a sua vez", h="Eu te entrego o [[caminho]]",
+         b="Pra você que já atende e quer crescer sem viver na agenda. **Me manda no direct:**"),
   ]),
   ("MÉTODO", "metodo", [
-    dict(k="hero", lab="Método C.E.O.", h="[[C]]lareza<br>[[E]]strutura<br>[[O]]peração",
-         b="12 meses, em três etapas, pra sua consultoria crescer de forma previsível."),
-    dict(k="list", lab="C · Clareza do cenário", h="Onde você [[está]]",
-         items=["Raio-X completo do negócio", "Ticket, renovação e conversão", "De onde vem cada aluno", "Seu gargalo número 1", "Plano de 90 dias"]),
-    dict(k="list", lab="E · Estrutura do negócio", h="O que você [[vende]]",
-         items=["Consulta avulsa vira programa de 3, 6 ou 12 meses", "Preço calculado com margem", "Jornada do aluno e renovação", "Script de WhatsApp e call", "Objeções e follow-up"]),
-    dict(k="list", lab="O · Operação escalável", h="Como você [[cresce]]",
-         items=["Captação: conteúdo, indicação e tráfego", "Indicadores semanais", "Pró-labore, preço mínimo e DRE", "O que delegar e como", "Acompanhamento mensal ao vivo"]),
-  ]),
-  ("PRA QUEM", "praquem", [
-    dict(k="list", lab="A mentoria é pra você se", h="Você já [[atende]]", ok=True,
-         items=["Já atende e entrega resultado", "Quer parar de vender a sua hora", "Quer depender menos de indicação", "Quer crescer sem aumentar a agenda"]),
-    dict(k="list", lab="Ainda não é o momento se", h="Fica pra [[depois]]", no=True,
-         items=["Você procura fórmula mágica", "Ainda não atende nenhum aluno", "Não quer mudar o modelo do negócio"]),
+    dict(k="hero", lab="Imagina", h="Sua consultoria rodando [[sem depender de você]]",
+         b="Aluno novo entrando toda semana. Renovação planejada. **Números na mão e o seu tempo de volta.**"),
+    dict(k="ab", lab="O que muda", h="Antes e [[depois]]", items=[
+        ("Agenda cheia e caixa apertado", "Programa com preço calculado e margem"),
+        ("Depender de indicação", "Captação com conteúdo, indicação e tráfego"),
+        ("Aluno que some no 2º mês", "Jornada e renovação planejadas"),
+        ("Decidir no achismo", "Indicadores toda semana"),
+        ("Você fazendo tudo", "Processos que você delega")]),
+    dict(k="hero", lab="O caminho", h="Método<br>[[C.E.O.]]",
+         b="**Clareza** do cenário. **Estrutura** do negócio. **Operação** escalável. A mesma ordem que eu segui pra sair do teto."),
+    dict(k="val", lab="C · Clareza", h="Pare de [[adivinhar]]", items=[
+        ("Raio-X completo", "Ticket, renovação e conversão do seu negócio na mesa"),
+        ("Origem de cada aluno", "Você descobre o que realmente traz gente"),
+        ("Gargalo número 1", "Onde mexer primeiro pra ter mais resultado"),
+        ("Plano de 90 dias", "O que fazer e em que ordem")]),
+    dict(k="val", lab="E · Estrutura", h="Cada aluno [[vale mais]]", items=[
+        ("Programa de 3, 6 ou 12 meses", "No lugar da consulta avulsa"),
+        ("Preço calculado", "Com margem, sem chute"),
+        ("Jornada do aluno", "Renovação pensada desde o primeiro dia"),
+        ("Script de WhatsApp e call", "Com quebra de objeções e follow-up")]),
+    dict(k="val", lab="O · Operação", h="Cresça [[sem mais horas]]", items=[
+        ("Captação previsível", "Conteúdo, indicação e tráfego"),
+        ("Indicadores semanais", "Você sabe o que está funcionando"),
+        ("Pró-labore, preço mínimo e DRE", "O seu dinheiro separado do da empresa"),
+        ("O que delegar e como", "Pra você sair do operacional")]),
+    dict(k="cta", lab="Quer isso no seu negócio?", h="Bora montar o [[seu]]",
+         b="Me manda **MENTORIA** no direct que eu te chamo pra uma avaliação gratuita do seu cenário."),
   ]),
   ("COMO FUNCIONA", "funciona", [
-    dict(k="list", lab="O que você recebe", h="[[12 meses]] comigo",
-         items=["Diagnóstico individual escrito por mim", "Plano de 90 dias personalizado", "Plataforma com o método completo", "Ferramentas que calculam sozinhas", "Scripts de WhatsApp e de call", "12 calls ao vivo em grupo, gravadas"]),
-    dict(k="list", lab="E mais", h="Você não fica [[sozinho]]",
-         items=["Revisão das suas entregas", "Check-in semanal dos seus números", "Grupo da turma", "Modelos de oferta e precificação", "Planilha de indicadores e DRE"]),
-    dict(k="steps", lab="A jornada", h="Como a coisa [[anda]]",
-         items=[("Meses 1 a 3", "Diagnóstico, programas de acompanhamento e entrada do aluno organizada"),
-                ("Meses 4 a 6", "Script e follow-up rodando, renovação planejada e números na mão"),
-                ("Até 12 meses", "Aluno novo toda semana e um negócio previsível, sem mais horas")]),
+    dict(k="list", lab="É pra você se", h="Você já [[atende]]", ok=True,
+         items=["Já atende e entrega resultado pro aluno", "Sente que mais aluno virou mais hora", "Quer depender menos de indicação",
+                "Quer crescer sem aumentar a agenda"],
+         b="**Ainda não é o momento** se você não atende nenhum aluno ou procura fórmula mágica."),
+    dict(k="val", lab="Começa por você", h="Diagnóstico [[individual]]", items=[
+        ("Eu leio os seus números", "Faturamento, ticket, renovação, conversão e origem dos alunos"),
+        ("Diagnóstico escrito por mim", "Onde está o seu gargalo e o que ele está te custando"),
+        ("Plano de 90 dias", "Personalizado, com o que fazer em cada semana")]),
+    dict(k="val", lab="Ferramentas prontas", h="Elas [[calculam]] por você", items=[
+        ("Calculadora de preço", "Quanto cobrar pra ter margem de verdade"),
+        ("LTV e ponto de equilíbrio", "Quanto vale cada aluno e quanto você precisa vender"),
+        ("Funil e tráfego", "Quantos contatos viram aluno e quanto investir"),
+        ("Planilha de indicadores e DRE", "A saúde do negócio numa tela só")]),
+    dict(k="val", lab="Pronto pra usar", h="Copia e [[aplica]]", items=[
+        ("Scripts de WhatsApp", "Do primeiro contato ao fechamento"),
+        ("Roteiro de call de avaliação", "Com as objeções mais comuns e como responder"),
+        ("Modelos de oferta e precificação", "Programas montados pra você adaptar"),
+        ("Follow-up e renovação", "Mensagens pra cada momento da jornada")]),
+    dict(k="val", lab="Acompanhamento", h="Você não fica [[sozinho]]", items=[
+        ("Calls ao vivo em grupo", "Todo mês comigo, e ficam gravadas"),
+        ("Revisão das suas entregas", "Eu olho sua oferta, seu script e seu plano"),
+        ("Check-in semanal", "Seus números com gráfico, semana a semana"),
+        ("Grupo da turma", "Troca com quem está no mesmo caminho")]),
     dict(k="steps", lab="Depois da avaliação", h="Seus [[primeiros]] passos",
          items=[("01", "Confirma sua vaga"), ("02", "Recebe acesso à plataforma e ao grupo"),
                 ("03", "Preenche o diagnóstico com os números do seu negócio"),
-                ("04", "Recebe o diagnóstico e o plano de 90 dias"), ("05", "Executa com check-in semanal e call mensal")]),
-  ]),
-  ("DÚVIDAS", "duvidas", [
-    dict(k="qa", lab="Dúvidas frequentes", items=[
-        ("Serve pra personal e pra nutricionista?", "Sim. Pra quem já atende online ou presencial e quer estruturar a consultoria."),
-        ("Quanto tempo dura?", "12 meses de acompanhamento, com call ao vivo em grupo todo mês (fica gravada)."),
-    ]),
-    dict(k="qa", lab="Dúvidas frequentes", items=[
-        ("E se eu entrar e ver que não é pra mim?", "Você tem **garantia incondicional de 7 dias**."),
-        ("Quanto custa?", "O investimento eu apresento na avaliação, depois de entender o seu cenário."),
-    ]),
-  ]),
-  ("AVALIAÇÃO", "avaliacao", [
-    dict(k="cta", lab="Avaliação gratuita", h="Bora olhar o seu [[cenário]]?",
+                ("04", "Recebe o diagnóstico e o plano de 90 dias"), ("05", "Executa com check-in semanal e call mensal")],
+         b="E você entra com **garantia incondicional de 7 dias.**"),
+    dict(k="cta", lab="Avaliação gratuita", h="Vamos olhar o seu [[cenário]]?",
          b="Me manda **MENTORIA** no direct que eu te chamo pra uma avaliação gratuita do seu negócio."),
   ]),
 ]
@@ -88,7 +111,8 @@ body{background:#222;font-family:Inter,sans-serif;color:#F6EEE6;display:flex;fle
 .chrome .brand{display:flex;align-items:center;gap:16px}
 .chrome .brand b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em;width:48px;height:48px;border-radius:50%%;display:grid;place-items:center;background:linear-gradient(135deg,#FFC15A,#FF7A1A);color:#120c07;box-shadow:0 0 24px rgba(255,138,42,.6)}
 .body{left:90px;right:90px;top:330px;bottom:330px;display:flex;flex-direction:column;justify-content:center;gap:40px}
-.has-photo .body{top:900px;justify-content:flex-start}
+.has-photo .body{top:860px;justify-content:flex-start}
+.has-photo .cta{font-size:80px;padding:30px}
 .lab{display:flex;align-items:center;gap:16px;font-family:"Space Mono",monospace;font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFB050}
 .lab::before{content:"";width:40px;height:3px;background:currentColor;border-radius:3px}
 .H{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:150px;line-height:1.06;letter-spacing:.005em;color:#F6EEE6}
@@ -107,6 +131,13 @@ body{background:#222;font-family:Inter,sans-serif;color:#F6EEE6;display:flex;fle
 .qa{padding:40px 44px;display:flex;flex-direction:column;gap:18px}
 .qa .q{font-family:Anton,sans-serif;text-transform:uppercase;font-size:68px;line-height:1.08}
 .qa .a{font-size:46px;line-height:1.3;font-weight:500;color:rgba(246,238,230,.86)} .qa .a b{color:#fff;font-weight:800}
+.vl{display:flex;flex-direction:column;gap:6px;padding:26px 34px}
+.vl .t{font-size:46px;line-height:1.15;font-weight:800;color:#fff;letter-spacing:-.01em}
+.vl .d{font-size:36px;line-height:1.3;font-weight:500;color:rgba(246,238,230,.72)}
+.abr{display:flex;flex-direction:column;gap:6px;padding:22px 32px}
+.abr .x{font-size:34px;font-weight:600;color:rgba(246,238,230,.5);text-decoration:line-through;text-decoration-thickness:2px}
+.abr .ok{font-size:42px;font-weight:800;color:#fff;line-height:1.2} .abr .ok::before{content:"→ ";color:#FFB050}
+.B.sm{font-size:44px}
 .cta{padding:44px;text-align:center;font-family:Anton,sans-serif;font-size:96px;text-transform:uppercase;background:linear-gradient(180deg,rgba(255,150,60,.25),rgba(255,120,30,.08));border-color:rgba(255,180,100,.6)}
 .foot{bottom:230px;left:90px;right:90px;display:flex;gap:10px}
 .foot i{flex:1;height:5px;border-radius:5px;background:rgba(246,238,230,.15)} .foot i.on{background:linear-gradient(90deg,#FF7A1A,#FFC15A);box-shadow:0 0 10px rgba(255,138,42,.7)}
@@ -152,6 +183,14 @@ def screen(s, i, n):
         body.append(f'<div class="H">{md(s["h"])}</div>')
     if k in ("hero", "cta") and s.get("b"):
         body.append(f'<div class="B">{md(s["b"])}</div>')
+    if k == "val":
+        body.append('<div class="items">' + "".join(
+            f'<div class="vl glass"><span class="t">{md(t)}</span><span class="d">{md(d)}</span></div>'
+            for t, d in s["items"]) + "</div>")
+    if k == "ab":
+        body.append('<div class="items">' + "".join(
+            f'<div class="abr glass"><span class="x">{md(x)}</span><span class="ok">{md(o)}</span></div>'
+            for x, o in s["items"]) + "</div>")
     if k == "list":
         sym = "✕" if s.get("no") else "✓" if s.get("ok") else None
         its = "".join(f'<div class="it glass"><i>{sym or j}</i><span>{md(t)}</span></div>'
@@ -165,6 +204,8 @@ def screen(s, i, n):
         body.append('<div class="items">' + "".join(
             f'<div class="qa glass"><span class="q">{md(q)}</span><span class="a">{md(a)}</span></div>'
             for q, a in s["items"]) + "</div>")
+    if k in ("list", "steps") and s.get("b"):
+        body.append(f'<div class="B sm">{md(s["b"])}</div>')
     if k == "cta":
         body.append('<div class="cta glass"><span class="r">MENTORIA</span></div>')
     out.append(f'<div class="body">{"".join(body)}</div>')
