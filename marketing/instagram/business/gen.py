@@ -359,6 +359,52 @@ def slide(i, sl):
     return "\n".join(out)
 
 
+HYB = sys.argv[1:2] == ["hybrid"]
+HYB_CSS = """
+:root{--paper:#F6EEE6;--ink:#0d0a08;--mute:rgba(246,238,230,.5)}
+#pano{background:linear-gradient(180deg,#0b0907,#130c07)}
+.s{background:radial-gradient(75% 40% at 88% 104%,rgba(255,138,42,.34),transparent 65%),radial-gradient(50% 30% at -5% 0%,rgba(255,170,90,.06),transparent 60%),linear-gradient(180deg,#0d0a08,#150d07);color:#F6EEE6}
+.s::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.s>*{z-index:1}
+.chrome,.foot{color:rgba(246,238,230,.45)}
+.B{color:rgba(246,238,230,.84)} .B b{color:#fff}
+.r{background:linear-gradient(90deg,#FF7A1A,#FFC15A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,138,42,.35))}
+.lab{color:#FFB050!important}
+.foot .go{color:#FFB050}
+.ck i{background:linear-gradient(90deg,#FF7A1A,#FFC15A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr{border-top:2px solid rgba(255,180,100,.35)} .tr .x{color:rgba(246,238,230,.45)} .tr .ok::before{color:#FFB050}
+.s.red{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%);color:#140c06}
+.red .B,.red .B b,.red .H,.red .lab{color:#140c06!important} .red .chrome,.red .foot,.red .foot .go{color:rgba(20,12,6,.6)}
+.red .r{background:none;-webkit-text-fill-color:#fff;color:#fff;filter:none}
+.s.dark{background:radial-gradient(80% 60% at 100% 100%,rgba(255,170,90,.28),transparent 60%),linear-gradient(170deg,#FBF6EF,#EFE6DA);color:#17110c}
+.dark .H,.dark .B,.dark .B b{color:#17110c!important} .dark .B{opacity:.85} .dark .chrome,.dark .foot{color:rgba(23,17,12,.5)}
+.dark .r{background:linear-gradient(90deg,#E5520F,#F28A2A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.dark .lab{color:#D9530F!important}
+.box{background:linear-gradient(180deg,rgba(255,150,60,.20),rgba(255,120,30,.06));border:1.5px solid rgba(255,180,100,.55);border-radius:22px;box-shadow:0 0 50px rgba(255,138,42,.18)}
+.box .lab{color:rgba(246,238,230,.6)!important}
+"""
+
+
+def thread_hyb(red_idx):
+    y = LINE_Y
+    x_end = 7 * 1080 + 860
+    d = f"M40,{y} L{x_end},{y} L{x_end},{y+40}"
+    rx = (red_idx - 1) * 1080
+    return f"""<svg id="thread" width="8640" height="1350" viewBox="0 0 8640 1350">
+  <defs><clipPath id="cr"><rect x="{rx}" y="0" width="1080" height="1350"/></clipPath>
+  <clipPath id="ncr"><rect x="0" y="0" width="{rx}" height="1350"/><rect x="{rx+1080}" y="0" width="8640" height="1350"/></clipPath>
+  <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8640" y2="0"><stop offset="0" stop-color="#FF6A14"/><stop offset=".5" stop-color="#FF9A3A"/><stop offset="1" stop-color="#FFC15A"/></linearGradient>
+  <filter id="gw" x="-2%" y="-200%" width="104%" height="500%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+  <g fill="none" stroke-linejoin="miter" clip-path="url(#ncr)">
+    <path d="{d}" stroke="url(#lg)" stroke-width="40" opacity=".5" filter="url(#gw)"/>
+    <path d="{d}" stroke="url(#lg)" stroke-width="18"/>
+  </g>
+  <path d="{d}" fill="none" stroke="#140c06" stroke-width="18" clip-path="url(#cr)"/>
+  <path d="M{x_end-35},{y+38} L{x_end+35},{y+38} L{x_end},{y+80} Z" fill="#FFC15A" filter="drop-shadow(0 0 12px #FF8A2A)"/>
+</svg>"""
+
+
 def thread(red_idx):
     # Linha contínua na altura LINE_Y; no último slide desce em seta até o "Salva esse post".
     y = LINE_Y
@@ -403,15 +449,15 @@ def build(slug, slides):
     doc = f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>{CSS}{DARK_CSS if DARK else ""}{GLASS_CSS if GLASS else ""}{FLOW_CSS if FLOW else ""}{GF_CSS if GLASS and FLOW else ""}</style></head>
+<style>{CSS}{HYB_CSS if HYB else ""}{DARK_CSS if DARK else ""}{GLASS_CSS if GLASS else ""}{FLOW_CSS if FLOW else ""}{GF_CSS if GLASS and FLOW else ""}</style></head>
 <body><div id="pano">
 {flowph(slides) if FLOW else ""}
 {cblocks(slides) if GLASS and FLOW else ""}
 {body}
 {flow_overlay(slides, slug) if FLOW else ""}
-{"" if DARK else thread(red_idx)}
+{"" if DARK else (thread_hyb(red_idx) if HYB else thread(red_idx))}
 </div>{FIT_JS}</body></html>"""
-    d = os.path.join(HERE, slug + ("-glassflow" if GLASS and FLOW else "-flow" if FLOW else "-glass" if GLASS else "-dark" if DARK else ""))
+    d = os.path.join(HERE, slug + ("-hybrid" if HYB else "") + ("-glassflow" if GLASS and FLOW else "-flow" if FLOW else "-glass" if GLASS else "-dark" if DARK else ""))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(doc)
 
