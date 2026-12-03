@@ -2,7 +2,7 @@
 
 Status (03/12): roteiro aprovado; avatar gerado pelo Fabricio no HeyGen (vídeo 56d0b81e99b24825b2f712f776fd004e, 42,8s,
 "Sua segunda profissão: ser dono"), com pausas de 0,5s entre as frases, voz Professional FMTEAM, expressão Enthusiastic,
-velocidade "A lot faster". Montagem: `r03-tecnico-dono/reel.mp4` (camada `r03-tecnico-dono/montagem.html`), **aguardando aprovação**.
+velocidade "A lot faster". Montagem: `r03-tecnico-dono/reel.mp4` (camada `r03-tecnico-dono/montagem.html`), **aprovado pelo Fabricio em 03/12**.
 Refazer: `node render-montagem.cjs r03-tecnico-dono <avatar.mp4> 15.4 22.8`.
 
 Texto final usado no HeyGen (ajustado por ele, com pausas de 0,5s entre as frases):
