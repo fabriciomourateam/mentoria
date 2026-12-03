@@ -1,0 +1,184 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Camada de telas animadas do reels r02 (nicho), 1080x1920, fundo transparente.
+     Renderizada quadro a quadro por ../render-montagem.cjs e sobreposta ao MP4 do avatar.
+     Cada elemento: data-in / data-out (segundos) e data-a (animação de entrada). Tempos casados com as pausas da fala. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#17110c}
+.e{position:absolute;opacity:0;will-change:transform,opacity}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1}
+.lab{font-family:"Space Mono",monospace;font-size:26px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2601A}
+.full{left:0;top:0;width:1080px;height:1920px}
+.cream{background:radial-gradient(60% 30% at 92% 100%,rgba(255,150,60,.16),transparent 70%),#F7F2EB}
+.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+/* legenda sobre o avatar */
+.cap{left:60px;right:60px;top:1490px;text-align:center}
+.cap>span{display:inline-block;background:#F7F2EB;border-radius:22px;padding:18px 34px 14px;font-size:84px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* chips */
+.chip{font-family:Anton,sans-serif;font-size:66px;text-transform:uppercase;background:#F7F2EB;border-radius:999px;padding:14px 40px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35);white-space:nowrap}
+.chip.o{background:linear-gradient(135deg,#F46A1E,#FF9A3A);color:#fff}
+.strike{overflow:visible}
+.strike path,.harrow path,.circ path{fill:none;stroke:#E8511A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+/* cadeado */
+.lock{left:150px;right:150px;top:170px;background:#F7F2EB;border-radius:30px;padding:34px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.lock .H{font-size:78px}
+.lock svg{width:96px;height:110px;flex:none}
+.badge{right:40px;top:70px;background:#F7F2EB;border-radius:20px;padding:12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:40}
+.badge svg{width:38px;height:44px}
+.badge b{font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.06em}
+/* perfil */
+.prof{left:70px;top:300px;width:940px}
+.ph{display:flex;align-items:center;gap:30px;margin-bottom:34px}
+.ph i{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#F46A1E,#FFC15A);box-shadow:0 0 0 6px #F7F2EB,0 0 0 10px #E9DFD3}
+.ph .n{font-size:44px;font-weight:800}.ph .d{font-size:30px;color:#7a6d62;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:20px;font-family:Anton,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#fff;position:relative;overflow:hidden}
+.t1{background:linear-gradient(150deg,#f6b6c4,#d9768f)}.t2{background:linear-gradient(150deg,#5a6b7d,#273340)}.t3{background:linear-gradient(150deg,#a6d17a,#5b9a3a)}
+.t4{background:linear-gradient(150deg,#d8c3a5,#9c8263)}.t5{background:linear-gradient(150deg,#ffd36b,#f08a24)}.t6{background:linear-gradient(150deg,#8d8d8d,#3b3b3b)}
+.t7{background:linear-gradient(150deg,#7fd6c2,#2f8f7d)}.t8{background:linear-gradient(150deg,#9cb7ff,#4b62c9)}.t9{background:linear-gradient(150deg,#e3a6ff,#8b45b5)}
+.ilus{font-family:"Space Mono",monospace;font-size:20px;color:#9a8b7d;letter-spacing:.06em}
+/* post-its */
+.pi{width:360px;padding:30px 30px 26px;font-family:Caveat,cursive;font-weight:700;font-size:56px;line-height:1;color:#3a2a1c;box-shadow:0 14px 26px rgba(60,30,10,.18)}
+.py{background:#FFE58A}.pp{background:#FFC2A6}.pb{background:#CFE8FF}.pg{background:#D6F2C4}
+.pi small{display:block;font-family:"Space Mono",monospace;font-size:18px;letter-spacing:.08em;opacity:.6;margin-bottom:8px}
+.stamp{left:60px;right:60px;top:430px;text-align:center;transform-origin:50% 50%}
+.stamp span{display:inline-block;font-size:128px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A);padding:20px 40px 12px;border-radius:24px;box-shadow:0 24px 50px rgba(242,88,31,.4);transform:rotate(-4deg)}
+.cnt{right:60px;top:70px;font-family:"Space Mono",monospace;font-size:30px;font-weight:700;background:#17110c;color:#F7F2EB;border-radius:14px;padding:12px 20px}
+/* lista laranja */
+.it{left:90px;display:flex;align-items:center;gap:40px}
+.it i{font-style:normal;width:130px;height:130px;border-radius:50%;background:#140c06;color:#FFB050;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:80px;flex:none}
+.it .H{font-size:150px;color:#140c06}
+/* frase */
+.blank{display:inline-block;width:250px;border-bottom:12px solid #17110c;margin:0 10px;position:relative;height:110px;vertical-align:baseline}
+.blank .q{position:absolute;left:50%;top:-30px;transform:translateX(-50%) rotate(-6deg);font-size:150px}
+/* CTA */
+.cta{left:60px;right:60px;top:1430px;background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:30px;padding:34px 40px 30px;box-shadow:0 24px 50px rgba(0,0,0,.4);color:#fff;text-align:center}
+.cta .H{font-size:96px;white-space:nowrap}
+.cta .s{font-family:Inter;font-weight:700;font-size:36px;margin-top:10px;color:#fff}
+.wipe{left:-400px;top:-200px;width:1900px;height:2400px;background:linear-gradient(90deg,#F2581F,#FF9A3A);transform:skewX(-14deg);z-index:50;opacity:1}
+</style></head><body>
+
+<!-- A · 0 a 5,2s · chips dos públicos -->
+<div class="e chip" style="left:70px;top:150px" data-in="0.9" data-out="5.25" data-a="drop">GESTANTE</div>
+<div class="e chip" style="left:560px;top:180px" data-in="1.7" data-out="5.25" data-a="drop">ATLETA</div>
+<div class="e chip" style="left:140px;top:320px" data-in="2.4" data-out="5.25" data-a="drop">IDOSO</div>
+<div class="e chip o" style="left:470px;top:350px" data-in="3.1" data-out="5.25" data-a="drop">SECAR PRO VERÃO</div>
+<svg class="e strike" style="left:450px;top:340px;width:600px;height:140px" viewBox="0 0 600 140" data-in="4.1" data-out="5.25" data-a="draw" data-d="0.45"><path d="M10,95 C150,60 380,90 590,40"/></svg>
+<div class="e cap" data-in="0.95" data-out="5.25" data-a="up"><span class="H">VOCÊ ATENDE <span class="r">TODO MUNDO?</span></span></div>
+
+<!-- B · 5,3 a 10,6s · teste de 1 frase (loop aberto) -->
+<div class="e lock" data-in="5.4" data-out="10.3" data-a="pop" data-shrink="1">
+  <svg viewBox="0 0 96 110"><path d="M24,50 V34 a24,24 0 0 1 48,0 V50" fill="none" stroke="#17110c" stroke-width="10"/><rect x="6" y="48" width="84" height="60" rx="12" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#F2581F"/><stop offset="1" stop-color="#FF9A3A"/></linearGradient></defs></svg>
+  <div><div class="lab">no final</div><div class="H">TESTE DE <span class="r">1 FRASE</span></div></div>
+</div>
+<div class="e cap" data-in="8.9" data-out="10.6" data-a="pop"><span class="H">GUARDA <span class="r">ISSO!</span></span></div>
+<div class="e badge" data-in="10.3" data-out="30.05" data-a="pop" id="badge">
+  <svg viewBox="0 0 96 110"><path id="shackle" d="M24,50 V34 a24,24 0 0 1 48,0 V50" fill="none" stroke="#17110c" stroke-width="12"/><rect x="6" y="48" width="84" height="60" rx="12" fill="#F2581F"/></svg><b>TESTE DE 1 FRASE</b>
+</div>
+
+<!-- C · 10,7 a 13,6s · legenda -->
+<div class="e cap" data-in="10.75" data-out="11.9" data-a="up"><span class="H" style="font-size:72px">PARECE SEGURO...</span></div>
+<div class="e cap" data-in="11.9" data-out="13.65" data-a="pop"><span class="H">SEU PERFIL FALA<br>COM <span class="r">NINGUÉM</span></span></div>
+
+<!-- D · 13,6 a 18,4s · corte: perfil misturado -->
+<div class="e full cream" data-in="13.6" data-out="18.45" data-a="cut"></div>
+<div class="e prof" data-in="13.6" data-out="18.45" data-a="cut">
+  <div class="ph"><i></i><div><div class="n">@seu.perfil</div><div class="d">Nutri · Personal · Consultoria online</div></div></div>
+  <div class="grid">
+    <div class="e tile t1" style="position:relative" data-in="13.8" data-out="18.45" data-a="pop">Dieta gestante</div>
+    <div class="e tile t2" style="position:relative" data-in="14.05" data-out="18.45" data-a="pop">Treino atleta</div>
+    <div class="e tile t3" style="position:relative" data-in="14.3" data-out="18.45" data-a="pop">Receita fit</div>
+    <div class="e tile t4" style="position:relative" data-in="14.55" data-out="18.45" data-a="pop">Idoso ativo</div>
+    <div class="e tile t5" style="position:relative" data-in="14.8" data-out="18.45" data-a="pop">Secar pro verão</div>
+    <div class="e tile t6" style="position:relative" data-in="15.05" data-out="18.45" data-a="pop">Hipertrofia</div>
+    <div class="e tile t7" style="position:relative" data-in="15.3" data-out="18.45" data-a="pop">Vegano</div>
+    <div class="e tile t8" style="position:relative" data-in="15.55" data-out="18.45" data-a="pop">Corrida 10k</div>
+    <div class="e tile t9" style="position:relative" data-in="15.8" data-out="18.45" data-a="pop">Bariátrica</div>
+  </div>
+  <div class="ilus" style="margin-top:18px">EXEMPLO ILUSTRATIVO</div>
+</div>
+<svg class="e harrow" style="left:620px;top:1390px;width:230px;height:200px" viewBox="0 0 100 100" preserveAspectRatio="none" data-in="16.9" data-out="18.45" data-a="draw"><path d="M90,95 C70,60 40,40 12,8" vector-effect="non-scaling-stroke"/><path d="M8,30 L10,6 L32,12" vector-effect="non-scaling-stroke"/></svg>
+<div class="e hw" style="left:300px;top:1600px;font-size:110px;transform:rotate(-4deg)" data-in="17.0" data-out="18.45" data-a="up">e eu, onde fico?</div>
+
+<!-- E · 18,5 a 24,9s · tela em cima (55%), avatar embaixo -->
+<div class="e cream" style="left:0;top:0;width:1080px;height:1056px;box-shadow:0 10px 30px rgba(0,0,0,.35)" data-in="18.45" data-out="24.95" data-a="cut"></div>
+<div class="e H" style="left:70px;top:90px;font-size:110px" data-in="18.5" data-out="24.95" data-a="up">E TEM <span class="r">MAIS!</span></div>
+<div class="e cnt" data-in="19.5" data-out="24.95" data-a="pop">EXCEÇÕES: <span id="cnt">0</span></div>
+<div class="e pi py" style="left:70px;top:280px;transform:rotate(-5deg)" data-in="19.6" data-out="24.95" data-a="stick"><small>EXCEÇÃO 1</small>protocolo diferente</div>
+<div class="e pi pp" style="left:380px;top:300px;transform:rotate(4deg)" data-in="20.4" data-out="24.95" data-a="stick"><small>EXCEÇÃO 2</small>conversa diferente</div>
+<div class="e pi pb" style="left:670px;top:270px;transform:rotate(-3deg)" data-in="21.3" data-out="24.95" data-a="stick"><small>EXCEÇÃO 3</small>dúvida diferente</div>
+<div class="e pi pg" style="left:150px;top:600px;transform:rotate(6deg)" data-in="21.9" data-out="24.95" data-a="stick"><small>EXCEÇÃO 4</small>cardápio à parte</div>
+<div class="e pi py" style="left:520px;top:620px;transform:rotate(-6deg)" data-in="22.2" data-out="24.95" data-a="stick"><small>EXCEÇÃO 5</small>treino adaptado</div>
+<div class="e pi pp" style="left:60px;top:740px;transform:rotate(-2deg)" data-in="22.45" data-out="24.95" data-a="stick"><small>EXCEÇÃO 6</small>áudio de 5 min</div>
+<div class="e pi pb" style="left:660px;top:700px;transform:rotate(5deg)" data-in="22.65" data-out="24.95" data-a="stick"><small>EXCEÇÃO 7</small>"e no meu caso?"</div>
+<div class="e pi pg" style="left:360px;top:760px;transform:rotate(-4deg)" data-in="22.85" data-out="24.95" data-a="stick"><small>EXCEÇÃO 8</small>ajuste urgente</div>
+<div class="e pi py" style="left:250px;top:470px;transform:rotate(3deg)" data-in="23.0" data-out="24.95" data-a="stick"><small>EXCEÇÃO 9</small>planilha nova</div>
+<div class="e stamp" data-in="23.1" data-out="24.95" data-a="slam"><span class="H">FÁBRICA DE EXCEÇÃO</span></div>
+
+<!-- F · 24,9 a 30s · corte laranja: 3 coisas ficam fáceis -->
+<div class="e full orange" data-in="24.95" data-out="30.0" data-a="cut"></div>
+<div class="e lab" style="left:90px;top:330px;color:#140c06;font-size:30px" data-in="25.0" data-out="30.0" data-a="up">quando você escolhe pra quem fala</div>
+<div class="e H" style="left:90px;top:390px;font-size:150px;color:#fff" data-in="25.2" data-out="30.0" data-a="up">FICA FÁCIL:</div>
+<div class="e it" style="top:700px" data-in="27.9" data-out="30.0" data-a="left"><i>1</i><div class="H">CONTEÚDO</div></div>
+<div class="e it" style="top:900px" data-in="28.55" data-out="30.0" data-a="left"><i>2</i><div class="H">VENDA</div></div>
+<div class="e it" style="top:1100px" data-in="29.15" data-out="30.0" data-a="left"><i>3</i><div class="H">ENTREGA</div></div>
+
+<!-- G · 30 a 35,3s · o teste -->
+<div class="e full cream" data-in="30.0" data-out="35.3" data-a="cut"></div>
+<div class="e" style="left:90px;top:300px" data-in="30.0" data-out="35.3" data-a="up">
+  <svg viewBox="0 0 96 110" style="width:120px;height:138px"><path id="shackle2" d="M24,50 V34 a24,24 0 0 1 48,0 V50" fill="none" stroke="#17110c" stroke-width="10"/><rect x="6" y="48" width="84" height="60" rx="12" fill="#F2581F"/></svg>
+</div>
+<div class="e lab" style="left:90px;top:490px;font-size:32px" data-in="30.1" data-out="35.3" data-a="up">o teste · completa a frase</div>
+<div class="e H" style="left:90px;top:600px;font-size:150px;line-height:1.3" data-in="32.05" data-out="35.3" data-a="up">EU AJUDO<span class="blank"><span class="e hw q" data-in="34.6" data-out="35.3" data-a="pop">?</span></span><br>A<span class="blank" style="width:500px"><span class="e hw q" data-in="34.75" data-out="35.3" data-a="pop">?</span></span>.</div>
+<div class="e hw" style="left:520px;top:1240px;font-size:150px;transform:rotate(-6deg)" data-in="34.6" data-out="35.3" data-a="pop">travou?!</div>
+
+<!-- H · 35,3s até o fim · CTA sobre o avatar -->
+<div class="e cap" data-in="35.35" data-out="36.5" data-a="pop"><span class="H">ACHOU O <span class="r">PROBLEMA!</span></span></div>
+<div class="e cta" data-in="36.5" data-out="99" data-a="up"><div class="H">COMENTA "MENTORIA"</div><div class="s">e eu te chamo pra uma avaliação gratuita do seu cenário</div></div>
+
+<!-- transições -->
+<div class="e wipe" data-wipe="13.6"></div>
+<div class="e wipe" data-wipe="18.45"></div>
+<div class="e wipe" data-wipe="24.95"></div>
+<div class="e wipe" data-wipe="35.3"></div>
+
+<script>
+const TOTAL=40.32;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const back=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const els=[...document.querySelectorAll('.e')].map(el=>({el,tin:+el.dataset.in,tout:+(el.dataset.out||99),a:el.dataset.a,base:el.style.transform||'',wipe:el.dataset.wipe!==undefined?+el.dataset.wipe:null,d:+(el.dataset.d||0.35)}));
+els.forEach(o=>{if(o.a==='draw')o.el.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1000;p.style.strokeDasharray=L;p.dataset.L=L;});});
+window.setT=function(t){
+  for(const o of els){
+    const s=o.el.style;
+    if(o.wipe!==null){const p=(t-(o.wipe-0.22))/0.44; if(p<=0||p>=1){s.opacity=0;continue;} s.opacity=1; s.transform=`translateX(${(-2100+p*4200).toFixed(1)}px) skewX(-14deg)`; continue;}
+    if(t<o.tin||t>=o.tout){s.opacity=0;continue;}
+    const p=(t-o.tin)/o.d; let tr='',op=1;
+    switch(o.a){
+      case 'cut': op=1; break;
+      case 'up': op=ease(p); tr=`translateY(${(1-ease(p))*60}px)`; break;
+      case 'left': op=ease(p); tr=`translateX(${(1-ease(p))*-260}px)`; break;
+      case 'drop': op=ease(p*1.5); tr=`translateY(${(1-back(p))*-140}px) rotate(${(1-ease(p))*-8}deg)`; break;
+      case 'pop': op=ease(p*1.6); tr=`scale(${(0.6+0.4*back(p)).toFixed(3)})`; break;
+      case 'stick': op=ease(p*2); tr=`scale(${(1.5-0.5*ease(p)).toFixed(3)})`; break;
+      case 'slam': op=ease(p*2); tr=`scale(${(2.2-1.2*ease(p*1.3)).toFixed(3)})`; break;
+      case 'draw': op=1; o.el.querySelectorAll('path').forEach((pa,i,arr)=>{const k=Math.min(1,Math.max(0,p*arr.length-i));pa.style.strokeDashoffset=pa.dataset.L*(1-ease(k));}); break;
+    }
+    // cadeado grande encolhe pro canto antes de sair
+    if(o.el.dataset.shrink && t>o.tout-0.35){const q=ease((t-(o.tout-0.35))/0.35);tr=`scale(${1-0.7*q})`;op=1-q;}
+    s.opacity=op.toFixed(3); s.transform=(tr+' '+o.base).trim();
+  }
+  // contador de exceções
+  const n=[19.6,20.4,21.3,21.9,22.2,22.45,22.65,22.85,23.0].filter(x=>t>=x).length;
+  document.getElementById('cnt').textContent=n;
+  // cadeados abrem no teste
+  const op=Math.max(0,Math.min(1,(t-30.0)/0.4));
+  document.getElementById('shackle').setAttribute('transform',`translate(${op*-14},${op*-12})`);
+  const op2=Math.max(0,Math.min(1,(t-31.2)/0.5));
+  document.getElementById('shackle2').setAttribute('transform',`translate(${-16*ease(op2)},${-16*ease(op2)})`);
+};
+document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>
