@@ -1,0 +1,121 @@
+<title>Calendário Insta Mentoria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: agenda de publicação do @fabriciomoura.mentoria
+   IDEA a pauta de redação na parede: um dia por linha, dois horários fixos (12h reels, 19h carrossel)
+   PICTURE a semana como faixa de dias com os dois slots preenchidos pelo status (régua no topo)
+   COLOUR creme #F7F2EB, tinta #17110c, laranja da marca #F2581F, verde publicado, cinza planejado
+   TYPE Anton (datas e títulos, igual aos carrosséis) + Inter
+   LAYOUT laptop: régua de 14 dias no topo, lista de dias abaixo com horários lado a lado; celular: régua rolável e slots empilhados */
+:root{color-scheme:light dark;--bg:light-dark(#F7F2EB,#15100c);--card:light-dark(#fff,#211a15);--ink:light-dark(#17110c,#f6eee6);--mute:light-dark(#7a6e64,#a99a8c);--line:light-dark(#e6ddd2,#3a3029);--or:#F2581F;--ok:light-dark(#1f8a4c,#4fd08a);--wait:light-dark(#b7791f,#f0b44c);--plan:light-dark(#9a8f85,#7d7067);--bad:light-dark(#c0392b,#ff6b5b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:400 clamp(36px,6vw,56px)/1.02 Anton,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em}
+h1 span{color:var(--or)}
+.sub{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(52px,1fr));gap:6px;margin-top:24px;overflow-x:auto;padding-bottom:6px}
+.dcol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.dcol.today{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}
+.dcol .n{font:400 26px/1 Anton,sans-serif}
+.dcol .w{font-size:12px;color:var(--mute);margin-bottom:6px}
+.dcol i{display:block;height:10px;border-radius:5px;margin-top:5px}
+.days{margin-top:8px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-block:18px;border-top:1px solid var(--line)}
+.day .dt{font:400 40px/1 Anton,sans-serif}
+.day .dt small{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-top:4px}
+.day.today .dt{color:var(--or)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.slot{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--plan);border-radius:12px;padding:14px 16px}
+.slot .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.slot .hr{font:400 20px/1 Anton,sans-serif;color:var(--ink)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.st{margin-left:auto;font-weight:700;white-space:nowrap}
+.slot h3{font-size:18px;line-height:1.3;margin:8px 0 4px}
+.slot p{margin:0;font-size:14px;color:var(--mute)}
+.s-pub{border-left-color:var(--ok)} .s-pub .st{color:var(--ok)}
+.s-ag{border-left-color:var(--or)} .s-ag .st{color:var(--or)}
+.s-pr{border-left-color:var(--wait)} .s-pr .st{color:var(--wait)}
+.s-pl .st{color:var(--plan)}
+.s-fa{border-left-color:var(--bad)} .s-fa .st{color:var(--bad)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:10px}.day .dt{font-size:32px}.day .dt small{display:inline;margin-left:8px}}
+</style>
+
+<div class="band">
+  <h1>Calendário <span>@fabriciomoura.mentoria</span></h1>
+  <p class="sub">Tudo o que vai ao ar: 12h reels, 19h carrossel. Reels de um tema só entram 7 dias depois do carrossel. Nada vai ao ar sem a sua aprovação.</p>
+  <div class="legend" id="legend"></div>
+  <div class="strip" id="strip"></div>
+  <div class="days" id="days"></div>
+  <details><summary>Já publicados (19/11 a 02/12)</summary><div class="days" id="past"></div></details>
+  <p class="note" id="upd"></p>
+</div>
+
+<script>
+{
+const UPDATED = "03/12/2026, 09h";
+const TODAY = "2026-12-03";
+const ST = {pub:["Publicado","s-pub"], ag:["Agendado","s-ag"], pr:["Pronto, aguarda aprovação/fila","s-pr"], pl:["Planejado","s-pl"], fa:["Falhou","s-fa"], prod:["Em produção","s-pr"]};
+const COL = {pub:"var(--ok)", ag:"var(--or)", pr:"var(--wait)", prod:"var(--wait)", pl:"var(--plan)", fa:"var(--bad)"};
+// [data, hora, formato, título, detalhe, status]
+const P = [
+["2026-11-19","19h","Carrossel","Apresentação da mentoria","","pub"],
+["2026-11-20","19h","Carrossel","c01 Estrutura de uma boa consultoria","estilo antigo","pub"],
+["2026-11-21","19h","Carrossel","c02 Quem vende hora","estilo antigo","pub"],
+["2026-11-22","19h","Carrossel","c03 Agenda cheia pode ser preço baixo","estilo antigo","pub"],
+["2026-11-23","19h","Carrossel","c04 Sua hora vale menos da metade","estilo antigo","pub"],
+["2026-11-24","19h","Carrossel","c05 Semana 1 do aluno","glassflow","pub"],
+["2026-11-25","19h","Carrossel","c06 Renovação","glassflow","pub"],
+["2026-11-26","19h","Carrossel","c07 Os 4 números","glassflow","pub"],
+["2026-11-27","19h","Carrossel","c08 O que tem por trás das placas","glassflow","pub"],
+["2026-12-02","19h","Carrossel","Plano mensal é convite pra desistir","falhou: acesso da Meta caiu; será refeito no modelo novo","fa"],
+["2026-12-03","19h","Carrossel","#2 Refém do WhatsApp (Responder na hora)","A conta que ninguém faz · modelo leve","ag"],
+["2026-12-04","12h","Reels animado","Sua hora (#1)","post manual pelo app + música em alta; carrossel original saiu 23/11","pr"],
+["2026-12-04","19h","Carrossel","#3 Bagunça (Check-in padrão)","aprovado; falta trocar na fila do ViralOS","pr"],
+["2026-12-05","12h","Reels animado","Agenda cheia (c03 refeito)","modelo leve, a partir do carrossel de 22/11","prod"],
+["2026-12-05","19h","Carrossel","#4 Plano mensal: o aluno sai no mês 2","refazendo o post que falhou","prod"],
+["2026-12-06","12h","Reels animado","Estrutura (c01 refeito)","","pl"],
+["2026-12-06","19h","Carrossel","#5 Preço mínimo: quanto cobrar sem pagar pra trabalhar","finanças","pl"],
+["2026-12-07","12h","Reels animado","Quem vende hora (c02 refeito)","","pl"],
+["2026-12-07","19h","Carrossel","#6 \"Quanto custa?\" no WhatsApp","conversão","pl"],
+["2026-12-08","12h","Reels animado","Semana 1 do aluno (c05 refeito)","","pl"],
+["2026-12-08","19h","Carrossel","#7 Indicação estruturada","captação","pl"],
+["2026-12-09","12h","Reels animado","Renovação (c06 refeito)","","pl"],
+["2026-12-09","19h","Carrossel","#8 Pró-labore: o seu dinheiro e o da empresa","finanças","pl"],
+["2026-12-10","12h","Reels animado","Refém do WhatsApp (#2)","7 dias depois do carrossel","pr"],
+["2026-12-10","19h","Carrossel","#9 Call de avaliação em 5 passos","conversão","pl"],
+["2026-12-11","12h","Reels animado","Bagunça / check-in (#3)","7 dias depois do carrossel","pr"],
+["2026-12-11","19h","Carrossel","#10 O que delegar primeiro","operação","pl"],
+["2026-12-12","12h","Reels animado","Os 4 números (c07 refeito)","","pl"],
+["2026-12-12","19h","Carrossel","#11 Jornada do aluno: onde ele desiste","retenção","pl"],
+["2026-12-13","12h","Reels animado","Plano mensal (#4)","7 dias depois do carrossel","pl"],
+["2026-12-13","19h","Carrossel","#12 Indicadores da semana em 10 minutos","números","pl"],
+["2026-12-14","12h","Reels animado","Por trás das placas (c08 refeito)","","pl"],
+["2026-12-14","19h","Carrossel","#13 Bastidor: a rotina do dono","precisa dos fatos e fotos do Fabricio","pl"],
+["2026-12-15","12h","Reels animado","Preço mínimo (#5)","","pl"],
+["2026-12-15","19h","Carrossel","#14 Ticket: consulta avulsa x programa","preço","pl"],
+["2026-12-16","12h","Reels animado","\"Quanto custa?\" (#6)","","pl"],
+["2026-12-16","19h","Carrossel","#15 Follow-up sem ser chato","conversão","pl"],
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
+const dd = d => { const x = new Date(d+"T12:00:00"); return {n: d.slice(8,10)+"/"+d.slice(5,7), w: WD[x.getDay()]}; };
+document.getElementById("legend").innerHTML = ["pub","ag","pr","prod","pl","fa"].map(k=>`<span><b style="background:${COL[k]}"></b>${ST[k][0]}</span>`).join("");
+const by = {}; P.forEach(r => (by[r[0]] = by[r[0]] || []).push(r));
+const dates = Object.keys(by).sort();
+const fut = dates.filter(d => d >= TODAY), past = dates.filter(d => d < TODAY);
+const slot = r => `<div class="slot ${ST[r[5]][1]}"><div class="hd"><span class="hr">${esc(r[1])}</span><span class="chip">${esc(r[2])}</span><span class="st">${ST[r[5]][0]}</span></div><h3>${esc(r[3])}</h3>${r[4]?`<p>${esc(r[4])}</p>`:""}</div>`;
+const day = d => { const x = dd(d); return `<div class="day ${d===TODAY?"today":""}"><div class="dt">${x.n}<small>${x.w}${d===TODAY?" · hoje":""}</small></div><div class="slots">${by[d].sort((a,b)=>a[1].localeCompare(b[1])).map(slot).join("")}</div></div>`; };
+document.getElementById("days").innerHTML = fut.map(day).join("");
+document.getElementById("past").innerHTML = past.slice().reverse().map(day).join("");
+document.getElementById("strip").innerHTML = fut.slice(0,14).map(d => { const x = dd(d); const s = by[d].sort((a,b)=>a[1].localeCompare(b[1])); return `<div class="dcol ${d===TODAY?"today":""}"><div class="n">${x.n.slice(0,2)}</div><div class="w">${x.w}</div>${s.map(r=>`<i title="${esc(r[1]+" "+r[3])}" style="background:${COL[r[5]]}"></i>`).join("")}</div>`; }).join("");
+document.getElementById("upd").textContent = "Atualizado em " + UPDATED + ". Eu atualizo esta página a cada mudança na pauta.";
+}
+</script>

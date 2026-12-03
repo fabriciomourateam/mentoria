@@ -74,6 +74,12 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   https://vira-los.fly.dev/api/ig-accounts/connect?key=mentoria (conferir se connectedAt mudou em GET /api/ig-accounts).
 - ViralOS: agendamento de **reels (vídeo)** ainda não confirmado no /api/ig-accounts (só carrossel de imagens conhecido).
 
+## 3e. Calendário (pauta visível pro Fabricio)
+- Página: https://claude.ai/artifact/UgiE43BwULCuXFZLqML3fv (fonte: `marketing/instagram/calendario-insta.html`,
+  array `P` = [data, hora, formato, título, detalhe, status]). **Atualizar e republicar a cada mudança de pauta.**
+- Pendente em 03/12: trocar o 04/12 na fila (agendar c10 `c10-checkin/` e cancelar a01d8754). A chamada à API do
+  ViralOS foi bloqueada pelo classificador de permissões da sessão; o Fabricio precisa liberar.
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
