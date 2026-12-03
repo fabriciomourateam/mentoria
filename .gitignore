@@ -25,3 +25,4 @@ dist-ssr
 __pycache__/
 marketing/instagram/business/*.zip
 docs/parceria/
+marketing/instagram/business/destaques/*.zip
