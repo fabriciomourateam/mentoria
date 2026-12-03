@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Camada de telas animadas do reels r05 (curtidas), 1080x1920, fundo transparente.
+     Renderizada quadro a quadro por ../render-montagem.cjs e sobreposta ao MP4 do avatar.
+     Cada elemento: data-in / data-out (segundos) e data-a (animação de entrada). Tempos casados com as pausas da fala. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#17110c}
+.e{position:absolute;opacity:0;will-change:transform,opacity}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1}
+.lab{font-family:"Space Mono",monospace;font-size:26px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2601A}
+.full{left:0;top:0;width:1080px;height:1920px}
+.cream{background:radial-gradient(60% 30% at 92% 100%,rgba(255,150,60,.16),transparent 70%),#F7F2EB}
+.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+/* legenda sobre o avatar */
+.cap{left:60px;right:60px;top:1490px;text-align:center}
+.cap>span{display:inline-block;background:#F7F2EB;border-radius:22px;padding:18px 34px 14px;font-size:84px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* chips */
+.chip{font-family:Anton,sans-serif;font-size:66px;text-transform:uppercase;background:#F7F2EB;border-radius:999px;padding:14px 40px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35);white-space:nowrap}
+.chip.o{background:linear-gradient(135deg,#F46A1E,#FF9A3A);color:#fff}
+.strike{overflow:visible}
+.strike path,.harrow path,.circ path{fill:none;stroke:#E8511A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+/* cadeado */
+.lock{left:150px;right:150px;top:170px;background:#F7F2EB;border-radius:30px;padding:34px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.lock .H{font-size:78px}
+.lock svg{width:96px;height:110px;flex:none}
+.badge{right:40px;top:70px;background:#F7F2EB;border-radius:20px;padding:12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:40}
+.badge svg{width:38px;height:44px}
+.badge b{font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.06em}
+/* perfil */
+.prof{left:70px;top:300px;width:940px}
+.ph{display:flex;align-items:center;gap:30px;margin-bottom:34px}
+.ph i{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#F46A1E,#FFC15A);box-shadow:0 0 0 6px #F7F2EB,0 0 0 10px #E9DFD3}
+.ph .n{font-size:44px;font-weight:800}.ph .d{font-size:30px;color:#7a6d62;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:20px;font-family:Anton,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#fff;position:relative;overflow:hidden}
+.t1{background:linear-gradient(150deg,#f6b6c4,#d9768f)}.t2{background:linear-gradient(150deg,#5a6b7d,#273340)}.t3{background:linear-gradient(150deg,#a6d17a,#5b9a3a)}
+.t4{background:linear-gradient(150deg,#d8c3a5,#9c8263)}.t5{background:linear-gradient(150deg,#ffd36b,#f08a24)}.t6{background:linear-gradient(150deg,#8d8d8d,#3b3b3b)}
+.t7{background:linear-gradient(150deg,#7fd6c2,#2f8f7d)}.t8{background:linear-gradient(150deg,#9cb7ff,#4b62c9)}.t9{background:linear-gradient(150deg,#e3a6ff,#8b45b5)}
+.ilus{font-family:"Space Mono",monospace;font-size:20px;color:#9a8b7d;letter-spacing:.06em}
+/* post-its */
+.pi{width:360px;padding:30px 30px 26px;font-family:Caveat,cursive;font-weight:700;font-size:56px;line-height:1;color:#3a2a1c;box-shadow:0 14px 26px rgba(60,30,10,.18)}
+.py{background:#FFE58A}.pp{background:#FFC2A6}.pb{background:#CFE8FF}.pg{background:#D6F2C4}
+.pi small{display:block;font-family:"Space Mono",monospace;font-size:18px;letter-spacing:.08em;opacity:.6;margin-bottom:8px}
+.stamp{left:60px;right:60px;top:430px;text-align:center;transform-origin:50% 50%}
+.stamp span{display:inline-block;font-size:128px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A);padding:20px 40px 12px;border-radius:24px;box-shadow:0 24px 50px rgba(242,88,31,.4);transform:rotate(-4deg)}
+.cnt{right:60px;top:70px;font-family:"Space Mono",monospace;font-size:30px;font-weight:700;background:#17110c;color:#F7F2EB;border-radius:14px;padding:12px 20px}
+/* lista laranja */
+.it{left:90px;display:flex;align-items:center;gap:40px}
+.it i{font-style:normal;width:130px;height:130px;border-radius:50%;background:#140c06;color:#FFB050;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:80px;flex:none}
+.it .H{font-size:150px;color:#140c06}
+/* frase */
+.blank{display:inline-block;width:250px;border-bottom:12px solid #17110c;margin:0 10px;position:relative;height:110px;vertical-align:baseline}
+.blank .q{position:absolute;left:50%;top:-30px;transform:translateX(-50%) rotate(-6deg);font-size:150px}
+/* CTA */
+.cta{left:60px;right:60px;top:1430px;background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:30px;padding:34px 40px 30px;box-shadow:0 24px 50px rgba(0,0,0,.4);color:#fff;text-align:center}
+.cta .H{font-size:96px;white-space:nowrap}
+.cta .s{font-family:Inter;font-weight:700;font-size:36px;margin-top:10px;color:#fff}
+.wipe{left:-400px;top:-200px;width:1900px;height:2400px;background:linear-gradient(90deg,#F2581F,#FF9A3A);transform:skewX(-14deg);z-index:50;opacity:1}
+</style></head><body>
+<style>
+.met{left:140px;right:140px;top:150px;background:#fff;border-radius:28px;padding:30px 36px;box-shadow:0 24px 50px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.met .row2{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #f0ebe3;font-size:38px;font-weight:600}
+.met .row2:last-child{border:none}
+.met .v{font-family:Anton,sans-serif;font-size:72px}
+.met .z{color:#E5452F}
+.ilus{font-family:"Space Mono",monospace;font-size:20px;color:#9a8b7d;letter-spacing:.06em}
+.lens{left:200px;right:200px;top:170px;background:#F7F2EB;border-radius:26px;padding:28px 34px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.lens .H{font-size:84px}
+.lsv{width:90px;height:90px;flex:none}.lsv circle,.lsv path{fill:none;stroke:#F2581F;stroke-width:12;stroke-linecap:round}
+.likes{left:70px;right:70px;top:300px}
+.lk{display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid #ece3d8}
+.lk i{width:90px;height:90px;border-radius:50%;flex:none}
+.lk .n{font-size:38px;font-weight:700}.lk .d{font-size:26px;color:#7a6d62}
+.lk .tg{margin-left:auto;font-family:"Space Mono",monospace;font-weight:700;font-size:22px;background:#17110c;color:#F7F2EB;border-radius:10px;padding:8px 14px}
+.cnt2{left:90px;display:flex;align-items:center;gap:30px}
+.cnt2 .ic{font-size:110px;line-height:1}
+.cnt2 .H{font-size:120px}
+.ctr{left:560px;top:600px;width:420px;background:#fffefa;border-radius:12px;padding:30px;box-shadow:0 18px 36px rgba(60,30,10,.16);transform:rotate(3deg);font-family:"Space Mono",monospace;font-size:22px;color:#6b5e52}
+.ctr .ln{height:12px;border-radius:6px;background:#ece3d8;margin:12px 0}
+.ctr .H{font-size:56px;color:#17110c;font-family:Anton}
+.bio{left:110px;right:110px;top:180px;background:#fff;border-radius:24px;padding:34px;box-shadow:0 20px 44px rgba(0,0,0,.4);font-size:36px;line-height:1.35;color:#17110c}
+.bio b{color:#E2601A}
+.card3{left:80px;right:80px;display:flex;align-items:center;gap:30px;background:#fff;border-radius:24px;padding:30px 36px;box-shadow:0 16px 34px rgba(60,30,10,.12)}
+.card3 .em{font-size:90px;line-height:1}
+.card3 .H{font-size:84px}
+.btn{left:290px;top:300px;background:linear-gradient(135deg,#F46A1E,#FF9A3A);color:#fff;border-radius:999px;padding:26px 56px;font-family:Anton,sans-serif;font-size:76px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.yn{display:flex;gap:40px;left:90px;right:90px}
+.yn div{flex:1;text-align:center;border:5px solid #17110c;border-radius:26px;padding:24px 0 16px;font-family:Anton,sans-serif;font-size:110px;position:relative;background:#fff}
+</style>
+
+<!-- A · gancho: métricas -->
+<div class="e met" data-in="0.05" data-out="3.6" data-a="drop">
+  <div class="row2"><span>♥ curtidas</span><span class="v" id="likes">0</span></div>
+  <div class="row2"><span>🔖 salvos</span><span class="v" id="saves">0</span></div>
+  <div class="row2"><span>alunos novos</span><span class="v z">0</span></div>
+  <div class="ilus">EXEMPLO ILUSTRATIVO</div>
+</div>
+<div class="e cap" data-in="0.05" data-out="1.35" data-a="up"><span class="H"><span class="r">MIL</span> CURTIDAS</span></div>
+<div class="e cap" data-in="1.35" data-out="3.6" data-a="pop"><span class="H">ZERO <span class="r">ALUNO NOVO</span></span></div>
+
+<!-- B · loop: o teste -->
+<div class="e lens" data-in="3.65" data-out="6.0" data-a="pop" data-shrink="1"><svg class="lsv" viewBox="0 0 90 90"><circle cx="38" cy="38" r="26"/><path d="M58,58 L82,82"/></svg><div><div class="lab">no final</div><div class="H">O <span class="r">TESTE</span></div></div></div>
+<div class="e badge" data-in="6.0" data-out="28.62" data-a="pop"><svg viewBox="0 0 90 90" style="width:34px;height:34px"><circle cx="38" cy="38" r="26" fill="none" stroke="#F2581F" stroke-width="12"/><path d="M58,58 L82,82" stroke="#F2581F" stroke-width="12" stroke-linecap="round"/></svg><b>O TESTE</b></div>
+
+<!-- C · quem curte (corte) -->
+<div class="e full cream" data-in="6.55" data-out="12.3" data-a="cut"></div>
+<div class="e H" style="left:70px;top:170px;font-size:84px" data-in="6.55" data-out="12.3" data-a="up">CURTIDO <span class="r">POR:</span></div>
+<div class="e likes" data-in="6.55" data-out="12.3" data-a="cut">
+  <div class="e lk" style="position:relative" data-in="6.7" data-out="12.3" data-a="left"><i style="background:#d9768f"></i><div><div class="n">@nutri.ana</div><div class="d">nutricionista</div></div><span class="e tg" style="position:relative" data-in="8.64" data-out="12.3" data-a="pop">COLEGA</span></div>
+  <div class="e lk" style="position:relative" data-in="7.0" data-out="12.3" data-a="left"><i style="background:#273340"></i><div><div class="n">@personal.rafa</div><div class="d">personal trainer</div></div><span class="e tg" style="position:relative" data-in="9.4" data-out="12.3" data-a="pop">COLEGA</span></div>
+  <div class="e lk" style="position:relative" data-in="7.3" data-out="12.3" data-a="left"><i style="background:#5b9a3a"></i><div><div class="n">@dra.julia.nutri</div><div class="d">nutricionista esportiva</div></div><span class="e tg" style="position:relative" data-in="10.1" data-out="12.3" data-a="pop">COLEGA</span></div>
+  <div class="e lk" style="position:relative" data-in="7.6" data-out="12.3" data-a="left"><i style="background:#9c8263"></i><div><div class="n">@coach.bruno</div><div class="d">personal · consultoria</div></div><span class="e tg" style="position:relative" data-in="10.9" data-out="12.3" data-a="pop">COLEGA</span></div>
+  <div class="ilus" style="margin-top:16px">PERFIS FICTÍCIOS · EXEMPLO ILUSTRATIVO</div>
+</div>
+<div class="e hw" style="left:420px;top:1300px;font-size:120px;transform:rotate(-5deg)" data-in="10.9" data-out="12.3" data-a="pop">e o aluno?</div>
+
+<!-- D · curtem, salvam (tela em cima) -->
+<div class="e cream" style="left:0;top:0;width:1080px;height:1056px;box-shadow:0 10px 30px rgba(0,0,0,.35)" data-in="12.3" data-out="16.05" data-a="cut"></div>
+<div class="e cnt2" style="top:200px" data-in="12.3" data-out="16.05" data-a="left"><span class="ic">♥</span><div class="H r">CURTEM</div></div>
+<div class="e cnt2" style="top:400px" data-in="13.0" data-out="16.05" data-a="left"><span class="ic">🔖</span><div class="H">SALVAM</div></div>
+<div class="e ctr" data-in="14.05" data-out="16.05" data-a="pop"><div class="H">CONTRATO</div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div style="margin-top:30px">assinatura: ____________</div></div>
+<svg class="e strike" style="left:540px;top:620px;width:470px;height:300px" viewBox="0 0 470 300" data-in="14.4" data-out="16.05" data-a="draw"><path d="M10,280 C150,180 300,90 460,20"/></svg>
+<div class="e hw" style="left:90px;top:700px;font-size:84px;transform:rotate(-4deg)" data-in="14.4" data-out="16.05" data-a="up">nunca vão<br>te contratar</div>
+
+<!-- E · bioquímica (avatar + post técnico) -->
+<div class="e bio" data-in="16.1" data-out="18.1" data-a="drop" id="bio">Na <b>via glicolítica</b>, a <b>fosfofrutoquinase-1</b> é modulada alostericamente pelo <b>AMP</b> e inibida pelo <b>citrato</b>, regulando o <b>fluxo anaplerótico</b>...<div class="ilus" style="margin-top:12px">EXEMPLO ILUSTRATIVO</div></div>
+<div class="e cap" data-in="16.1" data-out="18.1" data-a="up"><span class="H">AULA DE <span class="r">BIOQUÍMICA?</span></span></div>
+
+<!-- F · se ver (corte) -->
+<div class="e full cream" data-in="18.1" data-out="24.05" data-a="cut"></div>
+<div class="e H" style="left:80px;top:220px;font-size:100px" data-in="18.1" data-out="24.05" data-a="up">ELE QUER <span class="r">SE VER</span></div>
+<div class="e card3" style="top:470px" data-in="19.37" data-out="24.05" data-a="left"><span class="em">⏰</span><div class="H">A ROTINA DELE</div></div>
+<div class="e card3" style="top:700px" data-in="20.3" data-out="24.05" data-a="left"><span class="em">❓</span><div class="H">A DÚVIDA DELE</div></div>
+<div class="e card3" style="top:930px" data-in="21.49" data-out="24.05" data-a="left"><span class="em">🙋</span><div class="H">ALGUÉM COMO ELE</div></div>
+
+<!-- G · caminho (avatar + botão) -->
+<div class="e btn" data-in="26.6" data-out="28.6" data-a="pop">FALA COMIGO →</div>
+<svg class="e harrow" style="left:220px;top:440px;width:220px;height:200px" viewBox="0 0 100 100" preserveAspectRatio="none" data-in="26.6" data-out="28.6" data-a="draw"><path d="M10,95 C20,60 50,30 80,10" vector-effect="non-scaling-stroke"/><path d="M58,8 L82,8 L80,32" vector-effect="non-scaling-stroke"/></svg>
+<div class="e cap" data-in="24.11" data-out="28.6" data-a="up"><span class="H">UM <span class="r">CAMINHO</span> CLARO</span></div>
+
+<!-- H · o teste (corte) -->
+<div class="e full cream" data-in="28.62" data-out="36.95" data-a="cut"></div>
+<div class="e" style="left:90px;top:230px" data-in="28.62" data-out="36.95" data-a="up"><svg viewBox="0 0 90 90" style="width:110px;height:110px"><circle cx="38" cy="38" r="26" fill="none" stroke="#F2581F" stroke-width="12"/><path d="M58,58 L82,82" stroke="#F2581F" stroke-width="12" stroke-linecap="round"/></svg></div>
+<div class="e lab" style="left:230px;top:270px;font-size:32px" data-in="28.62" data-out="36.95" data-a="up">o teste · antes de postar</div>
+<div class="e H" style="left:90px;top:400px;font-size:116px;width:920px" data-in="31.6" data-out="36.95" data-a="up">MEU ALUNO ENTENDERIA <span class="r">SEM O GOOGLE?</span></div>
+<div class="e yn" style="top:900px" data-in="32.6" data-out="36.95" data-a="up"><div>SIM</div><div id="nao">NÃO<svg class="e circ" style="position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible" viewBox="0 0 200 100" preserveAspectRatio="none" data-in="33.98" data-out="36.95" data-a="draw"><path d="M100,6 C170,4 196,40 188,62 C178,92 40,98 14,70 C-6,46 40,6 112,10" vector-effect="non-scaling-stroke"/></svg></div></div>
+<div class="e hw" style="left:200px;top:1220px;font-size:120px;transform:rotate(-5deg)" data-in="35.0" data-out="36.95" data-a="pop">postando pra colega</div>
+
+<!-- CTA -->
+<div id="flash" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;z-index:59;background:#0b0806"></div>
+<div class="e cta" data-in="37.3" data-out="99" data-a="up"><div class="H">COMENTA "MENTORIA"</div><div class="s">e eu te chamo pra uma avaliação gratuita do seu cenário</div></div>
+
+<div class="e wipe" data-wipe="6.55"></div>
+<div class="e wipe" data-wipe="12.3"></div>
+<div class="e wipe" data-wipe="18.1"></div>
+<div class="e wipe" data-wipe="28.62"></div>
+
+<script>
+const TOTAL=40.16;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const back=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const els=[...document.querySelectorAll('.e')].map(el=>({el,tin:+el.dataset.in,tout:+(el.dataset.out||99),a:el.dataset.a,base:el.style.transform||'',wipe:el.dataset.wipe!==undefined?+el.dataset.wipe:null,d:+(el.dataset.d||0.35)}));
+els.forEach(o=>{if(o.a==='draw')o.el.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1000;p.style.strokeDasharray=L;p.dataset.L=L;});});
+window.setT=function(t){
+  for(const o of els){
+    const s=o.el.style;
+    if(o.wipe!==null){const p=(t-(o.wipe-0.22))/0.44; if(p<=0||p>=1){s.opacity=0;continue;} s.opacity=1; s.transform=`translateX(${(-2100+p*4200).toFixed(1)}px) skewX(-14deg)`; continue;}
+    if(t<o.tin||t>=o.tout){s.opacity=0;continue;}
+    const p=(t-o.tin)/o.d; let tr='',op=1;
+    switch(o.a){
+      case 'cut': op=1; break;
+      case 'up': op=ease(p); tr=`translateY(${(1-ease(p))*60}px)`; break;
+      case 'left': op=ease(p); tr=`translateX(${(1-ease(p))*-260}px)`; break;
+      case 'drop': op=ease(p*1.5); tr=`translateY(${(1-back(p))*-140}px) rotate(${(1-ease(p))*-8}deg)`; break;
+      case 'pop': op=ease(p*1.6); tr=`scale(${(0.6+0.4*back(p)).toFixed(3)})`; break;
+      case 'stick': op=ease(p*2); tr=`scale(${(1.5-0.5*ease(p)).toFixed(3)})`; break;
+      case 'slam': op=ease(p*2); tr=`scale(${(2.2-1.2*ease(p*1.3)).toFixed(3)})`; break;
+      case 'swing': op=ease(p*3); tr=`translateY(${(1-ease(Math.min(1,p*1.6)))*-900}px) rotate(${Math.sin(p*9)*10*(1-ease(p))}deg)`; break;
+      case 'grow': op=1; tr=`scaleY(${ease(p)})`; break;
+      case 'draw': op=1; o.el.querySelectorAll('path').forEach((pa,i,arr)=>{const k=Math.min(1,Math.max(0,p*arr.length-i));pa.style.strokeDashoffset=pa.dataset.L*(1-ease(k));}); break;
+    }
+    // cadeado grande encolhe pro canto antes de sair
+    if(o.el.dataset.shrink && t>o.tout-0.35){const q=ease((t-(o.tout-0.35))/0.35);tr=`scale(${1-0.7*q})`;op=1-q;}
+    s.opacity=op.toFixed(3); s.transform=(tr+' '+o.base).trim();
+  }
+  // contadores do gancho
+  const u=Math.max(0,Math.min(1,(t-0.3)/1.4)); const e2=1-Math.pow(1-u,3);
+  document.getElementById('likes').textContent=Math.round(1000*e2).toLocaleString('pt-BR');
+  document.getElementById('saves').textContent=Math.round(214*e2);
+  // piscada escura do CTA (escuro total entre F e F+0.08)
+  const F=36.92, fl=document.getElementById('flash');
+  let fo=0; if(t>=F-0.04&&t<F) fo=(t-(F-0.04))/0.04; else if(t>=F&&t<F+0.08) fo=1; else if(t>=F+0.08&&t<F+0.2) fo=1-(t-F-0.08)/0.12;
+  fl.style.opacity=fo.toFixed(3);
+};
+document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>

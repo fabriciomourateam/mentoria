@@ -1,6 +1,14 @@
 # Reels r05 · Mil curtidas, zero aluno novo (HeyGen via API, ~42s, 9:16)
 
-Status: **aguardando aprovação do Fabricio** (roteiro e legenda). Primeiro reels gerado pela API (pelo chat), não pelo editor.
+Status (03/12): roteiro aprovado; **versão de teste** gerada pela API (vídeo 5646a24fbe0eb565834d4a7085d73ebc, 40,2s, 27 créditos,
+saldo 817 → 790, pronto em ~3 min). Montagem: `r05-curtidas/reel.mp4`. Refazer: `PUNCH=36.92 node render-montagem.cjs r05-curtidas <avatar.mp4> 12.3 16.05`.
+
+**Atenção, look errado:** o ID `3511a199...` ("Eu -- 1") é o visual de **regata com tatuagem**. O que ele usa no editor
+(camisa preta, estúdio com o logo) é o look **"Eu" = `b79fd0826aa14c748ccca1b6a5b2ac57`** (voz padrão dele é a instant "Eu";
+usar `voiceId` da Professional FMTEAM). Aguardando ele decidir se gera de novo com o look certo.
+
+Resultado do teste da API: as pausas `<break time="..."/>` funcionaram (os 3 silêncios de 1s apareceram em 15,0s, 23,0s e 36,2s);
+speed 1.2 deu duração parecida com o "A lot faster" do editor; custo igual ao do editor (26 vs 27 créditos).
 
 ## Configuração na API (equivalente ao que ele usa no editor)
 - Avatar look `3511a19990f6474181132eff953d64ca` ("Eu -- 1", digital twin) · engine Avatar 6 Pro (`heygen-avatar-6`) · 9:16 · 1080p
