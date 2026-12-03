@@ -214,7 +214,7 @@ def slides():
     s.append(("", chrome(8) +
         '<div class="a H" style="left:80px;top:190px;width:920px;font-size:128px">Me conta o seu <span class="r">resultado.</span></div>'
         f'<div class="a obj box" style="left:80px;top:{LY + 140}px;width:920px"><div class="lab">Quer aplicar isso no seu negócio?</div><div class="H">Comenta MENTORIA</div></div>'
-        '<div class="a" style="left:80px;top:1085px;width:170px;height:170px;border-radius:50%;background:url(../fotos/retrato.jpg) center 22%/cover;box-shadow:0 0 0 6px #fff,0 0 0 9px #FF9A3A"></div>'
+        '<div class="a" style="left:80px;top:1085px;width:170px;height:170px;border-radius:50%;background:url(../fotos/retrato.jpg) 43% 25%/240% auto;box-shadow:0 0 0 6px #fff,0 0 0 9px #FF9A3A"></div>'
         '<div class="a B" style="left:290px;top:1090px;width:730px;font-size:38px">Eu te chamo no direct pra uma <b>avaliação gratuita</b> do seu cenário. Ou toca no link da bio.</div>'))
     return s
 
