@@ -2,7 +2,7 @@
 
 Status (03/12): roteiro aprovado. **Versão final (v2)** gerada pela API com o look certo (camisa preta): vídeo
 76b5f9fc714932e7ed8da6db7f3267c8, 38,8s, **26 créditos** (790 → 764), pronta em ~2 min. Montagem: `r05-curtidas/reel.mp4`,
-**aguardando aprovação**. Refazer: `PUNCH=35.32 node render-montagem.cjs r05-curtidas <avatar.mp4> 11.9 15.65`.
+**aprovado pelo Fabricio em 03/12**. Refazer: `PUNCH=35.32 node render-montagem.cjs r05-curtidas <avatar.mp4> 11.9 15.65`.
 (A v1, vídeo 5646a24fbe0eb565834d4a7085d73ebc, saiu com o look errado "Eu -- 1", de regata; 27 créditos.)
 
 Aprendizados da API: as pausas `<break time="0.5s"/>` e `<break time="1s"/>` funcionam; o custo é igual ao do editor (~26 créditos
