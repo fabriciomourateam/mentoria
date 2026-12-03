@@ -66,7 +66,7 @@ body{background:#999;font-family:Inter,sans-serif}
 .hand path,.harrow path{fill:none;stroke:#E8511A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .dark .hand path,.harrow.lt path{stroke:#FFB050}
 .harrow{position:absolute;overflow:visible;z-index:6}
-.giant{position:absolute;left:58px;top:218px;font-family:Anton,sans-serif;font-size:515px;line-height:.9;white-space:nowrap;z-index:5;color:#17110c;letter-spacing:-.005em}
+.giant{position:absolute;left:74px;top:425px;font-family:Anton,sans-serif;font-size:262px;line-height:.9;white-space:nowrap;z-index:5;color:#17110c;letter-spacing:-.005em}
 /* WhatsApp */
 .wa{background:#EFE7DE;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(60,30,10,.18),0 2px 0 rgba(255,255,255,.6) inset;transform:rotate(-2deg)}
 .wa .hd{background:#1F2C33;color:#E9EDEF;display:flex;align-items:center;gap:16px;padding:16px 24px;font-size:30px;font-weight:600}
@@ -143,21 +143,22 @@ def slides():
     s = []
     # 1 — capa: "SUA HORA" atravessa pro slide 2
     s.append(("", chrome(1) +
-        '<div class="a lab" style="left:80px;top:112px">A conta que ninguém faz #1</div>'
-        '<div class="a" style="left:80px;top:150px;font-size:46px;font-weight:700;letter-spacing:-.02em">Sua consulta custa R$ 200.</div>'
+        '<div class="a lab" style="left:80px;top:215px">A conta que ninguém faz #1</div>'
+        '<div class="a" style="left:80px;top:262px;font-size:62px;font-weight:700;letter-spacing:-.025em">Sua consulta custa R$ 200.</div>'
         f'<div class="a" style="left:80px;top:{LY + 55}px;width:940px;font-size:86px;line-height:1.1;font-weight:800;letter-spacing:-.035em">'
         f'provavelmente vale {circ("menos da metade", 1.3)} disso.</div>'
         '<div class="a hw" style="left:80px;top:1150px;font-size:72px">arrasta e confere →</div>'))
     # 2 — "RA" + a consulta não acaba + print de WhatsApp
     s.append(("", chrome(2) +
-        f'<div class="a H" style="left:80px;top:{LY + 38}px;width:920px;font-size:86px">A consulta não acaba <span class="r">na chamada.</span></div>'
-        '<div class="a obj wa" style="left:70px;top:945px;width:690px">'
+        '<div class="a lab" style="left:80px;top:250px">O que ninguém vê</div>'
+        '<div class="a H" style="left:80px;top:295px;width:920px;font-size:124px">A consulta não acaba <span class="r">na chamada.</span></div>'
+        '<div class="a obj wa" style="left:70px;top:790px;width:700px">'
         '<div class="hd"><i></i><div>Aluno<small>online</small></div></div>'
         '<div class="bd"><div class="m">Fabricio, posso trocar o arroz da janta por batata?<em>23:47</em></div>'
         '<div class="m">e amanhã é perna mesmo?<em>23:48</em></div></div></div>'
-        '<div class="a hw" style="left:790px;top:990px;width:270px;font-size:58px;transform:rotate(-4deg)">23h47.<br>Ninguém<br>paga por<br>isso.</div>'
-        + arrow(770, 1225, 70, 60, flip=True)
-        + '<div class="a lab" style="left:790px;top:1290px;color:rgba(23,17,12,.35);font-size:16px">exemplo ilustrativo</div>'))
+        '<div class="a hw" style="left:800px;top:830px;width:260px;font-size:60px;transform:rotate(-4deg)">23h47.<br>Ninguém<br>paga por<br>isso.</div>'
+        + arrow(780, 1085, 70, 60, flip=True)
+        + '<div class="a lab" style="left:80px;top:1230px;color:rgba(23,17,12,.35);font-size:16px">exemplo ilustrativo</div>'))
     # 3 — slide-pergunta
     s.append(("", chrome(3) +
         '<div class="a lab" style="left:80px;top:300px">Antes de arrastar</div>'
@@ -226,8 +227,7 @@ def build():
         sl[0] = (CAPA, sl[0][1])
     secs = "".join(f'<section class="s {cls}" style="left:{(i) * W}px">{html}</section>' for i, (cls, html) in enumerate(sl))
     c1 = "#F6EEE6" if CAPA == "dark" else "#17110c"
-    giant = (f'<div class="giant" style="color:{c1};clip-path:inset(-50px calc(100% - 1022px) -50px -50px)">SUA H<span class="r">ORA</span></div>'
-             '<div class="giant" style="clip-path:inset(-50px -50px -50px 1022px)">SUA H<span class="r">ORA</span></div>')
+    giant = f'<div class="giant" style="color:{c1}">SUA <span class="r">HORA</span></div>'
     doc = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
            '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">'
            f'<style>{CSS}</style></head><body><div id="pano">{secs}{line_svg()}{giant}</div>'

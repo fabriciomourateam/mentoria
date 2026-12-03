@@ -76,8 +76,7 @@ def build():
     os.makedirs(out, exist_ok=True)
     sl = P.slides()
     secs = "".join(f'<section class="s {cls}" style="left:{i * P.W}px">{h}</section>' for i, (cls, h) in enumerate(sl))
-    giant = ('<div class="giant" style="clip-path:inset(-50px calc(100% - 1022px) -50px -50px)">SUA H<span class="r">ORA</span></div>'
-             '<div class="giant" style="clip-path:inset(-50px -50px -50px 1022px)">SUA H<span class="r">ORA</span></div>')
+    giant = '<div class="giant">SUA <span class="r">HORA</span></div>'
     doc = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
            '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">'
            f'<style>{P.CSS}{REEL_CSS}</style></head><body><div id="reel">'
