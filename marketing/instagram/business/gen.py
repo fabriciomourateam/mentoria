@@ -359,7 +359,8 @@ def slide(i, sl):
     return "\n".join(out)
 
 
-HYB = sys.argv[1:2] == ["hybrid"]
+HYB = sys.argv[1:2] in (["hybrid"], ["leve"])
+LEVE = sys.argv[1:2] == ["leve"]
 HYB_CSS = """
 :root{--paper:#F6EEE6;--ink:#0d0a08;--mute:rgba(246,238,230,.5)}
 #pano{background:linear-gradient(180deg,#0b0907,#130c07)}
@@ -386,6 +387,29 @@ HYB_CSS = """
 """
 
 
+LEVE_CSS = """
+:root{--paper:#F7F2EB;--ink:#17110c;--mute:rgba(23,17,12,.45)}
+#pano{background:#F7F2EB}
+.s{background:radial-gradient(60% 30% at 92% 104%,rgba(255,150,60,.16),transparent 70%),#F7F2EB;color:#17110c}
+.s::before{display:none}
+.chrome,.foot{color:rgba(23,17,12,.42)}
+.B{color:rgba(23,17,12,.78)} .B b{color:#17110c}
+.H{color:#17110c}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.lab{color:#E2601A!important}
+.foot .go{color:#E2601A}
+.ck i{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr{border-top:2px solid rgba(23,17,12,.12)} .tr .x{color:rgba(23,17,12,.4)} .tr .ok::before{color:#E2601A}
+.s.dark{background:radial-gradient(70% 40% at 90% 105%,rgba(255,138,42,.22),transparent 65%),#17110c;color:#F6EEE6}
+.dark .H,.dark .B b{color:#F6EEE6!important} .dark .B{color:rgba(246,238,230,.8)!important;opacity:1} .dark .chrome,.dark .foot{color:rgba(246,238,230,.45)}
+.dark .r{background:linear-gradient(90deg,#FF7A1A,#FFC15A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .lab{color:#FFB050!important}
+.box{background:linear-gradient(135deg,#F46A1E,#FF9A3A);border:none;border-radius:22px;box-shadow:0 18px 40px rgba(242,88,31,.25)}
+.box .H.r{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.box .lab{color:rgba(255,255,255,.75)!important}
+"""
+
+
 def thread_hyb(red_idx):
     y = LINE_Y
     x_end = 7 * 1080 + 860
@@ -397,7 +421,7 @@ def thread_hyb(red_idx):
   <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8640" y2="0"><stop offset="0" stop-color="#FF6A14"/><stop offset=".5" stop-color="#FF9A3A"/><stop offset="1" stop-color="#FFC15A"/></linearGradient>
   <filter id="gw" x="-2%" y="-200%" width="104%" height="500%"><feGaussianBlur stdDeviation="12"/></filter></defs>
   <g fill="none" stroke-linejoin="miter" clip-path="url(#ncr)">
-    <path d="{d}" stroke="url(#lg)" stroke-width="40" opacity=".5" filter="url(#gw)"/>
+    <path d="{d}" stroke="url(#lg)" stroke-width="40" opacity="{".18" if LEVE else ".5"}" filter="url(#gw)"/>
     <path d="{d}" stroke="url(#lg)" stroke-width="18"/>
   </g>
   <path d="{d}" fill="none" stroke="#140c06" stroke-width="18" clip-path="url(#cr)"/>
@@ -449,7 +473,7 @@ def build(slug, slides):
     doc = f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>{CSS}{HYB_CSS if HYB else ""}{DARK_CSS if DARK else ""}{GLASS_CSS if GLASS else ""}{FLOW_CSS if FLOW else ""}{GF_CSS if GLASS and FLOW else ""}</style></head>
+<style>{CSS}{HYB_CSS if HYB else ""}{LEVE_CSS if LEVE else ""}{DARK_CSS if DARK else ""}{GLASS_CSS if GLASS else ""}{FLOW_CSS if FLOW else ""}{GF_CSS if GLASS and FLOW else ""}</style></head>
 <body><div id="pano">
 {flowph(slides) if FLOW else ""}
 {cblocks(slides) if GLASS and FLOW else ""}
@@ -457,7 +481,7 @@ def build(slug, slides):
 {flow_overlay(slides, slug) if FLOW else ""}
 {"" if DARK else (thread_hyb(red_idx) if HYB else thread(red_idx))}
 </div>{FIT_JS}</body></html>"""
-    d = os.path.join(HERE, slug + ("-hybrid" if HYB else "") + ("-glassflow" if GLASS and FLOW else "-flow" if FLOW else "-glass" if GLASS else "-dark" if DARK else ""))
+    d = os.path.join(HERE, slug + ("-leve" if LEVE else "-hybrid" if HYB else "") + ("-glassflow" if GLASS and FLOW else "-flow" if FLOW else "-glass" if GLASS else "-dark" if DARK else ""))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(doc)
 
