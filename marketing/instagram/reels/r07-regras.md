@@ -1,6 +1,6 @@
 # Reels r07 · Sem regra escrita, cada conversa vira negociação (HeyGen via API, ~40s, 9:16)
 
-Status: **aguardando aprovação do Fabricio** (roteiro e legenda). Calendário: 15/12, 9h.
+Status: **descartado pelo Fabricio em 03/12** (não vai ser gravado). Fica só como registro.
 Tema escolhido fora da pauta próxima (preço, ticket, jornada, delegar, WhatsApp e check-in já estão nos carrosséis).
 
 ## Configuração (a que ficou ótima no r05)
