@@ -50,7 +50,7 @@ summary{cursor:pointer;font-weight:700}
 
 <div class="band">
   <h1>Calendário <span>@fabriciomoura.mentoria</span></h1>
-  <p class="sub">Tudo o que vai ao ar: 12h reels, 19h carrossel. Reels de um tema só entram 7 dias depois do carrossel. Nada vai ao ar sem a sua aprovação.</p>
+  <p class="sub">Tudo o que vai ao ar: 9h reels com avatar (3 por semana), 12h reels animado de carrossel (7+ dias depois do carrossel), 19h carrossel. Nada vai ao ar sem a sua aprovação.</p>
   <div class="legend" id="legend"></div>
   <div class="strip" id="strip"></div>
   <div class="days" id="days"></div>
@@ -60,7 +60,7 @@ summary{cursor:pointer;font-weight:700}
 
 <script>
 {
-const UPDATED = "03/12/2026, 11h";
+const UPDATED = "03/12/2026, 15h30";
 const TODAY = "2026-12-03";
 const ST = {pub:["Publicado","s-pub"], ag:["Agendado","s-ag"], pr:["Pronto, aguarda aprovação/fila","s-pr"], pl:["Planejado","s-pl"], fa:["Falhou","s-fa"], prod:["Em produção","s-pr"]};
 const COL = {pub:"var(--ok)", ag:"var(--or)", pr:"var(--wait)", prod:"var(--wait)", pl:"var(--plan)", fa:"var(--bad)"};
@@ -79,26 +79,32 @@ const P = [
 ["2026-12-03","19h","Carrossel","#2 Refém do WhatsApp (Responder na hora)","A conta que ninguém faz · modelo leve","ag"],
 ["2026-12-04","12h","Reels animado","Sua hora (#1)","post manual pelo app + música em alta; carrossel original saiu 23/11","pr"],
 ["2026-12-04","19h","Carrossel","#3 Bagunça (Check-in padrão)","A conta que ninguém faz · modelo leve","ag"],
+["2026-12-05","9h","Reels avatar","r02 Atender todo mundo deixa você invisível (nicho)","aprovado · post manual pelo app + música","pr"],
 ["2026-12-05","12h","Reels animado","Agenda cheia (c03 refeito)","pronto; post manual pelo app + música em alta","pr"],
 ["2026-12-05","19h","Carrossel","#4 Mês 2 (Plano mensal)","A conta que ninguém faz · modelo leve","ag"],
 ["2026-12-06","12h","Reels animado","Estrutura (c01 refeito)","","pl"],
 ["2026-12-06","19h","Carrossel","#5 Preço mínimo: quanto cobrar sem pagar pra trabalhar","finanças","pl"],
+["2026-12-07","9h","Reels avatar","r03 Sua segunda profissão: dono","aprovado · post manual pelo app + música","pr"],
 ["2026-12-07","12h","Reels animado","Quem vende hora (c02 refeito)","","pl"],
 ["2026-12-07","19h","Carrossel","#6 \"Quanto custa?\" no WhatsApp","conversão","pl"],
 ["2026-12-08","12h","Reels animado","Semana 1 do aluno (c05 refeito)","","pl"],
 ["2026-12-08","19h","Carrossel","#7 Indicação estruturada","captação","pl"],
+["2026-12-09","9h","Reels avatar","r05 Mil curtidas, zero aluno novo","aprovado · post manual pelo app + música","pr"],
 ["2026-12-09","12h","Reels animado","Renovação (c06 refeito)","","pl"],
 ["2026-12-09","19h","Carrossel","#8 Pró-labore: o seu dinheiro e o da empresa","finanças","pl"],
 ["2026-12-10","12h","Reels animado","Refém do WhatsApp (#2)","7 dias depois do carrossel","pr"],
 ["2026-12-10","19h","Carrossel","#9 Call de avaliação em 5 passos","conversão","pl"],
+["2026-12-11","9h","Reels avatar","r06 De 30 pra +200 alunos (bastidor)","precisa da história do Fabricio","pl"],
 ["2026-12-11","12h","Reels animado","Bagunça / check-in (#3)","7 dias depois do carrossel","pr"],
 ["2026-12-11","19h","Carrossel","#10 O que delegar primeiro","operação","pl"],
 ["2026-12-12","12h","Reels animado","Os 4 números (c07 refeito)","","pl"],
 ["2026-12-12","19h","Carrossel","#11 Jornada do aluno: onde ele desiste","retenção","pl"],
+["2026-12-13","9h","Reels avatar","r04 Entrega em PDF: o aluno não enxerga o que paga","aprovado · post manual pelo app + música; longe dos reels de renovação (09/12) e check-in (11/12)","pr"],
 ["2026-12-13","12h","Reels animado","Plano mensal (#4)","7 dias depois do carrossel","pl"],
 ["2026-12-13","19h","Carrossel","#12 Indicadores da semana em 10 minutos","números","pl"],
 ["2026-12-14","12h","Reels animado","Por trás das placas (c08 refeito)","","pl"],
 ["2026-12-14","19h","Carrossel","#13 Bastidor: a rotina do dono","precisa dos fatos e fotos do Fabricio","pl"],
+["2026-12-15","9h","Reels avatar","r07 (tema a definir)","","pl"],
 ["2026-12-15","12h","Reels animado","Preço mínimo (#5)","","pl"],
 ["2026-12-15","19h","Carrossel","#14 Ticket: consulta avulsa x programa","preço","pl"],
 ["2026-12-16","12h","Reels animado","\"Quanto custa?\" (#6)","","pl"],
@@ -112,10 +118,10 @@ const by = {}; P.forEach(r => (by[r[0]] = by[r[0]] || []).push(r));
 const dates = Object.keys(by).sort();
 const fut = dates.filter(d => d >= TODAY), past = dates.filter(d => d < TODAY);
 const slot = r => `<div class="slot ${ST[r[5]][1]}"><div class="hd"><span class="hr">${esc(r[1])}</span><span class="chip">${esc(r[2])}</span><span class="st">${ST[r[5]][0]}</span></div><h3>${esc(r[3])}</h3>${r[4]?`<p>${esc(r[4])}</p>`:""}</div>`;
-const day = d => { const x = dd(d); return `<div class="day ${d===TODAY?"today":""}"><div class="dt">${x.n}<small>${x.w}${d===TODAY?" · hoje":""}</small></div><div class="slots">${by[d].sort((a,b)=>a[1].localeCompare(b[1])).map(slot).join("")}</div></div>`; };
+const day = d => { const x = dd(d); return `<div class="day ${d===TODAY?"today":""}"><div class="dt">${x.n}<small>${x.w}${d===TODAY?" · hoje":""}</small></div><div class="slots">${by[d].sort((a,b)=>parseInt(a[1])-parseInt(b[1])).map(slot).join("")}</div></div>`; };
 document.getElementById("days").innerHTML = fut.map(day).join("");
 document.getElementById("past").innerHTML = past.slice().reverse().map(day).join("");
-document.getElementById("strip").innerHTML = fut.slice(0,14).map(d => { const x = dd(d); const s = by[d].sort((a,b)=>a[1].localeCompare(b[1])); return `<div class="dcol ${d===TODAY?"today":""}"><div class="n">${x.n.slice(0,2)}</div><div class="w">${x.w}</div>${s.map(r=>`<i title="${esc(r[1]+" "+r[3])}" style="background:${COL[r[5]]}"></i>`).join("")}</div>`; }).join("");
+document.getElementById("strip").innerHTML = fut.slice(0,14).map(d => { const x = dd(d); const s = by[d].sort((a,b)=>parseInt(a[1])-parseInt(b[1])); return `<div class="dcol ${d===TODAY?"today":""}"><div class="n">${x.n.slice(0,2)}</div><div class="w">${x.w}</div>${s.map(r=>`<i title="${esc(r[1]+" "+r[3])}" style="background:${COL[r[5]]}"></i>`).join("")}</div>`; }).join("");
 document.getElementById("upd").textContent = "Atualizado em " + UPDATED + ". Eu atualizo esta página a cada mudança na pauta.";
 }
 </script>

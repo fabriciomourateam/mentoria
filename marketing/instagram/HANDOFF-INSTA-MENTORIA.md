@@ -117,3 +117,11 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
 - `marketing/apresentacao-comercial/` (deck 15 slides + `resumo-guilherme.md`).
 - Bio sugerida sem promessa de renda (ex.: "+200 alunos ativos no meu time"); handle @fabriciomoura.mentoria.
 - Prospecção ativa por DM: a API da Meta não manda DM fria (só resposta em 24h ou 1 resposta privada a comentário).
+
+## 7. Reels com avatar HeyGen (03/12, chat dos reels)
+- Pasta `marketing/instagram/reels/`: temas em `TEMAS-AVATAR.md`, roteiros r02 a r05 aprovados (vídeo + legenda), cada um com
+  `rXX-*/reel.mp4` (1080×1920, alta qualidade) e `rXX-*/montagem.html` (telas embutidas). Motor: `reels/render-montagem.cjs`.
+- Look certo: "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57`; voz Professional FMTEAM. Geração pela API: ~26 créditos por ~40s.
+- Calendário proposto: **9h reels avatar** (a cada 2 dias), 12h reels animado de carrossel (7+ dias depois), 19h carrossel.
+  r02 05/12, r03 07/12, r05 09/12, r06 11/12 (falta a história), r04 13/12. Post manual pelo app com música.
+
