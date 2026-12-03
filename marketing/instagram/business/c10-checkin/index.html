@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:Inter,sans-serif}
+#pano{position:relative;width:8640px;height:1350px;overflow:hidden;background:#F7F2EB;color:#17110c}
+.s{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden;
+ background:radial-gradient(60% 30% at 92% 104%,rgba(255,150,60,.14),transparent 70%),#F7F2EB}
+.s.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+.s.dark{background:radial-gradient(70% 40% at 90% 105%,rgba(255,138,42,.25),transparent 65%),#17110c;color:#F6EEE6}
+.a{position:absolute}
+.chrome{top:58px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,17,12,.42)}
+.dark .chrome{color:rgba(246,238,230,.45)} .orange .chrome{color:rgba(20,12,6,.55)}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.04;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .r{background:linear-gradient(90deg,#FF7A1A,#FFC15A);-webkit-background-clip:text;background-clip:text}
+.lab{font-family:"Space Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E2601A}
+.dark .lab{color:#FFB050} .orange .lab{color:#140c06}
+.B{font-size:46px;line-height:1.3;font-weight:500;color:rgba(23,17,12,.78)} .B b{color:#17110c;font-weight:800}
+.dark .B{color:rgba(246,238,230,.8)} .dark .B b{color:#fff}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1.05}
+.dark .hw{color:#FFB050}
+.circ{position:relative;display:inline-block;white-space:nowrap}
+.hand{position:absolute;left:-7%;top:-22%;width:114%;height:144%;overflow:visible;pointer-events:none}
+.hand path,.harrow path{fill:none;stroke:#E8511A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.dark .hand path,.harrow.lt path{stroke:#FFB050}
+.harrow{position:absolute;overflow:visible;z-index:6}
+.giant{position:absolute;left:74px;top:425px;font-family:Anton,sans-serif;font-size:262px;line-height:.9;white-space:nowrap;z-index:5;color:#17110c;letter-spacing:-.005em}
+/* WhatsApp */
+.wa{background:#EFE7DE;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(60,30,10,.18),0 2px 0 rgba(255,255,255,.6) inset;transform:rotate(-2deg)}
+.wa .hd{background:#1F2C33;color:#E9EDEF;display:flex;align-items:center;gap:16px;padding:16px 24px;font-size:30px;font-weight:600}
+.wa .hd i{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#9fb3bd,#6d8591)}
+.wa .hd small{display:block;font-size:18px;font-weight:400;opacity:.7}
+.wa .bd{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.wa .m{align-self:flex-start;background:#fff;border-radius:0 18px 18px 18px;padding:14px 20px 10px;font-size:34px;line-height:1.25;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa .m em{display:block;text-align:right;font-style:normal;font-size:17px;color:#8696a0;margin-top:4px}
+/* quiz */
+.opt{display:flex;align-items:center;gap:26px;background:#fff;border:2.5px solid rgba(23,17,12,.12);border-radius:22px;padding:20px 28px;font-family:Anton,sans-serif;font-size:72px;box-shadow:0 10px 24px rgba(60,30,10,.06)}
+.opt i{font-style:normal;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:"Space Mono",monospace;font-weight:700;font-size:30px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A)}
+/* cronômetro */
+.digits{font-family:Anton,sans-serif;font-size:130px;color:#140c06;text-align:center;letter-spacing:.02em}
+.part{font-family:Anton,sans-serif;font-size:76px;color:#140c06;line-height:1.05} .part span{display:block;font-family:"Space Mono",monospace;font-size:28px;font-weight:700;letter-spacing:.08em;opacity:.65}
+/* cupom */
+.rc{background:#FFFDF8;font-family:"Space Mono",monospace;font-size:32px;line-height:1.55;color:#2a221c;padding:46px 44px 70px;transform:rotate(3deg);
+ box-shadow:0 30px 60px rgba(60,30,10,.20);
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),95% 100%,90% calc(100% - 18px),85% 100%,80% calc(100% - 18px),75% 100%,70% calc(100% - 18px),65% 100%,60% calc(100% - 18px),55% 100%,50% calc(100% - 18px),45% 100%,40% calc(100% - 18px),35% 100%,30% calc(100% - 18px),25% 100%,20% calc(100% - 18px),15% 100%,10% calc(100% - 18px),5% 100%,0 calc(100% - 18px))}
+.rc .c{text-align:center} .rc .row{display:flex;justify-content:space-between} .rc hr{border:none;border-top:3px dashed #b9ada0;margin:14px 0}
+.rc .tot{font-weight:700;font-size:38px}
+/* notas */
+.notes{background:#FFFEFB;border-radius:30px;box-shadow:0 24px 50px rgba(60,30,10,.16);overflow:hidden;transform:rotate(-1.5deg)}
+.notes .top{display:flex;justify-content:space-between;padding:22px 30px 6px;color:#E0A100;font-size:28px;font-weight:600}
+.notes .t{padding:6px 30px 0;font-size:44px;font-weight:800}
+.notes .d{padding:2px 30px 10px;font-size:20px;color:#999}
+.notes .li{display:flex;align-items:center;gap:20px;padding:12px 30px;font-size:36px;border-top:1px solid #f0ebe3}
+.notes .li i{width:34px;height:34px;border-radius:50%;border:2.5px solid #cfc6bb}
+.notes .li span{margin-left:auto;font-family:Caveat,cursive;font-weight:700;font-size:40px;color:#E8511A}
+/* CTA */
+.box{background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:24px;padding:34px 40px;box-shadow:0 20px 44px rgba(242,88,31,.28);color:#fff}
+.box .H{font-size:104px;line-height:1;white-space:nowrap}
+.box .lab{color:rgba(255,255,255,.8)}
+svg#line{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.obj{z-index:4}
+
+/* tela de bloqueio */
+.lock{background:linear-gradient(170deg,#2b2320,#120d0a);border-radius:44px;padding:34px 30px 30px;color:#fff;box-shadow:0 30px 60px rgba(40,20,5,.28);transform:rotate(2deg)}
+.lock .tm{text-align:center;font-size:120px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.lock .dt{text-align:center;font-size:28px;opacity:.75;margin:6px 0 22px}
+.lock .nt{background:rgba(255,255,255,.14);border-radius:24px;padding:16px 20px;margin-top:12px;font-size:26px;line-height:1.25}
+.lock .nt b{display:flex;justify-content:space-between;font-size:20px;font-weight:600;opacity:.75;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.lock .more{text-align:center;font-size:24px;opacity:.65;margin-top:14px}
+/* tempo de uso */
+.st{background:#fff;border-radius:30px;padding:30px 34px;box-shadow:0 24px 50px rgba(60,30,10,.16);transform:rotate(-2deg)}
+.st .h{font-size:22px;font-weight:700;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em}
+.st .big{font-size:76px;font-weight:800;letter-spacing:-.03em;margin:4px 0 14px}
+.st .bars{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:2px solid #eee;padding-bottom:4px}
+.st .bars i{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#34C759,#25A244)}
+.st .days{display:flex;gap:14px;font-size:18px;color:#8e8e93;margin-top:6px} .st .days span{flex:1;text-align:center}
+.st .app{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600;margin-top:18px}
+.st .app i{width:46px;height:46px;border-radius:12px;background:#25D366}
+.st .app.ig i{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+.st .app span{margin-left:auto;color:#8e8e93;font-weight:500}
+/* mensagem automática */
+.auto{background:#EFE7DE;border-radius:28px;padding:26px 24px;box-shadow:0 24px 50px rgba(60,30,10,.16);transform:rotate(-1.5deg)}
+.auto .lb{font-size:20px;color:#667781;text-align:center;margin-bottom:14px}
+.auto .m{background:#D9FDD3;border-radius:18px 0 18px 18px;padding:18px 22px 12px;font-size:32px;line-height:1.3;margin-left:40px}
+.auto .m em{display:block;text-align:right;font-style:normal;font-size:18px;color:#53bdeb;margin-top:6px}
+.hrs{font-family:"Space Mono",monospace;font-size:24px;font-weight:700;color:#140c06;opacity:.75}
+
+/* chat com formatos misturados */
+.mix{background:#EFE7DE;border-radius:28px;padding:22px;box-shadow:0 24px 50px rgba(60,30,10,.18);transform:rotate(-2deg);display:flex;flex-direction:column;gap:12px}
+.mix .m{align-self:flex-start;background:#fff;border-radius:0 18px 18px 18px;padding:14px 18px 10px;font-size:30px;line-height:1.25;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.mix .m em{display:block;text-align:right;font-style:normal;font-size:17px;color:#8696a0;margin-top:4px}
+.mix .au{display:flex;align-items:center;gap:14px;min-width:420px}
+.mix .au b{width:46px;height:46px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff;font-size:20px}
+.mix .au i{flex:1;height:34px;background:repeating-linear-gradient(90deg,#8696a0 0 4px,transparent 4px 9px);-webkit-mask:linear-gradient(180deg,transparent 30%,#000 30% 70%,transparent 70%);opacity:.8}
+.mix .ph{width:300px;height:170px;border-radius:12px;background:linear-gradient(135deg,#c9b8a6,#8d7a68);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:600}
+/* formulário */
+.form{background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 24px 50px rgba(60,30,10,.16);border-top:14px solid #F2581F;transform:rotate(2deg)}
+.form .t{font-size:40px;font-weight:800} .form .sub{font-size:22px;color:#8e8e93;margin-bottom:12px}
+.form .f{margin-top:14px;font-size:24px;font-weight:600;color:#555}
+.form .v{margin-top:6px;border-bottom:2px solid #eee;padding-bottom:6px;font-size:32px;font-weight:700;color:#17110c}
+.form .ph3{display:flex;gap:10px;margin-top:8px} .form .ph3 i{flex:1;height:90px;border-radius:10px;background:linear-gradient(135deg,#e7ddd1,#c9b8a6);display:grid;place-items:center;font-style:normal;font-size:18px;color:#6b5b4b}
+.form .dots{display:flex;gap:10px;margin-top:8px} .form .dots i{width:34px;height:34px;border-radius:50%;background:#F2581F} .form .dots i.o{background:#eee}
+.mk{font-family:Anton,sans-serif;font-size:44px;line-height:1.05;text-transform:uppercase}
+.mk span{display:block;font-family:Inter,sans-serif;text-transform:none;font-size:28px;font-weight:500;color:rgba(246,238,230,.75);margin-top:6px;line-height:1.25}
+</style></head><body><div id="pano"><section class="s " style="left:0px"><div class="a chrome"><span>Fabricio Moura</span><span>01/08</span></div><div class="a lab" style="left:80px;top:170px">A conta que ninguém faz #3</div><div class="a" style="left:80px;top:210px;font-size:56px;font-weight:700;letter-spacing:-.025em">Cada aluno manda de um jeito?</div><div class="a" style="left:80px;top:755px;width:940px;font-size:80px;line-height:1.1;font-weight:800;letter-spacing:-.035em">Parece atenção individual. Mas cobra caro no seu <span class="circ">tempo<svg class="hand" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M183.6,28.6 L188.4,32.8 L192.5,37.1 L195.5,41.7 L197.1,46.5 L196.8,51.4 L194.6,56.1 L190.6,60.5 L185.4,64.6 L179.5,68.3 L173.6,71.8 L167.9,75.3 L162.4,78.8 L156.9,82.5 L150.8,86.3 L143.7,89.9 L135.5,92.9 L126.1,95.1 L116.1,96.4 L105.7,96.6 L95.4,96.0 L85.6,94.8 L76.2,93.1 L67.3,91.3 L58.6,89.2 L50.3,86.9 L42.4,84.3 L35.3,81.2 L29.2,77.6 L24.3,73.6 L20.7,69.3 L18.0,65.0 L15.8,60.6 L13.7,56.2 L11.7,51.7 L9.8,47.1 L8.5,42.2 L8.4,37.2 L10.0,32.2 L13.8,27.4 L19.6,23.2 L27.2,19.7 L35.8,16.9 L45.0,14.8 L54.0,13.0 L62.9,11.5 L71.5,10.0 L80.1,8.5 L88.9,7.1 L98.0,6.1 L107.4,5.7 L116.9,6.0 L126.1,7.0 L135.0,8.6 L143.4,10.8 L151.4,13.2 L159.2,15.9 L166.8,18.9 L174.0,22.2 L180.4,26.0 L185.6,30.2 L189.1,34.9 L190.5,39.9 L190.0,44.9 L187.9,49.8 L184.8,54.4 L181.4,58.7 L178.1,62.9 L175.1,67.1 L172.3,71.4 L169.1,75.9" vector-effect="non-scaling-stroke"/></svg></span>.</div><div class="a hw" style="left:80px;top:1160px;font-size:72px">arrasta e confere →</div></section><section class="s " style="left:1080px"><div class="a chrome"><span>Fabricio Moura</span><span>02/08</span></div><div class="a lab" style="left:80px;top:250px">Como chega hoje</div><div class="a H" style="left:80px;top:295px;width:920px;font-size:112px">Áudio, foto solta, <span class="r">texto à meia-noite.</span></div><div class="a obj mix" style="left:80px;top:750px;width:660px"><div class="m au"><b>▶</b><i></i>4:12<em>18:03</em></div><div class="m"><div class="ph">foto</div><em>21:40</em></div><div class="m">segue meu peso, 82,4. ontem era 83 mas comi fora<em>00:14</em></div></div><div class="a hw" style="left:770px;top:860px;width:290px;font-size:58px;transform:rotate(-4deg)">e você<br>caçando<br>o peso no<br>meio disso.</div><svg class="harrow " style="left:760px;top:1180px;width:70px;height:60px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M95,10 C 60,5 20,30 5,85" vector-effect="non-scaling-stroke"/><path d="M18,72 L5,88 L1,66" vector-effect="non-scaling-stroke"/></svg><div class="a lab" style="left:80px;top:1290px;color:rgba(23,17,12,.35);font-size:16px">exemplo ilustrativo</div></section><section class="s " style="left:2160px"><div class="a chrome"><span>Fabricio Moura</span><span>03/08</span></div><div class="a lab" style="left:80px;top:300px">Antes de arrastar</div><div class="a H" style="left:80px;top:350px;width:920px;font-size:112px">Chuta: quanto leva <span class="r">cada check-in?</span></div><div class="a" style="left:80px;top:760px;width:600px;display:flex;flex-direction:column;gap:22px"><div class="opt"><i>A</i>10 min</div><div class="opt"><i>B</i>20 min</div><div class="opt"><i>C</i>30 min</div></div><div class="a hw" style="left:720px;top:900px;width:320px;font-size:58px;transform:rotate(-5deg)">comenta<br>seu chute<br>e arrasta</div><svg class="harrow " style="left:800px;top:1120px;width:120px;height:110px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,10 C 40,5 80,30 95,85" vector-effect="non-scaling-stroke"/><path d="M82,72 L95,88 L99,66" vector-effect="non-scaling-stroke"/></svg></section><section class="s orange" style="left:3240px"><div class="a chrome"><span>Fabricio Moura</span><span>04/08</span></div><div class="a lab" style="left:80px;top:150px">Exemplo ilustrativo · 40 alunos</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:120px;color:#140c06;white-space:nowrap">40 check-ins<span style="color:#fff">.</span></div><div class="a" style="left:80px;top:810px;width:920px"><div class="H" style="font-size:132px;color:#140c06">= 13h a menos.</div><div class="B" style="font-size:40px;color:#140c06;margin-top:10px">Por semana, só por padronizar o formato. <b>É tempo pra atender mais gente.</b></div></div></section><section class="s " style="left:4320px"><div class="a chrome"><span>Fabricio Moura</span><span>05/08</span></div><div class="a lab" style="left:80px;top:150px">Resposta</div><div class="a H" style="left:80px;top:190px;white-space:nowrap;font-size:132px">Letra <span class="r">C.</span></div><div class="a B" style="left:80px;top:380px;width:390px;font-size:38px">Com um formulário padrão, <b>cai pra 10.</b></div><div class="a obj form" style="left:490px;top:250px;width:540px"><div class="t">Check-in semanal</div><div class="sub">toda segunda · 2 minutos</div><div class="f">Peso em jejum (kg)</div><div class="v">82,4</div><div class="f">Cintura (cm)</div><div class="v">86</div><div class="f">Fotos</div><div class="ph3"><i>frente</i><i>lado</i><i>costas</i></div><div class="f">Como foi a semana?</div><div class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></div><div class="f">Maior dificuldade</div><div class="v"><span class="circ">fim de semana<svg class="hand" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M184.4,28.4 L189.6,32.5 L193.6,37.0 L196.0,41.7 L196.5,46.5 L195.0,51.3 L191.8,55.9 L187.4,60.2 L182.6,64.1 L177.8,67.9 L173.3,71.7 L169.0,75.7 L164.4,79.8 L159.2,83.9 L152.8,87.7 L145.0,91.1 L136.0,93.6 L126.1,95.1 L115.8,95.8 L105.6,95.6 L95.5,95.0 L85.9,93.9 L76.5,92.7 L67.3,91.2 L58.4,89.4 L50.0,87.1 L42.3,84.3 L35.7,81.0 L30.2,77.2 L25.7,73.1 L22.0,69.0 L18.7,64.8 L15.3,60.6 L12.0,56.3 L8.8,51.8 L6.4,47.0 L5.3,42.0 L6.2,36.9 L9.4,32.0 L14.7,27.6 L21.7,23.9 L29.7,20.7 L38.2,18.1 L46.7,15.8 L54.9,13.7 L63.0,11.6 L71.2,9.5 L79.7,7.7 L88.7,6.3 L98.0,5.5 L107.5,5.4 L116.9,6.0 L126.0,7.2 L134.8,8.8 L143.4,10.7 L151.9,12.9 L160.3,15.3 L168.3,18.2 L175.4,21.6 L181.3,25.7 L185.4,30.3 L187.5,35.2 L187.8,40.2 L186.6,45.1 L184.5,49.8 L182.3,54.3 L180.3,58.6 L178.7,63.0 L177.0,67.5 L174.9,72.2 L171.7,76.9" vector-effect="non-scaling-stroke"/></svg></span></div></div><div class="a hw" style="left:90px;top:1000px;width:400px;font-size:60px;transform:rotate(-4deg)">mesmas perguntas,<br>todo aluno.</div><svg class="harrow " style="left:330px;top:1150px;width:200px;height:90px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,10 C 40,5 80,30 95,85" vector-effect="non-scaling-stroke"/><path d="M82,72 L95,88 L99,66" vector-effect="non-scaling-stroke"/></svg></section><section class="s dark" style="left:5400px"><div class="a chrome"><span>Fabricio Moura</span><span>06/08</span></div><div class="a lab" style="left:80px;top:122px">O padrão</div><div class="a H" style="left:80px;top:160px;width:920px;font-size:110px">Um check-in <span class="r">que escala.</span></div><div class="a mk" style="left:80px;top:450px;width:440px"><span style="display:inline;font-family:Anton;font-size:44px;color:#FFB050">1.</span> Dia fixo na semana<span>Todo aluno manda no mesmo dia.</span></div><div class="a mk" style="left:560px;top:450px;width:440px"><span style="display:inline;font-family:Anton;font-size:44px;color:#FFB050">2.</span> Mesmas perguntas<span>Pra todos, sempre na mesma ordem.</span></div><div class="a mk" style="left:80px;top:770px;width:440px"><span style="display:inline;font-family:Anton;font-size:44px;color:#FFB050">3.</span> Mesmo formato<span>Peso, medidas e fotos do mesmo jeito.</span></div><div class="a mk" style="left:560px;top:770px;width:440px"><span style="display:inline;font-family:Anton;font-size:44px;color:#FFB050">4.</span> Resposta com ajuste<span>Você devolve o próximo passo.</span></div></section><section class="s " style="left:6480px"><div class="a chrome"><span>Fabricio Moura</span><span>07/08</span></div><div class="a lab" style="left:80px;top:150px">Faz hoje</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:120px">Monta o seu <span class="r">formulário.</span></div><div class="a obj notes" style="left:110px;top:740px;width:640px"><div class="top"><span>‹ Notas</span><span>OK</span></div><div class="t">Modelo de check-in</div><div class="d">Google Forms, Typeform ou o seu app</div><div class="li"><i></i>Peso em jejum</div><div class="li"><i></i>Cintura</div><div class="li"><i></i>3 fotos: frente, lado, costas</div><div class="li"><i></i>Nota da semana (1 a 5)</div><div class="li"><i></i>Maior dificuldade</div></div><div class="a hw" style="left:790px;top:880px;width:270px;font-size:56px;transform:rotate(4deg)">copia<br>esse<br>modelo</div><div class="a hw" style="left:790px;top:1150px;width:270px;font-size:46px;transform:rotate(-3deg)">salva pra<br>montar<br>hoje ✓</div></section><section class="s " style="left:7560px"><div class="a chrome"><span>Fabricio Moura</span><span>08/08</span></div><div class="a H" style="left:80px;top:190px;width:920px;font-size:112px">Como chegam os <span class="r">check-ins hoje?</span></div><div class="a obj box" style="left:80px;top:840px;width:920px"><div class="lab">Quer aplicar isso no seu negócio?</div><div class="H">Comenta MENTORIA</div></div><div class="a" style="left:80px;top:1085px;width:170px;height:170px;border-radius:50%;background:url(../fotos/retrato.jpg) 43% 25%/240% auto;box-shadow:0 0 0 6px #fff,0 0 0 9px #FF9A3A"></div><div class="a B" style="left:290px;top:1090px;width:730px;font-size:38px">Eu te chamo no direct pra uma <b>avaliação gratuita</b> do seu cenário. Ou toca no link da bio.</div></section><svg id="line" width="8640" height="1350" viewBox="0 0 8640 1350">
+<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8640" y2="0"><stop offset="0" stop-color="#F2581F"/><stop offset=".55" stop-color="#FF8A2A"/><stop offset="1" stop-color="#FFB050"/></linearGradient>
+<clipPath id="co"><rect x="3240" y="0" width="1080" height="1350"/></clipPath>
+<clipPath id="nco"><rect x="0" y="0" width="3240" height="1350"/><rect x="4320" y="0" width="8640" height="1350"/></clipPath>
+<filter id="gw" x="-2%" y="-300%" width="104%" height="700%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#nco)">
+ <path d="M40,700 L3410,700 L3410,400 L3640,400 L3640,700 L3880,700 L3880,600 L4110,600 L4110,700 L8460,700 L8460,795" stroke="url(#lg)" stroke-width="34" opacity=".16" filter="url(#gw)"/>
+ <path d="M40,700 L3410,700 L3410,400 L3640,400 L3640,700 L3880,700 L3880,600 L4110,600 L4110,700 L8460,700 L8460,795" stroke="url(#lg)" stroke-width="16"/></g>
+<path d="M40,700 L3410,700 L3410,400 L3640,400 L3640,700 L3880,700 L3880,600 L4110,600 L4110,700 L8460,700 L8460,795" fill="none" stroke="#140c06" stroke-width="16" stroke-linejoin="round" clip-path="url(#co)"/>
+<text x="3525" y="490" text-anchor="middle" font-family="Anton" font-size="64" fill="#fff">30 MIN</text><text x="3995" y="576" text-anchor="middle" font-family="Anton" font-size="64" fill="#140c06">10 MIN</text><text x="3525" y="750" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">HOJE</text><text x="3995" y="750" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">COM PADRÃO</text><circle cx="5570" cy="700" r="26" fill="#FFB050"/><text x="5570" y="711" text-anchor="middle" font-family="Anton" font-size="32" fill="#17110c">1</text><circle cx="5800" cy="700" r="26" fill="#FFB050"/><text x="5800" y="711" text-anchor="middle" font-family="Anton" font-size="32" fill="#17110c">2</text><circle cx="6040" cy="700" r="26" fill="#FFB050"/><text x="6040" y="711" text-anchor="middle" font-family="Anton" font-size="32" fill="#17110c">3</text><circle cx="6270" cy="700" r="26" fill="#FFB050"/><text x="6270" y="711" text-anchor="middle" font-family="Anton" font-size="32" fill="#17110c">4</text>
+<path d="M8426,790 L8494,790 L8460,832 Z" fill="#FF9A3A"/>
+</svg><div class="giant" style="top:400px;font-size:250px">BAGUNÇA<span class="r">.</span></div></div><script>document.fonts.ready.then(()=>{document.body.dataset.ready="1"})</script></body></html>

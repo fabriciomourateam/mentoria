@@ -60,7 +60,11 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
 - Enquanto o token não for renovado no ViralOS, tudo que vencer vai falhar. Pedir pro Fabricio reconectar a conta.
 
 ## 3d. Decisões de 03/12
-- Ritmo: **2 posts/dia** (carrossel 19h + reels animado do carrossel 12h); quando houver reels HeyGen, até 3/dia.
+- Ritmo: **2 posts/dia** (carrossel 19h + reels 12h); quando houver reels HeyGen, até 3/dia.
+- **Regra do Fabricio: o reels animado de um carrossel só vai ao ar 1 semana (7+ dias) depois do carrossel**, pra não repetir em cima.
+  Slot das 12h: reels de carrosséis publicados há 7+ dias (ex.: "Sua hora" saiu 23/11; c09 → a partir de 10/12; c10 → a partir de 11/12).
+- Capas: alternar 3 modelos: A tipográfica (atual), B com foto ao lado do título (aguardando fotos novas do Fabricio), C objeto na capa.
+- c10 "Check-in padrão" = #3 (`proto_check.py` → `c10-checkin/`), substitui o antigo de 04/12 após aprovação.
 - Os 3 posts da fila (estilo escuro) serão refeitos no estilo leve. Feito: **c09 "Responder na hora" = A conta que ninguém faz #2**
   (`proto_whats.py` → `c09-whatsapp/`, legenda em `legenda.txt`, reels em `reel.mp4`; legenda sem "não é X, é Y").
   Gerador de reels genérico: `REEL_MOD=<modulo> python3 reel_hora.py && node render-reel.cjs <pasta>`.
