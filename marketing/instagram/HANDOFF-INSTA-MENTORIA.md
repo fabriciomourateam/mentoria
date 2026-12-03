@@ -66,6 +66,8 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   Gerador de reels genérico: `REEL_MOD=<modulo> python3 reel_hora.py && node render-reel.cjs <pasta>`.
 - Vigia da fila: tarefa agendada `trig_01FbgaASdKx3eUws2VDvRX7e` (9h03, 12h03, 19h03 BRT, sessão nova, push):
   roda run-due, confere done+mediaId, avisa token caído e fila vazia. Não cria nem apaga agendamento.
+- 03/12: c09 aprovado e agendado (2e77a91c, 03/12 19h); antigo f3010785 cancelado. Reconexão da conta: link
+  https://vira-los.fly.dev/api/ig-accounts/connect?key=mentoria (conferir se connectedAt mudou em GET /api/ig-accounts).
 - ViralOS: agendamento de **reels (vídeo)** ainda não confirmado no /api/ig-accounts (só carrossel de imagens conhecido).
 
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
