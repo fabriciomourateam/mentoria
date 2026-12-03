@@ -1,6 +1,26 @@
 # Reels r03 · Técnico x dono: ninguém te ensinou a gerir (HeyGen, ~40s, 9:16)
 
-Status: **aguardando aprovação do Fabricio** (roteiro e legenda). Nada é gerado nem agendado antes do ok.
+Status (03/12): roteiro aprovado; avatar gerado pelo Fabricio no HeyGen (vídeo 56d0b81e99b24825b2f712f776fd004e, 42,8s,
+"Sua segunda profissão: ser dono"), com pausas de 0,5s entre as frases, voz Professional FMTEAM, expressão Enthusiastic,
+velocidade "A lot faster". Montagem: `r03-tecnico-dono/reel.mp4` (camada `r03-tecnico-dono/montagem.html`), **aguardando aprovação**.
+Refazer: `node render-montagem.cjs r03-tecnico-dono <avatar.mp4> 15.4 22.8`.
+
+Texto final usado no HeyGen (ajustado por ele, com pausas de 0,5s entre as frases):
+```
+Você estudou ANOS pra atender aluno. E quantos dias você estudou pra GERIR? [0,5s]
+Fica até o final que eu te passo a sua primeira tarefa de dono! [0,5s]
+Na faculdade você aprendeu protocolo, avaliação, periodização....
+Ninguém te ensinou preço, processo, renovação. [0,5s]
+Aí você resolve tudo com o que sabe: mais atendimento, mais conteúdo, mais WhatsApp.
+E a consultoria cresce só até onde o seu braço alcança. [0,5s]
+Ser bom de técnica te trouxe até aqui! [0,5s]
+Pra passar daqui, você precisa assumir a SEGUNDA profissão: [0,5s] dono. [0,5s]
+A tarefa é essa: uma hora por semana, na agenda, sem aluno nenhum.
+Só você olhando pro negócio. Segunda de manhã, por exemplo!
+Assim você consegue enxergar o que está te impedindo de crescer. [0,5s]
+Comenta MENTORIA que eu te chamo pra uma avaliação gratuita do seu cenário!
+```
+Lição: as pausas de 0,5s no HeyGen deixam a fala melhor e facilitam a montagem (cada pausa vira um ponto de corte).
 
 ## Configuração no HeyGen
 - Avatar "Eu", look digital_twin `3511a19990f6474181132eff953d64ca`, voz padrão do look, engine heygen_voice
