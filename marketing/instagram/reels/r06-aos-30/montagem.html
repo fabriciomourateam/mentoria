@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Camada de telas animadas do reels r06 (aos 30), 1080x1920, fundo transparente.
+     Renderizada quadro a quadro por ../render-montagem.cjs e sobreposta ao MP4 do avatar.
+     Cada elemento: data-in / data-out (segundos) e data-a (animação de entrada). Tempos casados com as pausas da fala. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#17110c}
+.e{position:absolute;opacity:0;will-change:transform,opacity}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1}
+.lab{font-family:"Space Mono",monospace;font-size:26px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2601A}
+.full{left:0;top:0;width:1080px;height:1920px}
+.cream{background:radial-gradient(60% 30% at 92% 100%,rgba(255,150,60,.16),transparent 70%),#F7F2EB}
+.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+/* legenda sobre o avatar */
+.cap{left:60px;right:60px;top:1490px;text-align:center}
+.cap>span{display:inline-block;background:#F7F2EB;border-radius:22px;padding:18px 34px 14px;font-size:84px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* chips */
+.chip{font-family:Anton,sans-serif;font-size:66px;text-transform:uppercase;background:#F7F2EB;border-radius:999px;padding:14px 40px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35);white-space:nowrap}
+.chip.o{background:linear-gradient(135deg,#F46A1E,#FF9A3A);color:#fff}
+.strike{overflow:visible}
+.strike path,.harrow path,.circ path{fill:none;stroke:#E8511A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+/* cadeado */
+.lock{left:150px;right:150px;top:170px;background:#F7F2EB;border-radius:30px;padding:34px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.lock .H{font-size:78px}
+.lock svg{width:96px;height:110px;flex:none}
+.badge{right:40px;top:70px;background:#F7F2EB;border-radius:20px;padding:12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:40}
+.badge svg{width:38px;height:44px}
+.badge b{font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.06em}
+/* perfil */
+.prof{left:70px;top:300px;width:940px}
+.ph{display:flex;align-items:center;gap:30px;margin-bottom:34px}
+.ph i{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#F46A1E,#FFC15A);box-shadow:0 0 0 6px #F7F2EB,0 0 0 10px #E9DFD3}
+.ph .n{font-size:44px;font-weight:800}.ph .d{font-size:30px;color:#7a6d62;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:20px;font-family:Anton,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#fff;position:relative;overflow:hidden}
+.t1{background:linear-gradient(150deg,#f6b6c4,#d9768f)}.t2{background:linear-gradient(150deg,#5a6b7d,#273340)}.t3{background:linear-gradient(150deg,#a6d17a,#5b9a3a)}
+.t4{background:linear-gradient(150deg,#d8c3a5,#9c8263)}.t5{background:linear-gradient(150deg,#ffd36b,#f08a24)}.t6{background:linear-gradient(150deg,#8d8d8d,#3b3b3b)}
+.t7{background:linear-gradient(150deg,#7fd6c2,#2f8f7d)}.t8{background:linear-gradient(150deg,#9cb7ff,#4b62c9)}.t9{background:linear-gradient(150deg,#e3a6ff,#8b45b5)}
+.ilus{font-family:"Space Mono",monospace;font-size:20px;color:#9a8b7d;letter-spacing:.06em}
+/* post-its */
+.pi{width:360px;padding:30px 30px 26px;font-family:Caveat,cursive;font-weight:700;font-size:56px;line-height:1;color:#3a2a1c;box-shadow:0 14px 26px rgba(60,30,10,.18)}
+.py{background:#FFE58A}.pp{background:#FFC2A6}.pb{background:#CFE8FF}.pg{background:#D6F2C4}
+.pi small{display:block;font-family:"Space Mono",monospace;font-size:18px;letter-spacing:.08em;opacity:.6;margin-bottom:8px}
+.stamp{left:60px;right:60px;top:430px;text-align:center;transform-origin:50% 50%}
+.stamp span{display:inline-block;font-size:128px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A);padding:20px 40px 12px;border-radius:24px;box-shadow:0 24px 50px rgba(242,88,31,.4);transform:rotate(-4deg)}
+.cnt{right:60px;top:70px;font-family:"Space Mono",monospace;font-size:30px;font-weight:700;background:#17110c;color:#F7F2EB;border-radius:14px;padding:12px 20px}
+/* lista laranja */
+.it{left:90px;display:flex;align-items:center;gap:40px}
+.it i{font-style:normal;width:130px;height:130px;border-radius:50%;background:#140c06;color:#FFB050;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:80px;flex:none}
+.it .H{font-size:150px;color:#140c06}
+/* frase */
+.blank{display:inline-block;width:250px;border-bottom:12px solid #17110c;margin:0 10px;position:relative;height:110px;vertical-align:baseline}
+.blank .q{position:absolute;left:50%;top:-30px;transform:translateX(-50%) rotate(-6deg);font-size:150px}
+/* CTA */
+.cta{left:60px;right:60px;top:1430px;background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:30px;padding:34px 40px 30px;box-shadow:0 24px 50px rgba(0,0,0,.4);color:#fff;text-align:center}
+.cta .H{font-size:96px;white-space:nowrap}
+.cta .s{font-family:Inter;font-weight:700;font-size:36px;margin-top:10px;color:#fff}
+.wipe{left:-400px;top:-200px;width:1900px;height:2400px;background:linear-gradient(90deg,#F2581F,#FF9A3A);transform:skewX(-14deg);z-index:50;opacity:1}
+</style></head><body>
+<style>
+.big30{left:70px;top:130px;font-size:230px;line-height:.9;color:#F7F2EB;text-shadow:0 10px 30px rgba(0,0,0,.5)}
+.stairs{left:560px;top:170px;width:440px;height:360px}
+.step{position:absolute;height:22px;border-radius:6px;background:#F7F2EB;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.topo{position:absolute;font-family:Anton,sans-serif;font-size:46px;color:#fff;background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:12px;padding:6px 16px 2px;white-space:nowrap}
+.q{left:200px;right:200px;top:170px;background:#F7F2EB;border-radius:26px;padding:28px 34px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.q .H{font-size:84px}.q .qm{font-family:Anton,sans-serif;font-size:120px;line-height:.8;color:#F2581F}
+.ficha{left:110px;right:110px;top:330px;background:#fffefa;border-radius:20px;box-shadow:0 24px 50px rgba(60,30,10,.16);padding:44px 46px;transform:rotate(-1.5deg);font-family:"Space Mono",monospace;color:#4a3d32}
+.ficha .tt{font-family:Anton,sans-serif;font-size:72px;color:#17110c;margin-bottom:24px}
+.ficha .ln{display:flex;justify-content:space-between;font-size:30px;padding:16px 0;border-bottom:2px dashed #e2d8cb}
+.ficha .bl{filter:blur(7px)}
+.stamp2{left:170px;right:170px;top:860px;text-align:center}
+.stamp2 span{display:inline-block;font-family:Anton,sans-serif;font-size:96px;color:#E2601A;border:9px solid #E2601A;border-radius:18px;padding:14px 30px 6px;transform:rotate(-8deg);background:rgba(255,255,255,.6)}
+.tl{left:90px;right:90px;top:420px;height:200px}
+.tl .bar0{position:absolute;left:0;right:0;top:90px;height:14px;border-radius:7px;background:#e6ddd2}
+.tl .bar1{position:absolute;left:0;top:90px;height:14px;border-radius:7px;background:linear-gradient(90deg,#F2581F,#FF9A3A)}
+.tl .dot{position:absolute;top:72px;width:50px;height:50px;border-radius:50%;background:#17110c;border:8px solid #F7F2EB}
+.tl .lb{position:absolute;top:150px;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;color:#7a6d62}
+.yrs{left:90px;top:640px;font-family:Anton,sans-serif;font-size:220px;line-height:1;color:#17110c}
+.yrs small{font-size:80px;color:#E2601A}
+.ceil2{left:520px;width:520px;height:0;border-top:10px dashed #F7F2EB}
+.big200{left:80px;right:80px;top:560px;text-align:center;font-family:Anton,sans-serif;color:#fff;line-height:.95}
+</style>
+
+<!-- A · 30 anos, topo -->
+<div class="e H big30" data-in="0.05" data-out="3.1" data-a="drop">30<br>ANOS</div>
+<div class="e stairs" data-in="0.05" data-out="3.1" data-a="up">
+  <div class="step" style="left:0;top:300px;width:140px"></div>
+  <div class="step" style="left:100px;top:220px;width:140px"></div>
+  <div class="step" style="left:200px;top:140px;width:140px"></div>
+  <div class="step" style="left:300px;top:60px;width:140px"></div>
+  <div class="e topo" style="left:280px;top:-10px" data-in="1.6" data-out="3.1" data-a="pop">TOPO ✓</div>
+</div>
+<div class="e cap" data-in="0.05" data-out="3.1" data-a="up"><span class="H">NO <span class="r">TOPO</span> DA CARREIRA</span></div>
+
+<!-- B · loop: a pergunta -->
+<div class="e q" data-in="3.17" data-out="5.0" data-a="pop" data-shrink="1"><span class="qm">?</span><div><div class="lab">no final</div><div class="H">A <span class="r">PERGUNTA</span></div></div></div>
+<div class="e badge" data-in="5.0" data-out="18.43" data-a="pop"><b style="font-family:Anton;font-size:30px;color:#F2581F">?</b><b>A PERGUNTA</b></div>
+
+<!-- C · ficha funcional (corte) -->
+<div class="e full cream" data-in="5.56" data-out="9.64" data-a="cut"></div>
+<div class="e ficha" data-in="5.56" data-out="9.64" data-a="up">
+  <div class="tt">SERVIDOR PÚBLICO</div>
+  <div class="ln"><span>nome</span><span class="bl">Fabricio ••••••</span></div>
+  <div class="ln"><span>idade</span><span>30 anos</span></div>
+  <div class="ln"><span>matrícula</span><span class="bl">•••.•••-•</span></div>
+  <div class="ln"><span>nível</span><span>máximo</span></div>
+</div>
+<div class="e stamp2" data-in="7.6" data-out="9.64" data-a="slam"><span>GRADUAÇÃO MÁXIMA</span></div>
+
+<!-- D · tela em cima: 24 anos até aposentar -->
+<div class="e cream" style="left:0;top:0;width:1080px;height:1056px;box-shadow:0 10px 30px rgba(0,0,0,.35)" data-in="9.64" data-out="14.6" data-a="cut"></div>
+<div class="e H" style="left:90px;top:170px;font-size:84px" data-in="9.64" data-out="14.6" data-a="up">O PLANO ERA <span class="r">UM SÓ</span></div>
+<div class="e tl" data-in="9.64" data-out="14.6" data-a="cut"><div class="bar0"></div><div class="bar1" id="tlb"></div><div class="dot" id="tld" style="left:0"></div>
+  <div class="lb" style="left:0">HOJE</div><div class="lb" style="right:0">APOSENTADORIA</div></div>
+<div class="e yrs" data-in="11.55" data-out="14.6" data-a="up"><span id="yrs">0</span> <small>ANOS</small></div>
+
+<!-- E · segurança / teto -->
+<div class="e stairs" style="top:250px" data-in="14.67" data-out="18.4" data-a="up">
+  <div class="step" style="left:0;top:300px;width:140px"></div>
+  <div class="step" style="left:100px;top:220px;width:140px"></div>
+  <div class="step" style="left:200px;top:140px;width:140px"></div>
+  <div class="step" style="left:300px;top:60px;width:140px"></div>
+</div>
+<div class="e ceil2" id="ceil" style="top:150px" data-in="16.54" data-out="18.4" data-a="cut"></div>
+<div class="e hw" style="left:90px;top:200px;font-size:110px;transform:rotate(-5deg);color:#FFB050" data-in="16.54" data-out="18.4" data-a="pop">um teto</div>
+<div class="e cap" data-in="14.67" data-out="16.54" data-a="up"><span class="H">"<span class="r">SEGURANÇA</span>"</span></div>
+<div class="e cap" data-in="16.54" data-out="18.4" data-a="pop"><span class="H">PRA MIM, <span class="r">UM TETO</span></span></div>
+
+<!-- F · a pergunta (corte) -->
+<div class="e full cream" data-in="18.43" data-out="22.9" data-a="cut"></div>
+<div class="e lab" style="left:90px;top:330px;font-size:32px" data-in="18.43" data-out="22.9" data-a="up">a pergunta que eu me fiz</div>
+<div class="e H" style="left:90px;top:420px;font-size:136px;width:920px;line-height:1.05" data-in="19.93" data-out="22.9" data-a="up">EU QUERO ACEITAR ISSO POR MAIS <span class="r">24 ANOS?</span></div>
+<svg class="e harrow" style="left:620px;top:1180px;width:260px;height:200px" viewBox="0 0 100 100" preserveAspectRatio="none" data-in="21.3" data-out="22.9" data-a="draw"><path d="M90,95 C70,60 40,40 12,8" vector-effect="non-scaling-stroke"/><path d="M8,30 L10,6 L32,12" vector-effect="non-scaling-stroke"/></svg>
+<div class="e hw" style="left:300px;top:1400px;font-size:110px;transform:rotate(-4deg)" data-in="21.3" data-out="22.9" data-a="pop">não.</div>
+
+<!-- G · resposta e +200 -->
+<div class="e cap" data-in="22.93" data-out="24.94" data-a="up"><span class="H" style="font-size:72px">A RESPOSTA: <span class="r">CONSULTORIA ONLINE</span></span></div>
+<div class="e full orange" data-in="24.94" data-out="28.3" data-a="cut"></div>
+<div class="e lab" style="left:80px;right:80px;top:420px;text-align:center;color:#140c06;font-size:32px" data-in="24.94" data-out="28.3" data-a="up">hoje</div>
+<div class="e big200" data-in="24.94" data-out="28.3" data-a="slam"><div style="font-size:300px">+<span id="n200">0</span></div><div style="font-size:110px;color:#140c06">ALUNOS ATIVOS</div><div style="font-size:70px">NO MEU TIME</div></div>
+
+<!-- H · teto do seguidor -->
+<div class="e cap" data-in="28.35" data-out="30.42" data-a="up"><span class="H">CHEGOU NUM <span class="r">TETO?</span></span></div>
+<div class="e cap" data-in="30.42" data-out="32.0" data-a="pop"><span class="H" style="font-size:72px">A PERGUNTA PODE SER <span class="r">A MESMA</span></span></div>
+
+<!-- CTA -->
+<div id="flash" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;z-index:59;background:#0b0806"></div>
+<div class="e cta" data-in="32.56" data-out="99" data-a="up"><div class="H">COMENTA "MENTORIA"</div><div class="s">e eu te chamo pra uma avaliação gratuita do seu cenário</div></div>
+
+<div class="e wipe" data-wipe="5.56"></div>
+<div class="e wipe" data-wipe="18.43"></div>
+<div class="e wipe" data-wipe="24.94"></div>
+<div class="e wipe" data-wipe="28.3"></div>
+
+<script>
+const TOTAL=35.44;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const back=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const els=[...document.querySelectorAll('.e')].map(el=>({el,tin:+el.dataset.in,tout:+(el.dataset.out||99),a:el.dataset.a,base:el.style.transform||'',wipe:el.dataset.wipe!==undefined?+el.dataset.wipe:null,d:+(el.dataset.d||0.35)}));
+els.forEach(o=>{if(o.a==='draw')o.el.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1000;p.style.strokeDasharray=L;p.dataset.L=L;});});
+window.setT=function(t){
+  for(const o of els){
+    const s=o.el.style;
+    if(o.wipe!==null){const p=(t-(o.wipe-0.22))/0.44; if(p<=0||p>=1){s.opacity=0;continue;} s.opacity=1; s.transform=`translateX(${(-2100+p*4200).toFixed(1)}px) skewX(-14deg)`; continue;}
+    if(t<o.tin||t>=o.tout){s.opacity=0;continue;}
+    const p=(t-o.tin)/o.d; let tr='',op=1;
+    switch(o.a){
+      case 'cut': op=1; break;
+      case 'up': op=ease(p); tr=`translateY(${(1-ease(p))*60}px)`; break;
+      case 'left': op=ease(p); tr=`translateX(${(1-ease(p))*-260}px)`; break;
+      case 'drop': op=ease(p*1.5); tr=`translateY(${(1-back(p))*-140}px) rotate(${(1-ease(p))*-8}deg)`; break;
+      case 'pop': op=ease(p*1.6); tr=`scale(${(0.6+0.4*back(p)).toFixed(3)})`; break;
+      case 'stick': op=ease(p*2); tr=`scale(${(1.5-0.5*ease(p)).toFixed(3)})`; break;
+      case 'slam': op=ease(p*2); tr=`scale(${(2.2-1.2*ease(p*1.3)).toFixed(3)})`; break;
+      case 'swing': op=ease(p*3); tr=`translateY(${(1-ease(Math.min(1,p*1.6)))*-900}px) rotate(${Math.sin(p*9)*10*(1-ease(p))}deg)`; break;
+      case 'grow': op=1; tr=`scaleY(${ease(p)})`; break;
+      case 'draw': op=1; o.el.querySelectorAll('path').forEach((pa,i,arr)=>{const k=Math.min(1,Math.max(0,p*arr.length-i));pa.style.strokeDashoffset=pa.dataset.L*(1-ease(k));}); break;
+    }
+    // cadeado grande encolhe pro canto antes de sair
+    if(o.el.dataset.shrink && t>o.tout-0.35){const q=ease((t-(o.tout-0.35))/0.35);tr=`scale(${1-0.7*q})`;op=1-q;}
+    s.opacity=op.toFixed(3); s.transform=(tr+' '+o.base).trim();
+  }
+  // linha do tempo 0 -> 24 anos
+  const pT=Math.max(0,Math.min(1,(t-11.55)/1.6)); const eT=1-Math.pow(1-pT,3);
+  document.getElementById('tlb').style.width=(eT*100)+'%'; document.getElementById('tld').style.left=`calc(${eT*100}% - 25px)`;
+  document.getElementById('yrs').textContent=Math.round(24*eT);
+  // teto descendo
+  const pc=Math.max(0,Math.min(1,(t-16.54)/0.8)); document.getElementById('ceil').style.top=(150+130*(1-Math.pow(1-pc,3)))+'px';
+  // +200
+  const pn=Math.max(0,Math.min(1,(t-24.94)/1.3)); document.getElementById('n200').textContent=Math.round(200*(1-Math.pow(1-pn,3)));
+  // piscada escura do CTA (escuro total entre F e F+0.08)
+  const F=32.0, fl=document.getElementById('flash');
+  let fo=0; if(t>=F-0.04&&t<F) fo=(t-(F-0.04))/0.04; else if(t>=F&&t<F+0.08) fo=1; else if(t>=F+0.08&&t<F+0.2) fo=1-(t-F-0.08)/0.12;
+  fl.style.opacity=fo.toFixed(3);
+};
+document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>
