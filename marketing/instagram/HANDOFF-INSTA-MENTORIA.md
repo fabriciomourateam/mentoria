@@ -42,6 +42,16 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   pele suavizada; `retouch-trofeus.py` refaz o tratamento). As originais em alta ele mandou no chat; peça mais se precisar.
   Não usar foto com logo de terceiros (ex.: painel "Mansão Chronos").
 
+## 3b. Estilo novo em teste (03/12)
+- Glassflow/hybrid escuro: Fabricio achou carregado. Caminho atual: **estilo LEVE + recursos disruptivos** (ver DESIGN.md,
+  seção final). Protótipo do "Sua hora" em `business/c04-hora-real-proto` (gerado por `proto_hora.py`), aguardando ok.
+- Pedido dele: manter ideias assim (texto atravessando slide, objetos reais, anotações à mão, slide-pergunta, Notas, linha
+  que muda de forma) nos próximos posts. Ideia 4 (foto recortada atrás do título) foi descartada.
+- Destaques: só SOBRE, MÉTODO e COMO FUNCIONA (`business/destaques.py`). SOBRE e MÉTODO entregues pra postar;
+  COMO FUNCIONA aguarda confirmação das ferramentas e do MyShape. Pendente confirmar "entre um plantão e outro" (SOBRE 02).
+- Reels: ele quer 2+ posts/dia (carrossel 19h + reels). Usa avatar HeyGen "Eu" (look digital_twin 3511a199...). Teste
+  formato comparação (açaí) feito e montado com ffmpeg; voz mais animada = pontuação com !, speed 1.1, expressiveness alta.
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`

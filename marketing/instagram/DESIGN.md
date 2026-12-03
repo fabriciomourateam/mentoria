@@ -64,3 +64,17 @@ com brilho laranja no canto, laranja `#F2581F`, creme `#F4EFE8`, títulos em **A
 Ritmo: slides escuros, um slide laranja (o número) e um creme (a virada). Capa com foto do Fabricio
 (pasta `business/fotos/`, recortes provisórios da apresentação; trocar por originais em alta).
 Gerar: `python3 business/gen.py dark <slug...>` cria `business/<slug>-dark/`.
+
+## Estilo LEVE + recursos disruptivos (proposto em 03/12/2026, protótipo: business/c04-hora-real-proto)
+Fabricio achou o glassflow/hybrid escuro "carregado, pesado". Base nova: fundo creme `#F7F2EB`, tinta `#17110c`,
+destaque em degradê `#F2581F → #FF9A3A`, Anton caixa alta + Inter + Space Mono, um slide laranja (o número) e um
+slide escuro (a virada). Gerador do protótipo: `business/proto_hora.py` (render: script de 8 slides do render.cjs).
+Recursos que valem pra TODO carrossel novo (escolher 3–4 por post, nunca todos iguais):
+1. **Texto atravessando a emenda**: palavra gigante da capa corta no meio e termina no slide 2 (obriga a arrastar).
+2. **Objetos reais** no lugar de texto: print de WhatsApp, cronômetro, cupom fiscal, agenda, Notas do iPhone,
+   planilha. Sempre com "exemplo ilustrativo" quando simular conversa/número.
+3. **Anotações à mão** (fonte Caveat, laranja): círculo rabiscado, seta torta, comentário lateral.
+4. **Slide-pergunta** antes da resposta ("Chuta: ..." com opções A/B/C) pra gerar comentário e tensão.
+5. **Formato Notas/print** como objeto ou como carrossel inteiro, alternando com os mais produzidos.
+6. **A linha muda de forma** conforme o assunto: vira cronômetro, bifurca nas "duas saídas", vira escada, seta no CTA.
+Fora (decisão do Fabricio): capa com recorte da foto atrás do título.
