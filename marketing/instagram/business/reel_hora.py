@@ -2,7 +2,8 @@
 # Câmera passa slide a slide; linha se desenha; elementos entram em sequência; cronômetro conta; rabiscos se desenham.
 # Uso: python3 reel_hora.py && node render-reel.cjs c04-hora-real-proto  -> reel.mp4 (sem áudio: música entra no app)
 import os
-import proto_hora as P
+import importlib
+P = importlib.import_module(os.environ.get('REEL_MOD', 'proto_hora'))
 
 DUR = [3.2, 3.6, 3.6, 3.6, 3.8, 3.6, 3.6, 4.4]   # segundos por slide (o último segura o CTA)
 BAND = 285                                          # faixa acima/abaixo do slide (1350 + 2*285 = 1920)
@@ -76,12 +77,12 @@ def build():
     os.makedirs(out, exist_ok=True)
     sl = P.slides()
     secs = "".join(f'<section class="s {cls}" style="left:{i * P.W}px">{h}</section>' for i, (cls, h) in enumerate(sl))
-    giant = '<div class="giant">SUA <span class="r">HORA</span></div>'
+    giant = getattr(P, "GIANT", '<div class="giant">SUA <span class="r">HORA</span></div>')
     doc = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
            '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">'
            f'<style>{P.CSS}{REEL_CSS}</style></head><body><div id="reel">'
            f'<div class="band" style="top:0"></div><div class="band" style="top:{BAND + 1350}px"></div>'
-           '<div id="blab">A conta que ninguém faz #1</div>'
+           f'<div id="blab">{getattr(P, "SERIE", "A conta que ninguém faz #1")}</div>'
            f'<div id="vp"><div id="pano">{secs}{P.line_svg()}{giant}</div></div>'
            '<div id="prog">' + "<i></i>" * 8 + '</div>'
            f'</div><script>{JS % (DUR,)}</script></body></html>')

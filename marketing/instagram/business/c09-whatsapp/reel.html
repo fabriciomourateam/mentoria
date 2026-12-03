@@ -1,0 +1,156 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:Inter,sans-serif}
+#pano{position:relative;width:8640px;height:1350px;overflow:hidden;background:#F7F2EB;color:#17110c}
+.s{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden;
+ background:radial-gradient(60% 30% at 92% 104%,rgba(255,150,60,.14),transparent 70%),#F7F2EB}
+.s.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+.s.dark{background:radial-gradient(70% 40% at 90% 105%,rgba(255,138,42,.25),transparent 65%),#17110c;color:#F6EEE6}
+.a{position:absolute}
+.chrome{top:58px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,17,12,.42)}
+.dark .chrome{color:rgba(246,238,230,.45)} .orange .chrome{color:rgba(20,12,6,.55)}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.04;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .r{background:linear-gradient(90deg,#FF7A1A,#FFC15A);-webkit-background-clip:text;background-clip:text}
+.lab{font-family:"Space Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E2601A}
+.dark .lab{color:#FFB050} .orange .lab{color:#140c06}
+.B{font-size:46px;line-height:1.3;font-weight:500;color:rgba(23,17,12,.78)} .B b{color:#17110c;font-weight:800}
+.dark .B{color:rgba(246,238,230,.8)} .dark .B b{color:#fff}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1.05}
+.dark .hw{color:#FFB050}
+.circ{position:relative;display:inline-block;white-space:nowrap}
+.hand{position:absolute;left:-7%;top:-22%;width:114%;height:144%;overflow:visible;pointer-events:none}
+.hand path,.harrow path{fill:none;stroke:#E8511A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.dark .hand path,.harrow.lt path{stroke:#FFB050}
+.harrow{position:absolute;overflow:visible;z-index:6}
+.giant{position:absolute;left:74px;top:425px;font-family:Anton,sans-serif;font-size:262px;line-height:.9;white-space:nowrap;z-index:5;color:#17110c;letter-spacing:-.005em}
+/* WhatsApp */
+.wa{background:#EFE7DE;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(60,30,10,.18),0 2px 0 rgba(255,255,255,.6) inset;transform:rotate(-2deg)}
+.wa .hd{background:#1F2C33;color:#E9EDEF;display:flex;align-items:center;gap:16px;padding:16px 24px;font-size:30px;font-weight:600}
+.wa .hd i{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#9fb3bd,#6d8591)}
+.wa .hd small{display:block;font-size:18px;font-weight:400;opacity:.7}
+.wa .bd{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.wa .m{align-self:flex-start;background:#fff;border-radius:0 18px 18px 18px;padding:14px 20px 10px;font-size:34px;line-height:1.25;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa .m em{display:block;text-align:right;font-style:normal;font-size:17px;color:#8696a0;margin-top:4px}
+/* quiz */
+.opt{display:flex;align-items:center;gap:26px;background:#fff;border:2.5px solid rgba(23,17,12,.12);border-radius:22px;padding:20px 28px;font-family:Anton,sans-serif;font-size:72px;box-shadow:0 10px 24px rgba(60,30,10,.06)}
+.opt i{font-style:normal;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:"Space Mono",monospace;font-weight:700;font-size:30px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A)}
+/* cronômetro */
+.digits{font-family:Anton,sans-serif;font-size:130px;color:#140c06;text-align:center;letter-spacing:.02em}
+.part{font-family:Anton,sans-serif;font-size:76px;color:#140c06;line-height:1.05} .part span{display:block;font-family:"Space Mono",monospace;font-size:28px;font-weight:700;letter-spacing:.08em;opacity:.65}
+/* cupom */
+.rc{background:#FFFDF8;font-family:"Space Mono",monospace;font-size:32px;line-height:1.55;color:#2a221c;padding:46px 44px 70px;transform:rotate(3deg);
+ box-shadow:0 30px 60px rgba(60,30,10,.20);
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),95% 100%,90% calc(100% - 18px),85% 100%,80% calc(100% - 18px),75% 100%,70% calc(100% - 18px),65% 100%,60% calc(100% - 18px),55% 100%,50% calc(100% - 18px),45% 100%,40% calc(100% - 18px),35% 100%,30% calc(100% - 18px),25% 100%,20% calc(100% - 18px),15% 100%,10% calc(100% - 18px),5% 100%,0 calc(100% - 18px))}
+.rc .c{text-align:center} .rc .row{display:flex;justify-content:space-between} .rc hr{border:none;border-top:3px dashed #b9ada0;margin:14px 0}
+.rc .tot{font-weight:700;font-size:38px}
+/* notas */
+.notes{background:#FFFEFB;border-radius:30px;box-shadow:0 24px 50px rgba(60,30,10,.16);overflow:hidden;transform:rotate(-1.5deg)}
+.notes .top{display:flex;justify-content:space-between;padding:22px 30px 6px;color:#E0A100;font-size:28px;font-weight:600}
+.notes .t{padding:6px 30px 0;font-size:44px;font-weight:800}
+.notes .d{padding:2px 30px 10px;font-size:20px;color:#999}
+.notes .li{display:flex;align-items:center;gap:20px;padding:12px 30px;font-size:36px;border-top:1px solid #f0ebe3}
+.notes .li i{width:34px;height:34px;border-radius:50%;border:2.5px solid #cfc6bb}
+.notes .li span{margin-left:auto;font-family:Caveat,cursive;font-weight:700;font-size:40px;color:#E8511A}
+/* CTA */
+.box{background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:24px;padding:34px 40px;box-shadow:0 20px 44px rgba(242,88,31,.28);color:#fff}
+.box .H{font-size:104px;line-height:1;white-space:nowrap}
+.box .lab{color:rgba(255,255,255,.8)}
+svg#line{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.obj{z-index:4}
+
+/* tela de bloqueio */
+.lock{background:linear-gradient(170deg,#2b2320,#120d0a);border-radius:44px;padding:34px 30px 30px;color:#fff;box-shadow:0 30px 60px rgba(40,20,5,.28);transform:rotate(2deg)}
+.lock .tm{text-align:center;font-size:120px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.lock .dt{text-align:center;font-size:28px;opacity:.75;margin:6px 0 22px}
+.lock .nt{background:rgba(255,255,255,.14);border-radius:24px;padding:16px 20px;margin-top:12px;font-size:26px;line-height:1.25}
+.lock .nt b{display:flex;justify-content:space-between;font-size:20px;font-weight:600;opacity:.75;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.lock .more{text-align:center;font-size:24px;opacity:.65;margin-top:14px}
+/* tempo de uso */
+.st{background:#fff;border-radius:30px;padding:30px 34px;box-shadow:0 24px 50px rgba(60,30,10,.16);transform:rotate(-2deg)}
+.st .h{font-size:22px;font-weight:700;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em}
+.st .big{font-size:76px;font-weight:800;letter-spacing:-.03em;margin:4px 0 14px}
+.st .bars{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:2px solid #eee;padding-bottom:4px}
+.st .bars i{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#34C759,#25A244)}
+.st .days{display:flex;gap:14px;font-size:18px;color:#8e8e93;margin-top:6px} .st .days span{flex:1;text-align:center}
+.st .app{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600;margin-top:18px}
+.st .app i{width:46px;height:46px;border-radius:12px;background:#25D366}
+.st .app.ig i{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+.st .app span{margin-left:auto;color:#8e8e93;font-weight:500}
+/* mensagem automática */
+.auto{background:#EFE7DE;border-radius:28px;padding:26px 24px;box-shadow:0 24px 50px rgba(60,30,10,.16);transform:rotate(-1.5deg)}
+.auto .lb{font-size:20px;color:#667781;text-align:center;margin-bottom:14px}
+.auto .m{background:#D9FDD3;border-radius:18px 0 18px 18px;padding:18px 22px 12px;font-size:32px;line-height:1.3;margin-left:40px}
+.auto .m em{display:block;text-align:right;font-style:normal;font-size:18px;color:#53bdeb;margin-top:6px}
+.hrs{font-family:"Space Mono",monospace;font-size:24px;font-weight:700;color:#140c06;opacity:.75}
+
+html,body{margin:0;background:#F7F2EB;overflow:hidden}
+#reel{position:relative;width:1080px;height:1920px;overflow:hidden}
+.band{position:absolute;left:0;width:1080px;height:285px}
+#vp{position:absolute;left:0;top:285px;width:1080px;height:1350px;overflow:hidden}
+#pano{will-change:transform}
+#blab{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase}
+#prog{position:absolute;left:80px;right:80px;top:1695px;display:flex;gap:10px}
+#prog i{flex:1;height:6px;border-radius:6px}
+</style></head><body><div id="reel"><div class="band" style="top:0"></div><div class="band" style="top:1635px"></div><div id="blab">A conta que ninguém faz #2</div><div id="vp"><div id="pano"><section class="s " style="left:0px"><div class="a chrome"><span>Fabricio Moura</span><span>01/08</span></div><div class="a lab" style="left:80px;top:170px">A conta que ninguém faz #2</div><div class="a" style="left:80px;top:210px;font-size:56px;font-weight:700;letter-spacing:-.025em">Quem responde tudo na hora vira</div><div class="a" style="left:80px;top:755px;width:940px;font-size:80px;line-height:1.1;font-weight:800;letter-spacing:-.035em">do próprio celular. Parece premium, mas tem um <span class="circ">custo<svg class="hand" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M184.9,28.3 L189.2,32.6 L192.1,37.2 L193.9,41.9 L194.8,46.6 L195.1,51.3 L194.7,56.1 L193.2,60.8 L190.5,65.5 L186.2,69.9 L180.3,73.8 L173.1,77.2 L165.0,80.0 L156.5,82.4 L148.1,84.4 L140.0,86.4 L131.9,88.6 L123.7,90.9 L114.9,93.1 L105.5,95.0 L95.4,96.3 L85.0,96.6 L74.8,95.8 L65.2,93.9 L56.5,91.3 L48.7,88.1 L41.9,84.6 L35.6,81.0 L29.7,77.4 L24.2,73.6 L19.4,69.6 L15.4,65.4 L12.6,61.0 L11.2,56.4 L11.2,51.8 L12.2,47.2 L13.9,42.7 L15.8,38.2 L17.9,33.7 L20.3,29.1 L23.4,24.4 L27.6,19.8 L33.2,15.6 L40.6,11.9 L49.3,9.2 L59.0,7.5 L69.2,6.7 L79.2,6.6 L88.9,7.0 L98.1,7.5 L107.1,7.9 L116.0,8.3 L125.0,8.8 L134.2,9.6 L143.1,11.0 L151.7,13.1 L159.4,15.8 L166.2,19.2 L172.1,22.9 L177.2,26.9 L181.8,31.1 L185.9,35.5 L189.4,40.0 L192.0,44.8 L193.2,49.8 L192.6,54.8 L190.0,59.7 L185.7,64.2 L180.0,68.2 L173.5,71.8 L166.9,75.1" vector-effect="non-scaling-stroke"/></svg></span> que ninguém calcula.</div><div class="a hw" style="left:80px;top:1160px;font-size:72px">arrasta e confere →</div></section><section class="s " style="left:1080px"><div class="a chrome"><span>Fabricio Moura</span><span>02/08</span></div><div class="a lab" style="left:80px;top:250px">O que o aluno aprende</div><div class="a H" style="left:80px;top:295px;width:920px;font-size:112px">Que pode mandar <span class="r">a qualquer hora.</span></div><div class="a obj lock" style="left:90px;top:745px;width:640px"><div class="tm">23:58</div><div class="dt">domingo</div><div class="nt"><b><span>WhatsApp</span><span>agora</span></b>Aluno: Fabricio, comi uma pizza, e agora?</div><div class="nt"><b><span>WhatsApp</span><span>23:41</span></b>Aluna: posso treinar em jejum amanhã?</div><div class="more">+ 43 mensagens</div></div><div class="a hw" style="left:770px;top:860px;width:290px;font-size:60px;transform:rotate(-4deg)">domingo.<br>23h58.<br>e você<br>respondeu.</div><svg class="harrow " style="left:760px;top:1180px;width:70px;height:60px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M95,10 C 60,5 20,30 5,85" vector-effect="non-scaling-stroke"/><path d="M18,72 L5,88 L1,66" vector-effect="non-scaling-stroke"/></svg><div class="a lab" style="left:80px;top:1290px;color:rgba(23,17,12,.35);font-size:16px">exemplo ilustrativo</div></section><section class="s " style="left:2160px"><div class="a chrome"><span>Fabricio Moura</span><span>03/08</span></div><div class="a lab" style="left:80px;top:300px">Antes de arrastar</div><div class="a H" style="left:80px;top:350px;width:920px;font-size:112px">Chuta: quanto do seu dia vai pro <span class="r">WhatsApp?</span></div><div class="a" style="left:80px;top:760px;width:600px;display:flex;flex-direction:column;gap:22px"><div class="opt"><i>A</i>2 horas</div><div class="opt"><i>B</i>5 horas</div><div class="opt"><i>C</i>10 horas</div></div><div class="a hw" style="left:720px;top:900px;width:320px;font-size:58px;transform:rotate(-5deg)">comenta<br>seu chute<br>e arrasta</div><svg class="harrow " style="left:800px;top:1120px;width:120px;height:110px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,10 C 40,5 80,30 95,85" vector-effect="non-scaling-stroke"/><path d="M82,72 L95,88 L99,66" vector-effect="non-scaling-stroke"/></svg></section><section class="s orange" style="left:3240px"><div class="a chrome"><span>Fabricio Moura</span><span>04/08</span></div><div class="a lab" style="left:80px;top:150px">Exemplo ilustrativo · 40 alunos</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:120px;color:#140c06">40 × 15 min <span style="color:#fff">por dia.</span></div><div class="a hrs" style="left:80px;top:620px">SEU DIA, EM PRETO O WHATSAPP</div><div class="a" style="left:80px;top:850px;width:920px"><div class="H" style="font-size:150px;color:#140c06">= 10 horas.</div><div class="B" style="font-size:40px;color:#140c06;margin-top:10px">Picadas ao longo do dia. <b>Sem processo, o celular vira o seu limite de alunos.</b></div></div></section><section class="s " style="left:4320px"><div class="a chrome"><span>Fabricio Moura</span><span>05/08</span></div><div class="a lab" style="left:80px;top:150px">Resposta</div><div class="a H" style="left:80px;top:190px;white-space:nowrap;font-size:132px">Letra <span class="r">C.</span></div><div class="a B" style="left:80px;top:380px;width:400px;font-size:38px">E aposto que a sua tela de tempo de uso <b>confirma.</b></div><div class="a obj st" style="left:490px;top:300px;width:540px"><div class="h">Tempo de uso · média diária</div><div class="big"><span class="circ">10h02<svg class="hand" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M183.9,28.5 L188.0,32.9 L191.3,37.3 L194.1,41.9 L196.0,46.5 L196.8,51.3 L196.0,56.2 L193.4,60.9 L188.9,65.2 L183.1,69.2 L176.2,72.6 L169.1,75.7 L162.0,78.6 L155.2,81.6 L148.5,84.7 L141.5,87.9 L133.9,91.0 L125.4,93.8 L115.9,95.9 L105.7,97.0 L95.3,97.1 L85.2,96.1 L75.6,94.4 L66.6,92.1 L58.3,89.6 L50.3,86.9 L42.8,84.0 L35.6,81.0 L29.1,77.6 L23.5,73.8 L19.2,69.7 L16.2,65.3 L14.4,60.8 L13.5,56.2 L13.0,51.7 L12.6,47.2 L12.3,42.6 L12.4,37.8 L13.2,32.8 L15.5,27.8 L19.5,23.1 L25.5,19.0 L33.3,15.6 L42.3,13.0 L51.9,11.3 L61.6,10.2 L71.1,9.4 L80.2,8.7 L89.1,7.9 L98.1,7.2 L107.2,6.7 L116.6,6.7 L126.0,7.2 L135.1,8.5 L143.7,10.5 L151.6,13.1 L158.9,16.1 L165.8,19.3 L172.3,22.8 L178.5,26.5 L184.0,30.6 L188.6,35.0 L191.6,39.8 L192.7,44.8 L191.8,49.8 L189.1,54.6 L185.0,59.1 L180.2,63.3 L175.4,67.2 L170.8,71.0 L166.5,74.9" vector-effect="non-scaling-stroke"/></svg></span></div><div class="bars"><i style="height:78%"></i><i style="height:92%"></i><i style="height:85%"></i><i style="height:100%"></i><i style="height:88%"></i><i style="height:54%"></i><i style="height:47%"></i></div><div class="days"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div><div class="app"><i></i>WhatsApp<span>9h41</span></div><div class="app ig"><i></i>Instagram<span>21min</span></div></div><div class="a hw" style="left:100px;top:1010px;width:400px;font-size:60px;transform:rotate(-4deg)">e o resto da<br>sua agenda?</div><svg class="harrow " style="left:330px;top:1150px;width:200px;height:90px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,10 C 40,5 80,30 95,85" vector-effect="non-scaling-stroke"/><path d="M82,72 L95,88 L99,66" vector-effect="non-scaling-stroke"/></svg></section><section class="s dark" style="left:5400px"><div class="a chrome"><span>Fabricio Moura</span><span>06/08</span></div><div class="a lab" style="left:80px;top:122px">Como organizar</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:120px">Três <span class="r">combinados.</span></div><div class="a" style="left:230px;top:388px;width:780px"><div class="H" style="font-size:48px"><span class="r">1.</span> Horário combinado na entrada</div><div class="B" style="font-size:28px;margin-top:4px">O aluno já entra sabendo quando você responde.</div></div><div class="a" style="left:230px;top:588px;width:780px"><div class="H" style="font-size:48px"><span class="r">2.</span> Check-in com dia fixo</div><div class="B" style="font-size:28px;margin-top:4px">Dúvida de rotina espera o check-in da semana.</div></div><div class="a" style="left:230px;top:788px;width:780px"><div class="H" style="font-size:48px"><span class="r">3.</span> Dúvida repetida vira material</div><div class="B" style="font-size:28px;margin-top:4px">Respondeu 3 vezes? Vira material pronto.</div></div></section><section class="s " style="left:6480px"><div class="a chrome"><span>Fabricio Moura</span><span>07/08</span></div><div class="a lab" style="left:80px;top:150px">Faz hoje</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:112px">Premium é saber <span class="r">quando vem a resposta.</span></div><div class="a obj auto" style="left:90px;top:760px;width:690px"><div class="lb">Mensagem de boas-vindas · WhatsApp Business</div><div class="m">Oi! Aqui eu respondo de segunda a sexta, das 9h às 11h e das 16h às 18h. Seu check-in é toda segunda. Combinado?<em>✓✓</em></div></div><div class="a hw" style="left:800px;top:880px;width:260px;font-size:56px;transform:rotate(4deg)">copia e<br>adapta pro<br>seu horário</div><div class="a hw" style="left:800px;top:1150px;width:260px;font-size:46px;transform:rotate(-3deg)">salva pra<br>configurar<br>hoje ✓</div></section><section class="s " style="left:7560px"><div class="a chrome"><span>Fabricio Moura</span><span>08/08</span></div><div class="a H" style="left:80px;top:190px;width:920px;font-size:112px">Quanto do seu dia vai pro <span class="r">WhatsApp?</span></div><div class="a obj box" style="left:80px;top:840px;width:920px"><div class="lab">Quer aplicar isso no seu negócio?</div><div class="H">Comenta MENTORIA</div></div><div class="a" style="left:80px;top:1085px;width:170px;height:170px;border-radius:50%;background:url(../fotos/retrato.jpg) 43% 25%/240% auto;box-shadow:0 0 0 6px #fff,0 0 0 9px #FF9A3A"></div><div class="a B" style="left:290px;top:1090px;width:730px;font-size:38px">Eu te chamo no direct pra uma <b>avaliação gratuita</b> do seu cenário. Ou toca no link da bio.</div></section><svg id="line" width="8640" height="1350" viewBox="0 0 8640 1350">
+<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8640" y2="0"><stop offset="0" stop-color="#F2581F"/><stop offset=".55" stop-color="#FF8A2A"/><stop offset="1" stop-color="#FFB050"/></linearGradient>
+<clipPath id="co"><rect x="3240" y="0" width="1080" height="1350"/></clipPath>
+<clipPath id="nco"><rect x="0" y="0" width="3240" height="1350"/><rect x="4320" y="0" width="8640" height="1350"/></clipPath>
+<filter id="gw" x="-2%" y="-300%" width="104%" height="700%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#nco)">
+ <path d="M40,700 L5460,700 M5460,700 C5540,700 5540,500 5630,500 L6250,500 C6340,500 6340,700 6420,700 M5460,700 C5540,700 5540,700 5630,700 L6250,700 C6340,700 6340,700 6420,700 M5460,700 C5540,700 5540,900 5630,900 L6250,900 C6340,900 6340,700 6420,700 M6420,700 L8460,700 L8460,795" stroke="url(#lg)" stroke-width="34" opacity=".16" filter="url(#gw)"/>
+ <path d="M40,700 L5460,700 M5460,700 C5540,700 5540,500 5630,500 L6250,500 C6340,500 6340,700 6420,700 M5460,700 C5540,700 5540,700 5630,700 L6250,700 C6340,700 6340,700 6420,700 M5460,700 C5540,700 5540,900 5630,900 L6250,900 C6340,900 6340,700 6420,700 M6420,700 L8460,700 L8460,795" stroke="url(#lg)" stroke-width="16"/></g>
+<path d="M40,700 L5460,700 M5460,700 C5540,700 5540,500 5630,500 L6250,500 C6340,500 6340,700 6420,700 M5460,700 C5540,700 5540,700 5630,700 L6250,700 C6340,700 6340,700 6420,700 M5460,700 C5540,700 5540,900 5630,900 L6250,900 C6340,900 6340,700 6420,700 M6420,700 L8460,700 L8460,795" fill="none" stroke="#140c06" stroke-width="10" stroke-linejoin="round" clip-path="url(#co)" opacity=".55"/>
+<line x1="3584" y1="700" x2="3643" y2="700" stroke="#140c06" stroke-width="54" stroke-linecap="round"/><line x1="3702" y1="700" x2="3760" y2="700" stroke="#140c06" stroke-width="54" stroke-linecap="round"/><line x1="3800" y1="700" x2="3858" y2="700" stroke="#140c06" stroke-width="54" stroke-linecap="round"/><line x1="3898" y1="700" x2="3937" y2="700" stroke="#140c06" stroke-width="54" stroke-linecap="round"/><line x1="3995" y1="700" x2="4074" y2="700" stroke="#140c06" stroke-width="54" stroke-linecap="round"/><line x1="4113" y1="700" x2="4211" y2="700" stroke="#140c06" stroke-width="54" stroke-linecap="round"/><line x1="3310" y1="740" x2="3310" y2="758" stroke="#140c06" stroke-width="4"/><text x="3310" y="792" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">0h</text><line x1="3545" y1="740" x2="3545" y2="758" stroke="#140c06" stroke-width="4"/><text x="3545" y="792" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">6h</text><line x1="3780" y1="740" x2="3780" y2="758" stroke="#140c06" stroke-width="4"/><text x="3780" y="792" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">12h</text><line x1="4015" y1="740" x2="4015" y2="758" stroke="#140c06" stroke-width="4"/><text x="4015" y="792" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">18h</text><line x1="4250" y1="740" x2="4250" y2="758" stroke="#140c06" stroke-width="4"/><text x="4250" y="792" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">24h</text>
+<path d="M8426,790 L8494,790 L8460,832 Z" fill="#FF9A3A"/>
+</svg><div class="giant" style="top:370px;font-size:330px">REFÉM<span class="r">.</span></div></div></div><div id="prog"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><script>
+const DUR=[3.2, 3.6, 3.6, 3.6, 3.8, 3.6, 3.6, 4.4], PAN=0.7, W=1080;
+const T=[0]; DUR.forEach(d=>T.push(T[T.length-1]+d)); const TOTAL=T[T.length-1];
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const inout=x=>x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const pano=document.getElementById('pano'), secs=[...document.querySelectorAll('#pano > section')];
+const COLS=secs.map(s=>s.classList.contains('orange')?[244,106,30]:s.classList.contains('dark')?[23,17,12]:[247,242,235]);
+// itens animados por slide
+const items=secs.map((s,i)=>{const els=[...s.querySelectorAll(':scope > .a:not(.chrome), :scope > .harrow')];
+  els.sort((a,b)=>(parseFloat(a.style.top)||0)-(parseFloat(b.style.top)||0));
+  return els.map((el,k)=>({el,k,kids:[...el.querySelectorAll('.opt,.part,.li,.m,.row,.box .H')]}));});
+const giants=[...document.querySelectorAll('.giant')];
+// a linha: revela da esquerda pra direita
+const svg=document.getElementById('line'), NS='http://www.w3.org/2000/svg';
+const cp=document.createElementNS(NS,'clipPath'); cp.id='reveal'; const rr=document.createElementNS(NS,'rect');
+rr.setAttribute('x',0);rr.setAttribute('y',0);rr.setAttribute('height',1350);rr.setAttribute('width',0);cp.appendChild(rr);svg.querySelector('defs').appendChild(cp);
+const g=document.createElementNS(NS,'g'); g.setAttribute('clip-path','url(#reveal)');
+[...svg.childNodes].filter(n=>n.nodeName!=='defs').forEach(n=>g.appendChild(n)); svg.appendChild(g);
+const drawPaths=[...document.querySelectorAll('.hand path,.harrow path')]; drawPaths.forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray=1;});
+const digits=document.querySelector('.digits');
+const bands=[...document.querySelectorAll('.band')], lab=document.getElementById('blab'), bars=[...document.querySelectorAll('#prog i')];
+function cur(t){let i=0;while(i<7&&t>=T[i+1])i++;return i;}
+window.setT=function(t){
+  const i=cur(t), ts=T[i];
+  // câmera
+  const p=i===0?1:inout((t-ts)/PAN), cam=((i-1)+p)*W*(i===0?0:1)+(i===0?0:0);
+  const camX=i===0?0:((i-1)*W+p*W);
+  pano.style.transform=`translateX(${-camX}px)`;
+  // cor das faixas acompanha o slide
+  const a=Math.floor(camX/W), f=camX/W-a, c0=COLS[a], c1=COLS[Math.min(7,a+1)];
+  const col=c0.map((v,k)=>Math.round(v+(c1[k]-v)*f)); bands.forEach(b=>b.style.background=`rgb(${col})`);
+  const dark=(col[0]*.3+col[1]*.6+col[2]*.1)<160; lab.style.color=dark?'rgba(246,238,230,.75)':'rgba(23,17,12,.55)';
+  bars.forEach((b,k)=>{b.style.background=k<=i?(dark?'#FFD27A':'#F2581F'):(dark?'rgba(246,238,230,.25)':'rgba(23,17,12,.15)')});
+  // linha: desenha o slide atual durante a entrada dele
+  const lx=(i)*W + ease((t-ts-(i===0?0.35:PAN))/1.1)*W; rr.setAttribute('width',Math.max(0,lx));
+  // gigante da capa
+  giants.forEach(gd=>{const q=ease((t-0.15)/0.7); gd.style.opacity=q; gd.style.transform=`translateY(${(1-q)*60}px) scale(${1.06-0.06*q})`; gd.style.transformOrigin='0 100%';});
+  // itens
+  items.forEach((list,si)=>{const base=T[si]+(si===0?0.55:PAN+0.15);
+    list.forEach(({el,k,kids})=>{const st=base+k*0.22, q=ease((t-st)/0.55);
+      el.style.opacity=si>i?0:q; el.style.translate=`0 ${(1-q)*40}px`;
+      kids.forEach((kd,j)=>{const qq=ease((t-st-0.15-j*0.16)/0.45); kd.style.opacity=si>i?0:qq; kd.style.translate=`0 ${(1-qq)*26}px`;});
+      el.querySelectorAll?.('.hand path').forEach(pth=>{pth.style.strokeDashoffset=1-ease((t-st-0.45)/0.6);});
+      if(el.matches('.harrow')) el.querySelectorAll('path').forEach(pth=>{pth.style.strokeDashoffset=1-ease((t-st-0.1)/0.5);});
+    });});
+  // cronômetro conta até 4H00
+  if(digits){const q=Math.max(0,Math.min(1,(t-T[3]-PAN-0.1)/1.6)), mins=Math.round(q*240);
+    digits.textContent=Math.floor(mins/60)+'H'+String(mins%60).padStart(2,'0');}
+};
+window.TOTAL=TOTAL; document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>

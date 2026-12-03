@@ -59,6 +59,15 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   04/12 19h "Feedback diferente pra cada aluno não escala." (pending).
 - Enquanto o token não for renovado no ViralOS, tudo que vencer vai falhar. Pedir pro Fabricio reconectar a conta.
 
+## 3d. Decisões de 03/12
+- Ritmo: **2 posts/dia** (carrossel 19h + reels animado do carrossel 12h); quando houver reels HeyGen, até 3/dia.
+- Os 3 posts da fila (estilo escuro) serão refeitos no estilo leve. Feito: **c09 "Responder na hora" = A conta que ninguém faz #2**
+  (`proto_whats.py` → `c09-whatsapp/`, legenda em `legenda.txt`, reels em `reel.mp4`; legenda sem "não é X, é Y").
+  Gerador de reels genérico: `REEL_MOD=<modulo> python3 reel_hora.py && node render-reel.cjs <pasta>`.
+- Vigia da fila: tarefa agendada `trig_01FbgaASdKx3eUws2VDvRX7e` (9h03, 12h03, 19h03 BRT, sessão nova, push):
+  roda run-due, confere done+mediaId, avisa token caído e fila vazia. Não cria nem apaga agendamento.
+- ViralOS: agendamento de **reels (vídeo)** ainda não confirmado no /api/ig-accounts (só carrossel de imagens conhecido).
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
