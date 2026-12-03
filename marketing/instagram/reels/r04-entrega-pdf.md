@@ -2,7 +2,7 @@
 
 Status (03/12): roteiro aprovado; avatar gerado pelo Fabricio no HeyGen (vídeo 15815f41c0064d20acfbdc5dffd9f8a6, 38,4s,
 "Pare de enviar o treino por PDF"; custou 26 créditos, saldo 843 → 817). Montagem: `r04-entrega-pdf/reel.mp4`
-(camada `r04-entrega-pdf/montagem.html`), **aguardando aprovação**. Refazer: `node render-montagem.cjs r04-entrega-pdf <avatar.mp4> 13.6 17.77`.
+(camada `r04-entrega-pdf/montagem.html`), **aguardando aprovação**. Refazer: `PUNCH=34.46 node render-montagem.cjs r04-entrega-pdf <avatar.mp4> 13.6 17.77` (PUNCH = flash + corte pra enquadramento mais fechado antes do CTA, pedido do Fabricio).
 
 Texto final usado no HeyGen (sem maiúsculas, que soavam estranhas; pausas de 0,5s e 1s):
 ```
