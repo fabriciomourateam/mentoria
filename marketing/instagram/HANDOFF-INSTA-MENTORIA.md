@@ -79,6 +79,12 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   array `P` = [data, hora, formato, título, detalhe, status]). **Atualizar e republicar a cada mudança de pauta.**
 - 03/12: 04/12 trocado (c10 = b6620ae3 agendado; a01d8754 cancelado).
 
+## 3f. Fila e chats paralelos (03/12)
+- Agendados no ViralOS: 03/12 #2 (2e77a91c), 04/12 #3 (b6620ae3), 05/12 #4 "Mês 2" (105195b6). Reels 12h vão manuais.
+- Prontos: `c03-agenda-cheia-leve/` (reels 05/12 12h), reels do #4 (a partir de 12/12).
+- Chats abertos a partir deste: "Guilherme: sócio da mentoria e horários de closer" (session_01YKKZ34MXsnTQ9PVEdHYfXx) e
+  "Reels HeyGen da mentoria: roteiros 30-45s + montagem com slides" (session_01YKKZ33CRfQ5CLUZ9Pzo1Qm).
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
