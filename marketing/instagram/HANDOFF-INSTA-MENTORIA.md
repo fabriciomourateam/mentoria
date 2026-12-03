@@ -123,5 +123,5 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
   `rXX-*/reel.mp4` (1080×1920, alta qualidade) e `rXX-*/montagem.html` (telas embutidas). Motor: `reels/render-montagem.cjs`.
 - Look certo: "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57`; voz Professional FMTEAM. Geração pela API: ~26 créditos por ~40s.
 - Calendário proposto: **9h reels avatar** (a cada 2 dias), 12h reels animado de carrossel (7+ dias depois), 19h carrossel.
-  r02 05/12, r03 07/12, r05 09/12, r06 11/12 (falta a história), r04 13/12. Post manual pelo app com música.
+  r02 05/12, r03 07/12, r05 09/12, r04 13/12: **agendados pelo Fabricio no app** (03/12). r06 11/12 (falta a história), r07 15/12 (roteiro aguarda ok).
 
