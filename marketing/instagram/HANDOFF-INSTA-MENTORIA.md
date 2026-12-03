@@ -52,6 +52,13 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
 - Reels: ele quer 2+ posts/dia (carrossel 19h + reels). Usa avatar HeyGen "Eu" (look digital_twin 3511a199...). Teste
   formato comparação (açaí) feito e montado com ffmpeg; voz mais animada = pontuação com !, speed 1.1, expressiveness alta.
 
+## 3c. Fila encontrada no ViralOS em 03/12 (não criada por este chat)
+- 3 carrosséis agendados em 02/12 17h UTC por outro processo/chat (estilo escuro com foto + bloco laranja):
+  02/12 "Plano mensal é um convite pra desistir" = **failed** (Meta 190: token inválido, sessão invalidada por troca de senha/segurança);
+  03/12 19h "Responder na hora não é atendimento premium. É falta de processo." (pending; quebra a regra "não é X, é Y");
+  04/12 19h "Feedback diferente pra cada aluno não escala." (pending).
+- Enquanto o token não for renovado no ViralOS, tudo que vencer vai falhar. Pedir pro Fabricio reconectar a conta.
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
