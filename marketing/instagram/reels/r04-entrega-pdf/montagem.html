@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Camada de telas animadas do reels r04 (entrega em PDF), 1080x1920, fundo transparente.
+     Renderizada quadro a quadro por ../render-montagem.cjs e sobreposta ao MP4 do avatar.
+     Cada elemento: data-in / data-out (segundos) e data-a (animação de entrada). Tempos casados com as pausas da fala. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#17110c}
+.e{position:absolute;opacity:0;will-change:transform,opacity}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1}
+.lab{font-family:"Space Mono",monospace;font-size:26px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2601A}
+.full{left:0;top:0;width:1080px;height:1920px}
+.cream{background:radial-gradient(60% 30% at 92% 100%,rgba(255,150,60,.16),transparent 70%),#F7F2EB}
+.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+/* legenda sobre o avatar */
+.cap{left:60px;right:60px;top:1490px;text-align:center}
+.cap>span{display:inline-block;background:#F7F2EB;border-radius:22px;padding:18px 34px 14px;font-size:84px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* chips */
+.chip{font-family:Anton,sans-serif;font-size:66px;text-transform:uppercase;background:#F7F2EB;border-radius:999px;padding:14px 40px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35);white-space:nowrap}
+.chip.o{background:linear-gradient(135deg,#F46A1E,#FF9A3A);color:#fff}
+.strike{overflow:visible}
+.strike path,.harrow path,.circ path{fill:none;stroke:#E8511A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+/* cadeado */
+.lock{left:150px;right:150px;top:170px;background:#F7F2EB;border-radius:30px;padding:34px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.lock .H{font-size:78px}
+.lock svg{width:96px;height:110px;flex:none}
+.badge{right:40px;top:70px;background:#F7F2EB;border-radius:20px;padding:12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:40}
+.badge svg{width:38px;height:44px}
+.badge b{font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.06em}
+/* perfil */
+.prof{left:70px;top:300px;width:940px}
+.ph{display:flex;align-items:center;gap:30px;margin-bottom:34px}
+.ph i{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#F46A1E,#FFC15A);box-shadow:0 0 0 6px #F7F2EB,0 0 0 10px #E9DFD3}
+.ph .n{font-size:44px;font-weight:800}.ph .d{font-size:30px;color:#7a6d62;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:20px;font-family:Anton,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#fff;position:relative;overflow:hidden}
+.t1{background:linear-gradient(150deg,#f6b6c4,#d9768f)}.t2{background:linear-gradient(150deg,#5a6b7d,#273340)}.t3{background:linear-gradient(150deg,#a6d17a,#5b9a3a)}
+.t4{background:linear-gradient(150deg,#d8c3a5,#9c8263)}.t5{background:linear-gradient(150deg,#ffd36b,#f08a24)}.t6{background:linear-gradient(150deg,#8d8d8d,#3b3b3b)}
+.t7{background:linear-gradient(150deg,#7fd6c2,#2f8f7d)}.t8{background:linear-gradient(150deg,#9cb7ff,#4b62c9)}.t9{background:linear-gradient(150deg,#e3a6ff,#8b45b5)}
+.ilus{font-family:"Space Mono",monospace;font-size:20px;color:#9a8b7d;letter-spacing:.06em}
+/* post-its */
+.pi{width:360px;padding:30px 30px 26px;font-family:Caveat,cursive;font-weight:700;font-size:56px;line-height:1;color:#3a2a1c;box-shadow:0 14px 26px rgba(60,30,10,.18)}
+.py{background:#FFE58A}.pp{background:#FFC2A6}.pb{background:#CFE8FF}.pg{background:#D6F2C4}
+.pi small{display:block;font-family:"Space Mono",monospace;font-size:18px;letter-spacing:.08em;opacity:.6;margin-bottom:8px}
+.stamp{left:60px;right:60px;top:430px;text-align:center;transform-origin:50% 50%}
+.stamp span{display:inline-block;font-size:128px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A);padding:20px 40px 12px;border-radius:24px;box-shadow:0 24px 50px rgba(242,88,31,.4);transform:rotate(-4deg)}
+.cnt{right:60px;top:70px;font-family:"Space Mono",monospace;font-size:30px;font-weight:700;background:#17110c;color:#F7F2EB;border-radius:14px;padding:12px 20px}
+/* lista laranja */
+.it{left:90px;display:flex;align-items:center;gap:40px}
+.it i{font-style:normal;width:130px;height:130px;border-radius:50%;background:#140c06;color:#FFB050;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:80px;flex:none}
+.it .H{font-size:150px;color:#140c06}
+/* frase */
+.blank{display:inline-block;width:250px;border-bottom:12px solid #17110c;margin:0 10px;position:relative;height:110px;vertical-align:baseline}
+.blank .q{position:absolute;left:50%;top:-30px;transform:translateX(-50%) rotate(-6deg);font-size:150px}
+/* CTA */
+.cta{left:60px;right:60px;top:1430px;background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:30px;padding:34px 40px 30px;box-shadow:0 24px 50px rgba(0,0,0,.4);color:#fff;text-align:center}
+.cta .H{font-size:96px;white-space:nowrap}
+.cta .s{font-family:Inter;font-weight:700;font-size:36px;margin-top:10px;color:#fff}
+.wipe{left:-400px;top:-200px;width:1900px;height:2400px;background:linear-gradient(90deg,#F2581F,#FF9A3A);transform:skewX(-14deg);z-index:50;opacity:1}
+</style></head><body>
+<style>
+.wa{background:#EFE7DE;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.wa .hd{background:#1F2C33;color:#E9EDEF;display:flex;align-items:center;gap:16px;padding:18px 26px;font-size:32px;font-weight:600}
+.wa .hd i{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#F46A1E,#FFC15A)}
+.wa .hd small{display:block;font-size:20px;font-weight:400;opacity:.7}
+.wa .bd{padding:22px}
+.file{align-self:flex-start;background:#fff;border-radius:0 18px 18px 18px;padding:16px;display:flex;gap:18px;align-items:center;width:560px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.file b{width:84px;height:100px;border-radius:10px;background:#E5452F;color:#fff;font-family:Inter;font-weight:800;font-size:26px;display:grid;place-items:center;flex:none}
+.file .n{font-size:32px;font-weight:600}.file .m{font-size:22px;color:#8696a0;margin-top:4px}
+.ilus{font-family:"Space Mono",monospace;font-size:20px;color:#9a8b7d;letter-spacing:.06em}
+.gift{left:190px;right:190px;top:170px;background:#F7F2EB;border-radius:26px;padding:28px 34px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 44px rgba(0,0,0,.35);transform-origin:100% 0}
+.gift .H{font-size:84px}
+.gsv{width:90px;height:96px;flex:none;overflow:visible}
+.list{left:0;top:0;width:1080px;height:1920px;background:#111B21;overflow:hidden}
+.list .top{height:190px;background:#1F2C33;color:#E9EDEF;font-size:44px;font-weight:700;padding:100px 40px 0}
+.chat{position:absolute;left:0;width:1080px;height:150px;display:flex;align-items:center;gap:26px;padding:0 40px;border-bottom:1px solid #222d34;background:#111B21;color:#E9EDEF}
+.chat i{width:96px;height:96px;border-radius:50%;flex:none}
+.chat .n{font-size:36px;font-weight:600}.chat .m{font-size:28px;color:#8696a0;margin-top:6px;white-space:nowrap}
+.chat .bd{margin-left:auto;background:#25D366;color:#111;border-radius:999px;font-size:24px;font-weight:700;padding:4px 14px}
+.chat.pdf{background:#1b2a31}
+.eye{left:90px;display:flex;align-items:center;gap:36px}
+.eye svg{width:150px;height:100px;flex:none;overflow:visible}
+.eye svg path,.eye svg circle{fill:none;stroke:#17110c;stroke-width:9;stroke-linecap:round}
+.eye svg .x{stroke:#E8511A;stroke-width:11}
+.eye .H{font-size:110px}
+.bal{left:120px;top:250px;background:#fff;border-radius:0 26px 26px 26px;padding:24px 30px 14px;font-size:46px;line-height:1.25;width:760px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.bal em{display:block;text-align:right;font-style:normal;font-size:20px;color:#8696a0}
+.ck{left:80px;right:80px;display:flex;align-items:center;gap:34px}
+.ck .num{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#F2581F,#FF9A3A);color:#fff;font-family:Anton,sans-serif;font-size:66px;display:grid;place-items:center;flex:none}
+.ck .H{font-size:88px}
+.mini{margin-left:auto;flex:none;width:220px;height:150px;border-radius:18px;background:#fff;box-shadow:0 12px 26px rgba(60,30,10,.14);padding:16px;font-size:22px;font-weight:700;overflow:hidden}
+.mini .lab{font-size:16px}
+.mini svg path{fill:none;stroke:#F2581F;stroke-width:6;stroke-linecap:round}
+</style>
+
+<!-- A · gancho: print com o PDF -->
+<div class="e wa" style="left:110px;top:140px;width:860px;transform:rotate(-2deg)" data-in="1.0" data-out="4.45" data-a="drop">
+  <div class="hd"><i></i><div>Nutri · Consultoria<small>online</small></div></div>
+  <div class="bd"><div class="file"><b>PDF</b><div><div class="n">dieta_final_v3.pdf</div><div class="m">2 páginas · 184 kB</div></div></div>
+  <div class="ilus" style="margin-top:14px">EXEMPLO ILUSTRATIVO</div></div>
+</div>
+<div class="e cap" data-in="1.05" data-out="3.4" data-a="up"><span class="H" style="font-size:76px">PAGA O <span class="r">MÊS INTEIRO</span></span></div>
+<div class="e cap" data-in="3.44" data-out="4.45" data-a="pop"><span class="H">RECEBE <span class="r">UM PDF?</span></span></div>
+
+<!-- B · loop: 3 coisas -->
+<div class="e gift" data-in="4.5" data-out="6.6" data-a="pop" data-shrink="1">
+  <svg class="gsv" viewBox="0 0 90 96"><rect x="6" y="40" width="78" height="52" rx="8" fill="#F2581F"/><rect x="0" y="26" width="90" height="20" rx="6" fill="#FF9A3A"/><rect x="39" y="26" width="12" height="66" fill="#17110c"/><path d="M45,26 C30,4 12,14 26,26 M45,26 C60,4 78,14 64,26" fill="none" stroke="#17110c" stroke-width="7"/></svg>
+  <div><div class="lab">no final</div><div class="H"><span class="r">3</span> COISAS</div></div>
+</div>
+<div class="e badge" data-in="6.6" data-out="22.65" data-a="pop"><svg viewBox="0 0 90 96" style="width:36px;height:40px"><rect x="6" y="40" width="78" height="52" rx="8" fill="#F2581F"/><rect x="0" y="26" width="90" height="20" rx="6" fill="#FF9A3A"/><rect x="39" y="26" width="12" height="66" fill="#17110c"/></svg><b>3 COISAS</b></div>
+<div class="e cap" data-in="6.9" data-out="8.24" data-a="up"><span class="H" style="font-size:72px">DO LADO DO <span class="r">ALUNO</span></span></div>
+
+<!-- C · lista de conversas: o PDF afunda -->
+<div class="e list" data-in="8.24" data-out="13.6" data-a="cut"><div class="top">Conversas</div>
+  <div class="chat pdf" id="cpdf"><i style="background:linear-gradient(135deg,#F46A1E,#FFC15A)"></i><div><div class="n">Nutri · Consultoria</div><div class="m">📄 dieta_final_v3.pdf</div></div></div>
+  <div class="chat" data-k="0"><i style="background:#6d8591"></i><div><div class="n">Família 🏠</div><div class="m">Tia Ana: bom diaaa 🌻</div></div><span class="bd">48</span></div>
+  <div class="chat" data-k="1"><i style="background:#8b6fb5"></i><div><div class="n">Trabalho · equipe</div><div class="m">reunião remarcada pra 15h</div></div><span class="bd">12</span></div>
+  <div class="chat" data-k="2"><i style="background:#3d9a6a"></i><div><div class="n">Grupo da academia</div><div class="m">quem vai amanhã?</div></div><span class="bd">31</span></div>
+  <div class="chat" data-k="3"><i style="background:#c7805a"></i><div><div class="n">Mãe</div><div class="m">🎤 Áudio 2:14</div></div><span class="bd">3</span></div>
+  <div class="chat" data-k="4"><i style="background:#5a7fc7"></i><div><div class="n">Condomínio</div><div class="m">aviso: falta de água amanhã</div></div><span class="bd">27</span></div>
+  <div class="chat" data-k="5"><i style="background:#c75a8a"></i><div><div class="n">Loja · promoções</div><div class="m">🔥 só hoje: 50% off</div></div><span class="bd">5</span></div>
+  <div class="chat" data-k="6"><i style="background:#9aa04a"></i><div><div class="n">Pelada de quinta</div><div class="m">confirma aí quem vem</div></div><span class="bd">64</span></div>
+  <div class="chat" data-k="7"><i style="background:#4ab0a0"></i><div><div class="n">Escola das crianças</div><div class="m">reunião de pais sexta</div></div><span class="bd">9</span></div>
+  <div class="chat" data-k="8"><i style="background:#b07a4a"></i><div><div class="n">Banco</div><div class="m">seu código é 4821</div></div><span class="bd">1</span></div>
+  <div class="chat" data-k="9"><i style="background:#7a4ab0"></i><div><div class="n">Amigos da faculdade</div><div class="m">kkkkkkkk</div></div><span class="bd">112</span></div>
+</div>
+<div class="e hw" style="left:420px;top:1560px;font-size:120px;transform:rotate(-5deg);color:#FF9A3A" data-in="11.6" data-out="13.6" data-a="pop">cadê a dieta?</div>
+<div class="e ilus" style="left:40px;top:1860px;color:#8696a0" data-in="8.24" data-out="13.6" data-a="cut">EXEMPLO ILUSTRATIVO</div>
+
+<!-- D · tela em cima, avatar embaixo: não vê -->
+<div class="e cream" style="left:0;top:0;width:1080px;height:1056px;box-shadow:0 10px 30px rgba(0,0,0,.35)" data-in="13.6" data-out="17.77" data-a="cut"></div>
+<div class="e H" style="left:90px;top:170px;font-size:90px" data-in="13.62" data-out="17.77" data-a="up">ELE <span class="r">NÃO VÊ:</span></div>
+<div class="e eye" style="top:340px" data-in="13.65" data-out="17.77" data-a="left"><svg viewBox="0 0 150 100"><path d="M8,50 C40,4 110,4 142,50 C110,96 40,96 8,50Z"/><circle cx="75" cy="50" r="18"/><path class="e x" d="M20,92 L130,8" data-in="14.1" data-out="17.77" data-a="draw"/></svg><div class="H">O RACIOCÍNIO</div></div>
+<div class="e eye" style="top:560px" data-in="15.15" data-out="17.77" data-a="left"><svg viewBox="0 0 150 100"><path d="M8,50 C40,4 110,4 142,50 C110,96 40,96 8,50Z"/><circle cx="75" cy="50" r="18"/><path class="e x" d="M20,92 L130,8" data-in="15.5" data-out="17.77" data-a="draw"/></svg><div class="H">O PLANO</div></div>
+<div class="e eye" style="top:780px" data-in="16.37" data-out="17.77" data-a="left"><svg viewBox="0 0 150 100"><path d="M8,50 C40,4 110,4 142,50 C110,96 40,96 8,50Z"/><circle cx="75" cy="50" r="18"/><path class="e x" d="M20,92 L130,8" data-in="16.7" data-out="17.77" data-a="draw"/></svg><div class="H">A EVOLUÇÃO</div></div>
+
+<!-- E · corte laranja: não valoriza -->
+<div class="e full orange" data-in="17.77" data-out="19.94" data-a="cut"></div>
+<div class="e H" style="left:90px;top:620px;font-size:130px;color:#140c06;width:900px" data-in="17.8" data-out="19.94" data-a="up">O QUE ELE<br>NÃO VÊ,</div>
+<div class="e H" style="left:90px;top:900px;font-size:150px;color:#fff;width:900px" data-in="18.6" data-out="19.94" data-a="slam">ELE NÃO VALORIZA</div>
+
+<!-- F · renovação -->
+<div class="e bal" data-in="20.6" data-out="22.65" data-a="pop">tá meio caro pra mim agora... vou dar uma pausa 😕<em>aluno · 21:47 · exemplo ilustrativo</em></div>
+<div class="e cap" data-in="19.95" data-out="22.65" data-a="up"><span class="H">NA <span class="r">RENOVAÇÃO</span></span></div>
+
+<!-- G · as 3 coisas -->
+<div class="e full cream" data-in="22.65" data-out="30.87" data-a="cut"></div>
+<div class="e" style="left:80px;top:220px" data-in="22.65" data-out="30.87" data-a="up"><svg viewBox="0 0 90 96" style="width:110px;height:118px;overflow:visible"><rect x="6" y="40" width="78" height="52" rx="8" fill="#F2581F"/><g id="lid"><rect x="0" y="26" width="90" height="20" rx="6" fill="#FF9A3A"/><path d="M45,26 C30,4 12,14 26,26 M45,26 C60,4 78,14 64,26" fill="none" stroke="#17110c" stroke-width="7"/></g><rect x="39" y="46" width="12" height="46" fill="#17110c"/></svg></div>
+<div class="e H" style="left:230px;top:240px;font-size:110px" data-in="22.75" data-out="30.87" data-a="up">AS <span class="r">3 COISAS</span></div>
+<div class="e ck" style="top:520px" data-in="23.4" data-out="30.87" data-a="left"><div class="num">1</div><div class="H">BOAS-VINDAS</div>
+  <div class="mini e" style="position:relative" data-in="24.2" data-out="30.87" data-a="pop"><div class="lab">semana 1</div>o seu caminho<div style="margin-top:12px;height:10px;border-radius:5px;background:linear-gradient(90deg,#F2581F 35%,#efe8de 35%)"></div></div></div>
+<div class="e ck" style="top:780px" data-in="25.85" data-out="30.87" data-a="left"><div class="num">2</div><div class="H">LUGAR FIXO</div>
+  <div class="mini e" style="position:relative;display:grid;place-items:center" data-in="26.3" data-out="30.87" data-a="pop"><svg viewBox="0 0 120 90" style="width:130px"><path d="M8,20 h36 l10,10 h58 v52 h-104z" style="fill:#FFB050;stroke:none"/><path d="M8,36 h104 v46 h-104z" style="fill:#F2581F;stroke:none"/></svg></div></div>
+<div class="e ck" style="top:1040px" data-in="27.8" data-out="30.87" data-a="left"><div class="num">3</div><div class="H">EVOLUÇÃO</div>
+  <div class="mini e" style="position:relative" data-in="28.3" data-out="30.87" data-a="pop"><div class="lab">número e foto</div><svg class="e" viewBox="0 0 190 80" style="width:190px;height:80px;position:relative" data-in="28.5" data-out="30.87" data-a="draw" data-d="0.9"><path d="M6,70 L50,58 L90,50 L130,30 L184,10"/></svg></div></div>
+<div class="e hw" style="left:420px;top:1330px;font-size:84px;transform:rotate(-4deg)" data-in="28.4" data-out="30.87" data-a="up">tudo à vista dele</div>
+
+<!-- H · fechamento -->
+<div class="e cap" data-in="30.9" data-out="34.55" data-a="up"><span class="H" style="font-size:76px">FAZ ISSO <span class="r">ESSA SEMANA</span></span></div>
+<div class="e cta" data-in="34.58" data-out="99" data-a="up"><div class="H">COMENTA "MENTORIA"</div><div class="s">e eu te chamo pra uma avaliação gratuita do seu cenário</div></div>
+
+<div class="e wipe" data-wipe="8.24"></div>
+<div class="e wipe" data-wipe="13.6"></div>
+<div class="e wipe" data-wipe="17.77"></div>
+<div class="e wipe" data-wipe="22.65"></div>
+<div class="e wipe" data-wipe="30.87"></div>
+
+<script>
+const TOTAL=38.4;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const back=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const els=[...document.querySelectorAll('.e')].map(el=>({el,tin:+el.dataset.in,tout:+(el.dataset.out||99),a:el.dataset.a,base:el.style.transform||'',wipe:el.dataset.wipe!==undefined?+el.dataset.wipe:null,d:+(el.dataset.d||0.35)}));
+els.forEach(o=>{if(o.a==='draw')o.el.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1000;p.style.strokeDasharray=L;p.dataset.L=L;});});
+window.setT=function(t){
+  for(const o of els){
+    const s=o.el.style;
+    if(o.wipe!==null){const p=(t-(o.wipe-0.22))/0.44; if(p<=0||p>=1){s.opacity=0;continue;} s.opacity=1; s.transform=`translateX(${(-2100+p*4200).toFixed(1)}px) skewX(-14deg)`; continue;}
+    if(t<o.tin||t>=o.tout){s.opacity=0;continue;}
+    const p=(t-o.tin)/o.d; let tr='',op=1;
+    switch(o.a){
+      case 'cut': op=1; break;
+      case 'up': op=ease(p); tr=`translateY(${(1-ease(p))*60}px)`; break;
+      case 'left': op=ease(p); tr=`translateX(${(1-ease(p))*-260}px)`; break;
+      case 'drop': op=ease(p*1.5); tr=`translateY(${(1-back(p))*-140}px) rotate(${(1-ease(p))*-8}deg)`; break;
+      case 'pop': op=ease(p*1.6); tr=`scale(${(0.6+0.4*back(p)).toFixed(3)})`; break;
+      case 'stick': op=ease(p*2); tr=`scale(${(1.5-0.5*ease(p)).toFixed(3)})`; break;
+      case 'slam': op=ease(p*2); tr=`scale(${(2.2-1.2*ease(p*1.3)).toFixed(3)})`; break;
+      case 'swing': op=ease(p*3); tr=`translateY(${(1-ease(Math.min(1,p*1.6)))*-900}px) rotate(${Math.sin(p*9)*10*(1-ease(p))}deg)`; break;
+      case 'grow': op=1; tr=`scaleY(${ease(p)})`; break;
+      case 'draw': op=1; o.el.querySelectorAll('path').forEach((pa,i,arr)=>{const k=Math.min(1,Math.max(0,p*arr.length-i));pa.style.strokeDashoffset=pa.dataset.L*(1-ease(k));}); break;
+    }
+    // cadeado grande encolhe pro canto antes de sair
+    if(o.el.dataset.shrink && t>o.tout-0.35){const q=ease((t-(o.tout-0.35))/0.35);tr=`scale(${1-0.7*q})`;op=1-q;}
+    s.opacity=op.toFixed(3); s.transform=(tr+' '+o.base).trim();
+  }
+  // lista de conversas: chegam conversas novas no topo e o PDF afunda
+  const arr=[10.7,10.95,11.2,11.45,11.7,11.95,12.2,12.45,12.7,12.95];
+  const n=arr.filter(x=>t>=x).length; const fr=n<arr.length&&n>0?0:0;
+  document.querySelectorAll('.chat[data-k]').forEach(c=>{const k=+c.dataset.k;const shown=t>=arr[k];
+    const pos=shown?(n-1-k):-1; const p=shown?ease((t-arr[k])/0.25):0; c.style.top=(190+(pos<0?-150:pos*150))+'px'; c.style.opacity=shown?1:0;});
+  const pdf=document.getElementById('cpdf'); pdf.style.top=(190+n*150)+'px';
+  // tampa do presente abre
+  const q=ease(Math.max(0,Math.min(1,(t-22.9)/0.5)));
+  document.getElementById('lid').setAttribute('transform',`translate(${-30*q},${-34*q}) rotate(${-25*q} 0 40)`);
+};
+document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>

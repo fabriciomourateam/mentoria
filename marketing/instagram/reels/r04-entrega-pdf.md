@@ -1,6 +1,23 @@
 # Reels r04 · Entrega em PDF: o aluno não enxerga o que paga (HeyGen, ~42s, 9:16)
 
-Status: **aguardando aprovação do Fabricio** (roteiro e legenda). Nada é gerado nem agendado antes do ok.
+Status (03/12): roteiro aprovado; avatar gerado pelo Fabricio no HeyGen (vídeo 15815f41c0064d20acfbdc5dffd9f8a6, 38,4s,
+"Pare de enviar o treino por PDF"; custou 26 créditos, saldo 843 → 817). Montagem: `r04-entrega-pdf/reel.mp4`
+(camada `r04-entrega-pdf/montagem.html`), **aguardando aprovação**. Refazer: `node render-montagem.cjs r04-entrega-pdf <avatar.mp4> 13.6 17.77`.
+
+Texto final usado no HeyGen (sem maiúsculas, que soavam estranhas; pausas de 0,5s e 1s):
+```
+Seu aluno paga o mês inteiro e recebe... um PDF? [0,5s]
+No final eu te passo as três coisas que mudam isso. [0,5s]
+Pensa do lado do aluno. Ele paga, recebe um arquivo no WhatsApp... e o arquivo some no meio de mil conversas. [1s]
+Ele não vê o seu raciocínio. Não vê o plano. Não vê a evolução. [0,5s]
+E o que ele não vê, ele não valoriza! [0,5s]
+Aí chega a renovação e ele acha caro. [1s]
+As três coisas são, uma Boas Vindas que explica o caminho. [0,5s]
+Um lugar fixo pra ele achar tudo. [0,5s]
+E a evolução mostrada pra ele, com número e foto! [0,5s]
+Faz isso essa semana e repara na diferença das respostas! [1s]
+Comenta MENTORIA que eu te chamo pra uma avaliação gratuita do seu cenário!
+```
 
 ## Configuração no HeyGen (a que funcionou no r03)
 - Avatar "Eu", look digital_twin `3511a19990f6474181132eff953d64ca`
