@@ -1,6 +1,8 @@
 # Reels com avatar HeyGen ("Eu") · temas propostos (03/12/2026)
 
-Avatar: look digital_twin `3511a19990f6474181132eff953d64ca`, voz padrão do look, engine heygen_voice, velocidade 1.1.
+Avatar: look "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57` (o `3511a199...` "Eu -- 1" é o de regata, não usar),
+voz Professional FMTEAM `ced5a6d06416411883060cfa3603f8de`, engine heygen_voice. Pela API: speed 1.3, expressiveness 1.0, inflection 1.3,
+pausas com `<break time="0.5s"/>`, texto sem maiúsculas. Corte escuro de segunda câmera antes do CTA (PUNCH).
 Fora da lista (carrosséis da última semana ou já na pauta dos próximos dias): hora, agenda cheia, semana 1,
 renovação, 4 números, placas, plano mensal, WhatsApp, check-in, preço mínimo, "quanto custa?", indicação,
 pró-labore, call de avaliação, delegar, jornada, indicadores, rotina do dono, ticket, follow-up.

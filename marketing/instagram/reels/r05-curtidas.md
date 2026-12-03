@@ -1,20 +1,19 @@
 # Reels r05 · Mil curtidas, zero aluno novo (HeyGen via API, ~42s, 9:16)
 
-Status (03/12): roteiro aprovado; **versão de teste** gerada pela API (vídeo 5646a24fbe0eb565834d4a7085d73ebc, 40,2s, 27 créditos,
-saldo 817 → 790, pronto em ~3 min). Montagem: `r05-curtidas/reel.mp4`. Refazer: `PUNCH=36.92 node render-montagem.cjs r05-curtidas <avatar.mp4> 12.3 16.05`.
+Status (03/12): roteiro aprovado. **Versão final (v2)** gerada pela API com o look certo (camisa preta): vídeo
+76b5f9fc714932e7ed8da6db7f3267c8, 38,8s, **26 créditos** (790 → 764), pronta em ~2 min. Montagem: `r05-curtidas/reel.mp4`,
+**aguardando aprovação**. Refazer: `PUNCH=35.32 node render-montagem.cjs r05-curtidas <avatar.mp4> 11.9 15.65`.
+(A v1, vídeo 5646a24fbe0eb565834d4a7085d73ebc, saiu com o look errado "Eu -- 1", de regata; 27 créditos.)
 
-**Atenção, look errado:** o ID `3511a199...` ("Eu -- 1") é o visual de **regata com tatuagem**. O que ele usa no editor
-(camisa preta, estúdio com o logo) é o look **"Eu" = `b79fd0826aa14c748ccca1b6a5b2ac57`** (voz padrão dele é a instant "Eu";
-usar `voiceId` da Professional FMTEAM). Aguardando ele decidir se gera de novo com o look certo.
-
-Resultado do teste da API: as pausas `<break time="..."/>` funcionaram (os 3 silêncios de 1s apareceram em 15,0s, 23,0s e 36,2s);
-speed 1.2 deu duração parecida com o "A lot faster" do editor; custo igual ao do editor (26 vs 27 créditos).
+Aprendizados da API: as pausas `<break time="0.5s"/>` e `<break time="1s"/>` funcionam; o custo é igual ao do editor (~26 créditos
+por ~40s); fica pronto em 2 a 3 min (editor: 10 a 20 min).
 
 ## Configuração na API (equivalente ao que ele usa no editor)
-- Avatar look `3511a19990f6474181132eff953d64ca` ("Eu -- 1", digital twin) · engine Avatar 6 Pro (`heygen-avatar-6`) · 9:16 · 1080p
+- Avatar look **`b79fd0826aa14c748ccca1b6a5b2ac57` ("Eu", camisa preta, o que ele usa)** · engine Avatar 6 Pro (`heygen-avatar-6`) · 9:16 · 1080p
+  (NÃO usar `3511a199...` "Eu -- 1": é o look de regata)
 - Voz **Professional FMTEAM** (`ced5a6d06416411883060cfa3603f8de`) · engine `heygen_voice`
-- "Enthusiastic" → expressiveness 0.8 · "A lot faster" → speed 1.2 (a calibrar comparando a duração com o r04)
-- Motion "Natural" → padrão do Avatar 6, sem motion prompt
+- Pedido dele: speed **1.3**, mais entusiasmo → expressiveness **1.0** + inflection **1.3**
+- Motion prompt: "animado e entusiasmado, sorrindo, gestos abertos e enérgicos com as mãos, sobrancelhas expressivas, acena com a cabeça nas ênfases, aponta pra câmera no final"
 - Pausas: `<break time="0.5s"/>` e `<break time="1s"/>` no texto (teste: conferir na análise de silêncio se viraram pausa)
 - Sem maiúsculas no texto (ele achou que soam estranhas); ênfase só com pontuação
 
