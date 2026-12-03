@@ -1,7 +1,7 @@
 # Reels r02 · Nicho: atender todo mundo deixa você invisível (HeyGen, ~40s, 9:16)
 
 Status (03/12): avatar gerado pelo Fabricio no HeyGen (vídeo aac5fac396f746a49ee1b7cdbfb00cd9, 40,3s, "O erro de atender todo mundo no Instagram").
-Montagem com slides embutidos: `r02-nicho/reel.mp4` (camada `r02-nicho/montagem.html`), **aguardando aprovação** do vídeo e da legenda. Nada agendado.
+Montagem com slides embutidos: `r02-nicho/reel.mp4` (camada `r02-nicho/montagem.html`). **Aprovado pelo Fabricio em 03/12** (vídeo e legenda). Post manual pelo app + música; ainda não agendado.
 Refazer a montagem: baixar o MP4 do HeyGen e rodar `node render-montagem.cjs r02-nicho <avatar.mp4> 18.45 24.95`
 (os tempos das telas foram casados com as pausas da fala; se a fala mudar, ajustar data-in/data-out no montagem.html).
 
