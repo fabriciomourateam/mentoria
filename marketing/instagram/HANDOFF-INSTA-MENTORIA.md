@@ -126,5 +126,5 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
   r02 05/12, r03 07/12, r05 09/12, r04 13/12: **agendados pelo Fabricio no app** (03/12). r06 11/12 (falta a história), r07 15/12 (roteiro aguarda ok).
 - **ViralOS agora agenda reels** (04/12, commit 626f7c9 no vira-los, autorizado pelo Fabricio): `POST /api/ig-accounts/mentoria/schedule`
   com `{ video: base64 mp4, cover?: base64 jpg, thumbOffset?: ms, caption, scheduledFor }` → publica como REELS (share_to_feed).
-  Música em alta só pelo app; pela API vai trilha instrumental mixada no arquivo. Primeiro agendado: r06 em 11/12 9h.
+  Música em alta só pelo app; pela API vai trilha instrumental mixada no arquivo. Agendados: r06 em 11/12 9h e r07 em 15/12 9h (ambos com trilha e capa).
 

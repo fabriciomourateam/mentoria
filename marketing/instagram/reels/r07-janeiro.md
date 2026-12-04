@@ -1,6 +1,8 @@
 # Reels r07 · Janeiro tá chegando: 3 coisas pra deixar prontas (HeyGen via API, ~40s, 9:16)
 
-Status: **aguardando aprovação do Fabricio** (roteiro e legenda). Calendário: 15/12, 9h.
+Status (04/12): aprovado. Gerado pela API (vídeo e46ecc44b7b5155b66c845ba8605c8b6, 38,8s, 26 créditos, 740 → 714).
+**Agendado no ViralOS** (id c0acaf62-20d0-46c2-a9ad-4c78504291dd, 15/12 9h) com `r07-janeiro/reel-trilha.mp4` e `r07-janeiro/capa.jpg`.
+Refazer: `PUNCH=35.45 node render-montagem.cjs r07-janeiro <avatar.mp4> 12.28 16.5` e mixar a trilha (m2, HeyGen 3a687728) como no r06.
 (O r07 anterior, das regras escritas, foi descartado; ver `r07-regras.md`.)
 Tema sazonal, fora da pauta próxima (15/12 tem carrossel de ticket e reels de preço mínimo; aqui não se fala de preço).
 
