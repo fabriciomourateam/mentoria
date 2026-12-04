@@ -124,4 +124,7 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
 - Look certo: "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57`; voz Professional FMTEAM. Geração pela API: ~26 créditos por ~40s.
 - Calendário proposto: **9h reels avatar** (a cada 2 dias), 12h reels animado de carrossel (7+ dias depois), 19h carrossel.
   r02 05/12, r03 07/12, r05 09/12, r04 13/12: **agendados pelo Fabricio no app** (03/12). r06 11/12 (falta a história), r07 15/12 (roteiro aguarda ok).
+- **ViralOS agora agenda reels** (04/12, commit 626f7c9 no vira-los, autorizado pelo Fabricio): `POST /api/ig-accounts/mentoria/schedule`
+  com `{ video: base64 mp4, cover?: base64 jpg, thumbOffset?: ms, caption, scheduledFor }` → publica como REELS (share_to_feed).
+  Música em alta só pelo app; pela API vai trilha instrumental mixada no arquivo. Primeiro agendado: r06 em 11/12 9h.
 
