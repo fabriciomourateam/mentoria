@@ -72,6 +72,8 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   roda run-due, confere done+mediaId, avisa token caído e fila vazia. Não cria nem apaga agendamento.
 - 03/12: c09 aprovado e agendado (2e77a91c, 03/12 19h); antigo f3010785 cancelado. Reconexão da conta: link
   https://vira-los.fly.dev/api/ig-accounts/connect?key=mentoria (conferir se connectedAt mudou em GET /api/ig-accounts).
+- 06/12: c10 (b6620ae3) e c11 (105195b6) falharam 04-05/12 com Meta 190 (token invalidado mesmo após reconexão de 03/12).
+  Reagendados com as mesmas imagens/legenda: c10 = e29c0687 (06/12 19h), c11 = a99df248 (07/12 19h). Fabricio precisa reconectar.
 - ViralOS: agendamento de **reels (vídeo)** ainda não confirmado no /api/ig-accounts (só carrossel de imagens conhecido).
 
 ## 3e. Calendário (pauta visível pro Fabricio)
