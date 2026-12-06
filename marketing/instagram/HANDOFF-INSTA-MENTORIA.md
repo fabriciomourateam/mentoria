@@ -87,6 +87,12 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
 - Chats abertos a partir deste: "Guilherme: sócio da mentoria e horários de closer" (session_01YKKZ34MXsnTQ9PVEdHYfXx) e
   "Reels HeyGen da mentoria: roteiros 30-45s + montagem com slides" (session_01YKKZ33CRfQ5CLUZ9Pzo1Qm).
 
+## 3g. 06/12
+- 04/12 e 05/12 falharam (Meta 190 de novo). Fabricio reconectou 06/12 15h47 UTC. #3 e #4 reagendados (por outro chat) p/ 06 e 07/12 19h.
+- ViralOS agora agenda reels (POST /schedule com `video` base64 + `cover`). Reels "Sua hora" publicado 06/12 (a73cd8f4, mediaId 18121581053048053);
+  "Agenda cheia" agendado 07/12 12h (043dcdbf). Reels vão sem música (API não escolhe trilha).
+- Calendário é editado também pelo chat de reels HeyGen (slot 9h, reels avatar): sempre ler a versão publicada antes de republicar.
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
