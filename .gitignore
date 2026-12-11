@@ -26,3 +26,6 @@ __pycache__/
 marketing/instagram/business/*.zip
 docs/parceria/
 marketing/instagram/business/destaques/*.zip
+
+# frames temporários do render-montagem.cjs
+marketing/instagram/reels/*/frames/
