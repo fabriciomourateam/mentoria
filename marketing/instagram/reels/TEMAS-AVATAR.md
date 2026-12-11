@@ -24,3 +24,13 @@ Obs.: r06 usa a história do Fabricio (de 20/30 pra mais de 200 alunos em um ano
 confirmar com ele o que de fato ele achava que faltava naquela época (não inventar).
 
 Primeiro roteiro completo: `r02-nicho.md`.
+
+## Próxima leva (proposta em 11/12) · 9h a cada 2 dias, pelo ViralOS com trilha, capa e rótulo de IA
+| # | Data | Tema | Gancho |
+|---|---|---|---|
+| r08 | 17/12 | O melhor conteúdo tá parado no seu WhatsApp (prova social com autorização) | "O melhor conteúdo da sua consultoria... tá parado no seu WhatsApp." |
+| r09 | 19/12 | Presencial x online: quando mudar o peso da agenda | "Ainda divide o dia entre academia e celular?" |
+| r10 | 21/12 | O colega com 500 alunos (crescer sem estrutura) | "O seu colega tem quinhentos alunos? Talvez ele tenha quinhentos problemas." |
+| r11 | 23/12 | Recesso de fim de ano: quantos dias você para e o que acontece com o aluno | "Você vai parar no Natal... e o seu aluno?" |
+| r12 | 29/12 | 2027: os números pra decidir antes de janeiro começar | "Você sabe quantos alunos quer ter em março?" |
+
