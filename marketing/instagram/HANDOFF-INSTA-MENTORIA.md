@@ -151,3 +151,15 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
   "Info de IA". Num pendente: `PATCH /api/ig-accounts/schedules/:id {"aiGenerated": true}`. Se a Meta recusar, publica sem e
   grava `aiLabel` no agendamento. Ainda não testado em produção. Reels com avatar devem ir marcados; animados não.
 
+## 8. Perfil novo @fabriciomoura.mentor (key `mentoria2` no ViralOS, conectado em 11/12)
+- Pedido do Fabricio (11/12): postar no perfil novo tudo o que já saiu na mentoria, **menos os posts com foto dele na capa**
+  (c05 semana 1, c06 renovação, c07 4 números, c08 placas e o r06), **3 por dia**, reels sempre em **teste + normal 15 min depois**
+  e **rótulo de IA** nos reels com avatar. Depois do backlog, **tudo o que for agendado na mentoria vai pros dois**.
+- Backlog agendado de 12/12 a 18/12 (10h30, 15h, 20h30 BRT) com `POST /api/ig-accounts/mentoria2/schedule-copy` (reaproveita os
+  arquivos do agendamento original). Carrossel não tem modo teste na API: vai só normal.
+- **Espelho automático ligado** (vira-los ebcf131): `GET/PUT /api/ig-accounts/mirror` = `{from:'mentoria', to:'mentoria2', delayMin:90,
+  startAt:'2026-12-17'}`. Todo agendamento NOVO na mentoria com horário a partir de 17/12 ganha cópia em mentoria2 90 min depois,
+  com o mesmo teste e rótulo de IA. Cancelar o original cancela a cópia; PATCH aiGenerated propaga.
+  **Outro chat: não precisa agendar nada em mentoria2; só agende na mentoria normalmente.**
+- Pendência: o que a mentoria publicar entre 12 e 16/12 (agendado depois de 11/12) não entra no espelho; entra depois na fila do perfil novo.
+
