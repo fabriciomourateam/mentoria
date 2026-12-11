@@ -1,7 +1,7 @@
 # Reels animado (1080x1920) a partir do protótipo "Sua hora" (proto_hora.py).
 # Câmera passa slide a slide; linha se desenha; elementos entram em sequência; cronômetro conta; rabiscos se desenham.
 # Uso: python3 reel_hora.py && node render-reel.cjs c04-hora-real-proto  -> reel.mp4 (sem áudio: música entra no app)
-import os
+import os, json
 import importlib
 P = importlib.import_module(os.environ.get('REEL_MOD', 'proto_hora'))
 
@@ -76,8 +76,19 @@ def build():
     out = P.OUT
     os.makedirs(out, exist_ok=True)
     sl = P.slides()
+    # Variante de gancho (reels de teste): VARIANT=arquivo.json com {"name": "reel-teste", "pairs": [[velho, novo], ...]}
+    # troca textos só na capa (slide 1) e no texto gigante, sem mexer no resto.
+    var = json.load(open(os.environ["VARIANT"])) if os.environ.get("VARIANT") else None
     secs = "".join(f'<section class="s {cls}" style="left:{i * P.W}px">{h}</section>' for i, (cls, h) in enumerate(sl))
     giant = getattr(P, "GIANT", '<div class="giant">SUA <span class="r">HORA</span></div>')
+    if var:
+        c, h = sl[0]
+        for a, b in var["pairs"]:
+            if a in h: h = h.replace(a, b)
+            elif a in giant: giant = giant.replace(a, b)
+            else: raise SystemExit(f"variante: texto não encontrado: {a}")
+        sl[0] = (c, h)
+        secs = "".join(f'<section class="s {cls}" style="left:{i * P.W}px">{h}</section>' for i, (cls, h) in enumerate(sl))
     doc = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
            '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">'
            f'<style>{P.CSS}{REEL_CSS}</style></head><body><div id="reel">'
@@ -86,7 +97,8 @@ def build():
            f'<div id="vp"><div id="pano">{secs}{P.line_svg()}{giant}</div></div>'
            '<div id="prog">' + "<i></i>" * 8 + '</div>'
            f'</div><script>{JS % (DUR,)}</script></body></html>')
-    open(os.path.join(out, "reel.html"), "w").write(doc)
+    name = (var or {}).get("name", "reel")
+    open(os.path.join(out, name + ".html"), "w").write(doc)
     print("ok", os.path.join(out, "reel.html"), "dur", sum(DUR))
 
 

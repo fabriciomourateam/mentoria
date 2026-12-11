@@ -1,0 +1,18 @@
+{
+ "name": "reel-teste",
+ "mod": "proto_mensal",
+ "pairs": [
+  [
+   "O aluno do plano mensal costuma sair no",
+   "De 30 alunos no plano mensal, só"
+  ],
+  [
+   "font-size:250px\">MÊS <span class=\"r\">2.</span>",
+   "font-size:250px\">15 <span class=\"r\">FICAM.</span>"
+  ],
+  [
+   "-.035em\">bem <span",
+   "-.035em\">Os outros saem bem <span"
+  ]
+ ]
+}

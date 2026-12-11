@@ -1,0 +1,175 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:Inter,sans-serif}
+#pano{position:relative;width:8640px;height:1350px;overflow:hidden;background:#F7F2EB;color:#17110c}
+.s{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden;
+ background:radial-gradient(60% 30% at 92% 104%,rgba(255,150,60,.14),transparent 70%),#F7F2EB}
+.s.orange{background:radial-gradient(70% 50% at 80% 8%,rgba(255,220,160,.45),transparent 60%),linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+.s.dark{background:radial-gradient(70% 40% at 90% 105%,rgba(255,138,42,.25),transparent 65%),#17110c;color:#F6EEE6}
+.a{position:absolute}
+.chrome{top:58px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,17,12,.42)}
+.dark .chrome{color:rgba(246,238,230,.45)} .orange .chrome{color:rgba(20,12,6,.55)}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.04;letter-spacing:.005em}
+.r{background:linear-gradient(90deg,#F2581F,#FF9A3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .r{background:linear-gradient(90deg,#FF7A1A,#FFC15A);-webkit-background-clip:text;background-clip:text}
+.lab{font-family:"Space Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E2601A}
+.dark .lab{color:#FFB050} .orange .lab{color:#140c06}
+.B{font-size:46px;line-height:1.3;font-weight:500;color:rgba(23,17,12,.78)} .B b{color:#17110c;font-weight:800}
+.dark .B{color:rgba(246,238,230,.8)} .dark .B b{color:#fff}
+.hw{font-family:Caveat,cursive;font-weight:700;color:#E8511A;line-height:1.05}
+.dark .hw{color:#FFB050}
+.circ{position:relative;display:inline-block;white-space:nowrap}
+.hand{position:absolute;left:-7%;top:-22%;width:114%;height:144%;overflow:visible;pointer-events:none}
+.hand path,.harrow path{fill:none;stroke:#E8511A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.dark .hand path,.harrow.lt path{stroke:#FFB050}
+.harrow{position:absolute;overflow:visible;z-index:6}
+.giant{position:absolute;left:74px;top:425px;font-family:Anton,sans-serif;font-size:262px;line-height:.9;white-space:nowrap;z-index:5;color:#17110c;letter-spacing:-.005em}
+/* WhatsApp */
+.wa{background:#EFE7DE;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(60,30,10,.18),0 2px 0 rgba(255,255,255,.6) inset;transform:rotate(-2deg)}
+.wa .hd{background:#1F2C33;color:#E9EDEF;display:flex;align-items:center;gap:16px;padding:16px 24px;font-size:30px;font-weight:600}
+.wa .hd i{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#9fb3bd,#6d8591)}
+.wa .hd small{display:block;font-size:18px;font-weight:400;opacity:.7}
+.wa .bd{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.wa .m{align-self:flex-start;background:#fff;border-radius:0 18px 18px 18px;padding:14px 20px 10px;font-size:34px;line-height:1.25;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa .m em{display:block;text-align:right;font-style:normal;font-size:17px;color:#8696a0;margin-top:4px}
+/* quiz */
+.opt{display:flex;align-items:center;gap:26px;background:#fff;border:2.5px solid rgba(23,17,12,.12);border-radius:22px;padding:20px 28px;font-family:Anton,sans-serif;font-size:72px;box-shadow:0 10px 24px rgba(60,30,10,.06)}
+.opt i{font-style:normal;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:"Space Mono",monospace;font-weight:700;font-size:30px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A)}
+/* cronômetro */
+.digits{font-family:Anton,sans-serif;font-size:130px;color:#140c06;text-align:center;letter-spacing:.02em}
+.part{font-family:Anton,sans-serif;font-size:76px;color:#140c06;line-height:1.05} .part span{display:block;font-family:"Space Mono",monospace;font-size:28px;font-weight:700;letter-spacing:.08em;opacity:.65}
+/* cupom */
+.rc{background:#FFFDF8;font-family:"Space Mono",monospace;font-size:32px;line-height:1.55;color:#2a221c;padding:46px 44px 70px;transform:rotate(3deg);
+ box-shadow:0 30px 60px rgba(60,30,10,.20);
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),95% 100%,90% calc(100% - 18px),85% 100%,80% calc(100% - 18px),75% 100%,70% calc(100% - 18px),65% 100%,60% calc(100% - 18px),55% 100%,50% calc(100% - 18px),45% 100%,40% calc(100% - 18px),35% 100%,30% calc(100% - 18px),25% 100%,20% calc(100% - 18px),15% 100%,10% calc(100% - 18px),5% 100%,0 calc(100% - 18px))}
+.rc .c{text-align:center} .rc .row{display:flex;justify-content:space-between} .rc hr{border:none;border-top:3px dashed #b9ada0;margin:14px 0}
+.rc .tot{font-weight:700;font-size:38px}
+/* notas */
+.notes{background:#FFFEFB;border-radius:30px;box-shadow:0 24px 50px rgba(60,30,10,.16);overflow:hidden;transform:rotate(-1.5deg)}
+.notes .top{display:flex;justify-content:space-between;padding:22px 30px 6px;color:#E0A100;font-size:28px;font-weight:600}
+.notes .t{padding:6px 30px 0;font-size:44px;font-weight:800}
+.notes .d{padding:2px 30px 10px;font-size:20px;color:#999}
+.notes .li{display:flex;align-items:center;gap:20px;padding:12px 30px;font-size:36px;border-top:1px solid #f0ebe3}
+.notes .li i{width:34px;height:34px;border-radius:50%;border:2.5px solid #cfc6bb}
+.notes .li span{margin-left:auto;font-family:Caveat,cursive;font-weight:700;font-size:40px;color:#E8511A}
+/* CTA */
+.box{background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:24px;padding:34px 40px;box-shadow:0 20px 44px rgba(242,88,31,.28);color:#fff}
+.box .H{font-size:104px;line-height:1;white-space:nowrap}
+.box .lab{color:rgba(255,255,255,.8)}
+svg#line{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.obj{z-index:4}
+
+/* tela de bloqueio */
+.lock{background:linear-gradient(170deg,#2b2320,#120d0a);border-radius:44px;padding:34px 30px 30px;color:#fff;box-shadow:0 30px 60px rgba(40,20,5,.28);transform:rotate(2deg)}
+.lock .tm{text-align:center;font-size:120px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.lock .dt{text-align:center;font-size:28px;opacity:.75;margin:6px 0 22px}
+.lock .nt{background:rgba(255,255,255,.14);border-radius:24px;padding:16px 20px;margin-top:12px;font-size:26px;line-height:1.25}
+.lock .nt b{display:flex;justify-content:space-between;font-size:20px;font-weight:600;opacity:.75;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.lock .more{text-align:center;font-size:24px;opacity:.65;margin-top:14px}
+/* tempo de uso */
+.st{background:#fff;border-radius:30px;padding:30px 34px;box-shadow:0 24px 50px rgba(60,30,10,.16);transform:rotate(-2deg)}
+.st .h{font-size:22px;font-weight:700;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em}
+.st .big{font-size:76px;font-weight:800;letter-spacing:-.03em;margin:4px 0 14px}
+.st .bars{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:2px solid #eee;padding-bottom:4px}
+.st .bars i{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#34C759,#25A244)}
+.st .days{display:flex;gap:14px;font-size:18px;color:#8e8e93;margin-top:6px} .st .days span{flex:1;text-align:center}
+.st .app{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600;margin-top:18px}
+.st .app i{width:46px;height:46px;border-radius:12px;background:#25D366}
+.st .app.ig i{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+.st .app span{margin-left:auto;color:#8e8e93;font-weight:500}
+/* mensagem automática */
+.auto{background:#EFE7DE;border-radius:28px;padding:26px 24px;box-shadow:0 24px 50px rgba(60,30,10,.16);transform:rotate(-1.5deg)}
+.auto .lb{font-size:20px;color:#667781;text-align:center;margin-bottom:14px}
+.auto .m{background:#D9FDD3;border-radius:18px 0 18px 18px;padding:18px 22px 12px;font-size:32px;line-height:1.3;margin-left:40px}
+.auto .m em{display:block;text-align:right;font-style:normal;font-size:18px;color:#53bdeb;margin-top:6px}
+.hrs{font-family:"Space Mono",monospace;font-size:24px;font-weight:700;color:#140c06;opacity:.75}
+
+.notif{background:rgba(255,255,255,.92);border-radius:24px;padding:18px 22px;box-shadow:0 18px 40px rgba(60,30,10,.16);display:flex;gap:16px;align-items:center;transform:rotate(-2deg)}
+.notif i{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#F2581F,#FF9A3A);flex:0 0 56px;display:grid;place-items:center;color:#fff;font-style:normal;font-family:Anton;font-size:30px}
+.notif b{display:block;font-size:20px;color:#8e8e93;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.notif span{font-size:34px;font-weight:700;line-height:1.2}
+.sheet{background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(60,30,10,.16);overflow:hidden;transform:rotate(2deg);font-size:36px}
+.sheet .hd{background:#1d6f42;color:#fff;font-weight:700;padding:14px 22px;font-size:24px}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet td,.sheet th{border:1px solid #e3e3e3;padding:12px 14px;text-align:center}
+.sheet th{background:#f3f3f3;font-size:26px;color:#555}
+.sheet td:first-child{text-align:left;font-weight:700}
+.sheet .bad{color:#c0392b;font-weight:800} .sheet .ok{color:#1d6f42;font-weight:800}
+.plans{display:flex;flex-direction:column;gap:14px}
+.plan{background:#fff;border-radius:22px;padding:20px 26px;box-shadow:0 14px 30px rgba(60,30,10,.12);display:flex;align-items:center;gap:18px;border:2.5px solid transparent}
+.plan.top{border-color:#F2581F;transform:scale(1.04)}
+.plan .n{font-family:Anton;font-size:46px;text-transform:uppercase;flex:1}
+.plan .n small{display:block;font-family:Inter;font-size:22px;font-weight:600;color:#8e8e93;text-transform:none}
+.plan .p{font-family:Anton;font-size:46px;white-space:nowrap}
+.plan .tag{position:absolute;top:-16px;right:24px;background:#F2581F;color:#fff;font-size:18px;font-weight:800;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+
+html,body{margin:0;background:#F7F2EB;overflow:hidden}
+#reel{position:relative;width:1080px;height:1920px;overflow:hidden}
+.band{position:absolute;left:0;width:1080px;height:285px}
+#vp{position:absolute;left:0;top:285px;width:1080px;height:1350px;overflow:hidden}
+#pano{will-change:transform}
+#blab{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase}
+#prog{position:absolute;left:80px;right:80px;top:1695px;display:flex;gap:10px}
+#prog i{flex:1;height:6px;border-radius:6px}
+</style></head><body><div id="reel"><div class="band" style="top:0"></div><div class="band" style="top:1635px"></div><div id="blab">A conta que ninguém faz #4</div><div id="vp"><div id="pano"><section class="s " style="left:0px"><div class="a chrome"><span>Fabricio Moura</span><span>01/08</span></div><div class="a lab" style="left:80px;top:170px">A conta que ninguém faz #4</div><div class="a" style="left:80px;top:210px;width:960px;font-size:48px;line-height:1.12;font-weight:700;letter-spacing:-.025em">De 30 alunos no plano mensal, só</div><div class="a" style="left:80px;top:755px;width:940px;font-size:76px;line-height:1.1;font-weight:800;letter-spacing:-.035em">Os outros saem bem <span class="circ">antes<svg class="hand" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M186.4,27.9 L190.3,32.4 L192.2,37.2 L192.2,42.0 L190.8,46.7 L188.6,51.2 L186.1,55.5 L184.0,59.8 L182.1,64.1 L180.2,68.5 L177.9,73.1 L174.3,77.7 L169.3,82.0 L162.5,85.8 L154.3,88.8 L145.0,91.1 L135.2,92.6 L125.2,93.5 L115.2,94.0 L105.4,94.3 L95.6,94.3 L85.9,93.9 L76.3,93.0 L67.1,91.5 L58.6,89.3 L50.9,86.5 L44.1,83.2 L38.1,79.8 L32.4,76.3 L26.8,72.8 L21.0,69.2 L15.2,65.5 L9.7,61.4 L5.3,56.8 L2.7,51.9 L2.2,46.9 L4.1,41.9 L8.1,37.2 L13.7,32.9 L20.2,29.1 L26.9,25.6 L33.6,22.3 L40.2,19.2 L46.9,16.0 L54.1,13.0 L61.8,10.4 L70.2,8.2 L79.2,6.7 L88.6,5.9 L98.0,5.6 L107.4,5.8 L116.8,6.2 L126.2,6.9 L135.7,7.8 L145.1,9.2 L154.3,11.2 L162.6,14.0 L169.6,17.6 L174.9,21.9 L178.4,26.6 L180.3,31.5 L181.1,36.3 L181.5,40.9 L182.0,45.4 L182.7,49.8 L183.6,54.3 L184.2,59.0 L183.9,63.9 L182.3,68.8 L179.0,73.4 L174.0,77.7" vector-effect="non-scaling-stroke"/></svg></span> do resultado aparecer.</div><div class="a obj notif" style="left:90px;top:990px;width:780px;font-size:1.1em"><i>!</i><div><b>Pagamento · agora</b><span>Aluno não renovou o plano mensal</span></div></div><div class="a hw" style="left:830px;top:1180px;font-size:58px">arrasta →</div></section><section class="s " style="left:1080px"><div class="a chrome"><span>Fabricio Moura</span><span>02/08</span></div><div class="a lab" style="left:80px;top:250px">O mês 1 é a parte difícil</div><div class="a H" style="left:80px;top:295px;width:920px;font-size:112px">Adaptação, rotina nova <span class="r">e fome.</span></div><div class="a obj wa" style="left:70px;top:760px;width:690px"><div class="hd"><i></i><div>Aluno<small>online</small></div></div><div class="bd"><div class="m">Fabricio, esse mês foi puxado... não vi tanta diferença ainda<em>30/01</em></div><div class="m">vou dar uma pausa e volto depois<em>30/01</em></div></div></div><div class="a hw" style="left:790px;top:840px;width:270px;font-size:58px;transform:rotate(-4deg)">saiu um<br>mês antes<br>da parte<br>boa.</div><svg class="harrow " style="left:770px;top:1110px;width:70px;height:60px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M95,10 C 60,5 20,30 5,85" vector-effect="non-scaling-stroke"/><path d="M18,72 L5,88 L1,66" vector-effect="non-scaling-stroke"/></svg><div class="a lab" style="left:80px;top:1290px;color:rgba(23,17,12,.35);font-size:16px">exemplo ilustrativo</div></section><section class="s " style="left:2160px"><div class="a chrome"><span>Fabricio Moura</span><span>03/08</span></div><div class="a lab" style="left:80px;top:300px">Antes de arrastar · 30 alunos no mensal</div><div class="a H" style="left:80px;top:350px;width:920px;font-size:112px">Chuta: quantos <span class="r">ficam no mês 2?</span></div><div class="a" style="left:80px;top:760px;width:600px;display:flex;flex-direction:column;gap:22px"><div class="opt"><i>A</i>25 alunos</div><div class="opt"><i>B</i>20 alunos</div><div class="opt"><i>C</i>15 alunos</div></div><div class="a hw" style="left:720px;top:900px;width:320px;font-size:58px;transform:rotate(-5deg)">comenta<br>seu chute<br>e arrasta</div><svg class="harrow " style="left:800px;top:1120px;width:120px;height:110px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,10 C 40,5 80,30 95,85" vector-effect="non-scaling-stroke"/><path d="M82,72 L95,88 L99,66" vector-effect="non-scaling-stroke"/></svg></section><section class="s orange" style="left:3240px"><div class="a chrome"><span>Fabricio Moura</span><span>04/08</span></div><div class="a lab" style="left:80px;top:150px">Exemplo ilustrativo · 50% de saída no mensal</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:120px;color:#140c06">30 alunos <span style="color:#fff">entram.</span></div><div class="a" style="left:80px;top:1040px;width:920px"><div class="H" style="font-size:96px;color:#140c06">Metade sai no mês 2.</div><div class="B" style="font-size:36px;color:#140c06;margin-top:8px">No trimestral, <b>os 30 seguem até o fim do ciclo</b> e chegam no resultado.</div></div></section><section class="s " style="left:4320px"><div class="a chrome"><span>Fabricio Moura</span><span>05/08</span></div><div class="a lab" style="left:80px;top:150px">Resposta</div><div class="a H" style="left:80px;top:190px;white-space:nowrap;font-size:132px">Letra <span class="r">C.</span></div><div class="a B" style="left:80px;top:380px;width:400px;font-size:38px">E todo mês você precisa <b>repor quem saiu.</b></div><div class="a obj sheet" style="left:460px;top:470px;width:590px"><div class="hd">alunos-ativos.xlsx</div><table><tr><th></th><th>Mês 1</th><th>Mês 2</th><th>Mês 3</th></tr><tr><td>Mensal</td><td>30</td><td class="bad"><span class="circ">15<svg class="hand" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M180.9,29.3 L182.7,33.9 L184.0,38.3 L185.3,42.6 L187.0,46.9 L188.8,51.2 L190.4,55.8 L191.1,60.6 L190.3,65.5 L187.5,70.2 L182.8,74.6 L176.5,78.5 L168.9,81.8 L160.7,84.7 L152.1,87.3 L143.3,89.5 L134.3,91.5 L125.0,93.1 L115.3,94.2 L105.4,94.6 L95.6,94.2 L86.1,93.1 L77.2,91.4 L68.8,89.4 L60.7,87.2 L52.8,85.1 L44.6,83.0 L36.2,80.7 L27.7,78.1 L19.8,75.0 L13.0,71.2 L8.1,66.8 L5.3,61.9 L4.7,56.9 L6.0,51.9 L8.6,47.1 L11.8,42.5 L15.4,38.2 L19.0,33.9 L22.7,29.7 L27.0,25.6 L32.1,21.7 L38.2,18.1 L45.4,15.0 L53.3,12.4 L61.8,10.3 L70.5,8.6 L79.4,7.1 L88.5,5.7 L98.0,4.5 L107.7,3.7 L117.8,3.5 L127.8,4.2 L137.3,5.9 L145.9,8.5 L153.1,12.0 L159.0,16.1 L163.7,20.3 L167.7,24.5 L171.5,28.6 L175.5,32.6 L179.7,36.5 L183.8,40.7 L187.3,45.1 L189.6,49.8 L190.3,54.7 L189.3,59.6 L186.6,64.3 L182.7,68.8 L177.9,73.1 L172.4,77.1" vector-effect="non-scaling-stroke"/></svg></span></td><td class="bad">12</td></tr><tr><td>Trimestral</td><td>30</td><td class="ok">30</td><td class="ok">30</td></tr></table></div><div class="a hw" style="left:100px;top:1000px;width:420px;font-size:60px;transform:rotate(-4deg)">15 vagas pra<br>encher de novo.</div><svg class="harrow " style="left:360px;top:1140px;width:200px;height:90px" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,10 C 40,5 80,30 95,85" vector-effect="non-scaling-stroke"/><path d="M82,72 L95,88 L99,66" vector-effect="non-scaling-stroke"/></svg></section><section class="s dark" style="left:5400px"><div class="a chrome"><span>Fabricio Moura</span><span>06/08</span></div><div class="a lab" style="left:80px;top:122px">Como vender ciclo</div><div class="a H" style="left:80px;top:185px;width:920px;font-size:120px">Três <span class="r">mudanças.</span></div><div class="a" style="left:230px;top:388px;width:780px"><div class="H" style="font-size:48px"><span class="r">1.</span> Venda o resultado de 3 meses</div><div class="B" style="font-size:28px;margin-top:4px">O aluno compra a transformação inteira.</div></div><div class="a" style="left:230px;top:588px;width:780px"><div class="H" style="font-size:48px"><span class="r">2.</span> Trimestral e semestral primeiro</div><div class="B" style="font-size:28px;margin-top:4px">São as opções que você apresenta antes.</div></div><div class="a" style="left:230px;top:788px;width:780px"><div class="H" style="font-size:48px"><span class="r">3.</span> Mensal mais caro, a exceção</div><div class="B" style="font-size:28px;margin-top:4px">Existe, mas sai mais caro por mês.</div></div></section><section class="s " style="left:6480px"><div class="a chrome"><span>Fabricio Moura</span><span>07/08</span></div><div class="a lab" style="left:80px;top:150px">Faz hoje</div><div class="a H" style="left:80px;top:190px;width:920px;font-size:112px">Reorganiza a sua <span class="r">tabela de planos.</span></div><div class="a obj plans" style="left:90px;top:740px;width:680px"><div class="plan top" style="position:relative"><div class="tag">mais escolhido</div><div class="n">Trimestral<small>3x no cartão</small></div><div class="p">R$ 290</div></div><div class="plan"><div class="n">Semestral<small>6x no cartão</small></div><div class="p">R$ 250</div></div><div class="plan" style="opacity:.75"><div class="n">Mensal<small>sem fidelidade</small></div><div class="p">R$ 350</div></div></div><div class="a hw" style="left:800px;top:820px;width:260px;font-size:54px;transform:rotate(4deg)">copia a<br>lógica,<br>não o<br>preço</div><div class="a hw" style="left:800px;top:1140px;width:260px;font-size:46px;transform:rotate(-3deg)">salva pra<br>ajustar<br>hoje ✓</div><div class="a lab" style="left:90px;top:1290px;color:rgba(23,17,12,.35);font-size:16px">valores ilustrativos</div></section><section class="s " style="left:7560px"><div class="a chrome"><span>Fabricio Moura</span><span>08/08</span></div><div class="a H" style="left:80px;top:190px;width:920px;font-size:112px">Qual plano mais vende <span class="r">na sua consultoria?</span></div><div class="a obj box" style="left:80px;top:840px;width:920px"><div class="lab">Quer aplicar isso no seu negócio?</div><div class="H">Comenta MENTORIA</div></div><div class="a" style="left:80px;top:1085px;width:170px;height:170px;border-radius:50%;background:url(../fotos/retrato.jpg) 43% 25%/240% auto;box-shadow:0 0 0 6px #fff,0 0 0 9px #FF9A3A"></div><div class="a B" style="left:290px;top:1090px;width:730px;font-size:38px">Eu te chamo no direct pra uma <b>avaliação gratuita</b> do seu cenário. Ou toca no link da bio.</div></section><svg id="line" width="8640" height="1350" viewBox="0 0 8640 1350">
+<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8640" y2="0"><stop offset="0" stop-color="#F2581F"/><stop offset=".55" stop-color="#FF8A2A"/><stop offset="1" stop-color="#FFB050"/></linearGradient>
+<clipPath id="co"><rect x="3240" y="0" width="1080" height="1350"/></clipPath>
+<clipPath id="nco"><rect x="0" y="0" width="3240" height="1350"/><rect x="4320" y="0" width="8640" height="1350"/></clipPath>
+<filter id="gw" x="-2%" y="-300%" width="104%" height="700%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#nco)">
+ <path d="M40,700 L5460,700 M5460,700 C5540,700 5540,500 5630,500 L6250,500 C6340,500 6340,700 6420,700 M5460,700 C5540,700 5540,700 5630,700 L6250,700 C6340,700 6340,700 6420,700 M5460,700 C5540,700 5540,900 5630,900 L6250,900 C6340,900 6340,700 6420,700 M6420,700 L8460,700 L8460,795" stroke="url(#lg)" stroke-width="34" opacity=".16" filter="url(#gw)"/>
+ <path d="M40,700 L5460,700 M5460,700 C5540,700 5540,500 5630,500 L6250,500 C6340,500 6340,700 6420,700 M5460,700 C5540,700 5540,700 5630,700 L6250,700 C6340,700 6340,700 6420,700 M5460,700 C5540,700 5540,900 5630,900 L6250,900 C6340,900 6340,700 6420,700 M6420,700 L8460,700 L8460,795" stroke="url(#lg)" stroke-width="16"/></g>
+<g fill="none" clip-path="url(#co)"><path d="M40,700 L5460,700 M5460,700 C5540,700 5540,500 5630,500 L6250,500 C6340,500 6340,700 6420,700 M5460,700 C5540,700 5540,700 5630,700 L6250,700 C6340,700 6340,700 6420,700 M5460,700 C5540,700 5540,900 5630,900 L6250,900 C6340,900 6340,700 6420,700 M6420,700 L8460,700 L8460,795" stroke="#fff" stroke-width="16"/><path d="M3350,700 C3520,700 3580,710 3640,820 S3860,930 4220,950" stroke="#140c06" stroke-width="12" stroke-dasharray="26 18" stroke-linecap="round"/></g>
+<line x1="3350" y1="670" x2="3350" y2="730" stroke="#140c06" stroke-width="4"/><text x="3350" y="762" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">MÊS 1</text><line x1="3640" y1="670" x2="3640" y2="730" stroke="#140c06" stroke-width="4"/><text x="3640" y="762" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">MÊS 2</text><line x1="3930" y1="670" x2="3930" y2="730" stroke="#140c06" stroke-width="4"/><text x="3930" y="762" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="24" fill="#140c06">MÊS 3</text><text x="4220" y="680" text-anchor="end" font-family="Anton" font-size="40" fill="#fff">TRIMESTRAL · 30</text><text x="4220" y="1000" text-anchor="end" font-family="Anton" font-size="40" fill="#140c06">MENSAL · 15</text><circle cx="4220" cy="950" r="14" fill="#140c06"/>
+<path d="M8426,790 L8494,790 L8460,832 Z" fill="#FF9A3A"/>
+</svg><div class="giant" style="top:440px;font-size:250px">15 <span class="r">FICAM.</span></div></div></div><div id="prog"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><script>
+const DUR=[3.2, 3.6, 3.6, 3.6, 3.8, 3.6, 3.6, 4.4], PAN=0.7, W=1080;
+const T=[0]; DUR.forEach(d=>T.push(T[T.length-1]+d)); const TOTAL=T[T.length-1];
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const inout=x=>x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const pano=document.getElementById('pano'), secs=[...document.querySelectorAll('#pano > section')];
+const COLS=secs.map(s=>s.classList.contains('orange')?[244,106,30]:s.classList.contains('dark')?[23,17,12]:[247,242,235]);
+// itens animados por slide
+const items=secs.map((s,i)=>{const els=[...s.querySelectorAll(':scope > .a:not(.chrome), :scope > .harrow')];
+  els.sort((a,b)=>(parseFloat(a.style.top)||0)-(parseFloat(b.style.top)||0));
+  return els.map((el,k)=>({el,k,kids:[...el.querySelectorAll('.opt,.part,.li,.m,.row,.box .H')]}));});
+const giants=[...document.querySelectorAll('.giant')];
+// a linha: revela da esquerda pra direita
+const svg=document.getElementById('line'), NS='http://www.w3.org/2000/svg';
+const cp=document.createElementNS(NS,'clipPath'); cp.id='reveal'; const rr=document.createElementNS(NS,'rect');
+rr.setAttribute('x',0);rr.setAttribute('y',0);rr.setAttribute('height',1350);rr.setAttribute('width',0);cp.appendChild(rr);svg.querySelector('defs').appendChild(cp);
+const g=document.createElementNS(NS,'g'); g.setAttribute('clip-path','url(#reveal)');
+[...svg.childNodes].filter(n=>n.nodeName!=='defs').forEach(n=>g.appendChild(n)); svg.appendChild(g);
+const drawPaths=[...document.querySelectorAll('.hand path,.harrow path')]; drawPaths.forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray=1;});
+const digits=document.querySelector('.digits');
+const bands=[...document.querySelectorAll('.band')], lab=document.getElementById('blab'), bars=[...document.querySelectorAll('#prog i')];
+function cur(t){let i=0;while(i<7&&t>=T[i+1])i++;return i;}
+window.setT=function(t){
+  const i=cur(t), ts=T[i];
+  // câmera
+  const p=i===0?1:inout((t-ts)/PAN), cam=((i-1)+p)*W*(i===0?0:1)+(i===0?0:0);
+  const camX=i===0?0:((i-1)*W+p*W);
+  pano.style.transform=`translateX(${-camX}px)`;
+  // cor das faixas acompanha o slide
+  const a=Math.floor(camX/W), f=camX/W-a, c0=COLS[a], c1=COLS[Math.min(7,a+1)];
+  const col=c0.map((v,k)=>Math.round(v+(c1[k]-v)*f)); bands.forEach(b=>b.style.background=`rgb(${col})`);
+  const dark=(col[0]*.3+col[1]*.6+col[2]*.1)<160; lab.style.color=dark?'rgba(246,238,230,.75)':'rgba(23,17,12,.55)';
+  bars.forEach((b,k)=>{b.style.background=k<=i?(dark?'#FFD27A':'#F2581F'):(dark?'rgba(246,238,230,.25)':'rgba(23,17,12,.15)')});
+  // linha: desenha o slide atual durante a entrada dele
+  const lx=(i)*W + ease((t-ts-(i===0?0.35:PAN))/1.1)*W; rr.setAttribute('width',Math.max(0,lx));
+  // gigante da capa
+  giants.forEach(gd=>{const q=ease((t-0.15)/0.7); gd.style.opacity=q; gd.style.transform=`translateY(${(1-q)*60}px) scale(${1.06-0.06*q})`; gd.style.transformOrigin='0 100%';});
+  // itens
+  items.forEach((list,si)=>{const base=T[si]+(si===0?0.55:PAN+0.15);
+    list.forEach(({el,k,kids})=>{const st=base+k*0.22, q=ease((t-st)/0.55);
+      el.style.opacity=si>i?0:q; el.style.translate=`0 ${(1-q)*40}px`;
+      kids.forEach((kd,j)=>{const qq=ease((t-st-0.15-j*0.16)/0.45); kd.style.opacity=si>i?0:qq; kd.style.translate=`0 ${(1-qq)*26}px`;});
+      el.querySelectorAll?.('.hand path').forEach(pth=>{pth.style.strokeDashoffset=1-ease((t-st-0.45)/0.6);});
+      if(el.matches('.harrow')) el.querySelectorAll('path').forEach(pth=>{pth.style.strokeDashoffset=1-ease((t-st-0.1)/0.5);});
+    });});
+  // cronômetro conta até 4H00
+  if(digits){const q=Math.max(0,Math.min(1,(t-T[3]-PAN-0.1)/1.6)), mins=Math.round(q*240);
+    digits.textContent=Math.floor(mins/60)+'H'+String(mins%60).padStart(2,'0');}
+};
+window.TOTAL=TOTAL; document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>
