@@ -1,6 +1,6 @@
 # Reels r10 · O colega com 500 alunos (HeyGen via API, ~40s, 9:16)
 
-Status: **roteiro aguardando aprovação do Fabricio**. Calendário proposto: 21/12, 9h.
+Status (11/12): aprovado. Gerado pela API (vídeo aaf5952c05fc12b70a7c6dbc54eceb3f). **Agendado no ViralOS**: mentoria 21/12 9h00 teste + 9h15 normal; perfil novo 21/12 (espelho) 10h30/10h45. Trilha + capa (`r10-colega-500/capa.jpg`) + rótulo de IA.
 
 ## Configuração (a do r05 em diante)
 - Look "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57` · Avatar 6 Pro · 9:16 · 1080p

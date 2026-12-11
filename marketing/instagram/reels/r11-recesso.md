@@ -1,6 +1,6 @@
 # Reels r11 · Recesso de fim de ano: e o seu aluno? (HeyGen via API, ~40s, 9:16)
 
-Status: **roteiro aguardando aprovação do Fabricio**. Calendário proposto: 23/12, 9h.
+Status (11/12): aprovado. Gerado pela API (vídeo cef5013dd377da503ddf0508eb42ae33). **Agendado no ViralOS**: mentoria 23/12 9h00 teste + 9h15 normal; perfil novo 23/12 (espelho) 10h30/10h45. Trilha + capa (`r11-recesso/capa.jpg`) + rótulo de IA.
 
 ## Configuração (a do r05 em diante)
 - Look "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57` · Avatar 6 Pro · 9:16 · 1080p

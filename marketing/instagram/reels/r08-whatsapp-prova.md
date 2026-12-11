@@ -1,6 +1,6 @@
 # Reels r08 · O melhor conteúdo tá parado no seu WhatsApp (HeyGen via API, ~40s, 9:16)
 
-Status: **aguardando aprovação do Fabricio** (roteiro e legenda). Calendário proposto: 17/12, 9h.
+Status (11/12): aprovado. Gerado pela API (vídeo 6aa860bd7f4e4deba258ed2c3414b66d). **Agendado no ViralOS**: mentoria 17/12 9h00 teste + 9h15 normal; perfil novo 26/12 10h30/10h45. Trilha + capa (`r08-whatsapp-prova/capa.jpg`) + rótulo de IA.
 Tema: prova social com depoimento de aluno (com autorização), diferente dos carrosséis da semana
 (call de avaliação, delegar, jornada, indicadores, rotina do dono).
 

@@ -1,6 +1,6 @@
 # Reels r12 · 2027: os números pra decidir antes de janeiro (HeyGen via API, ~40s, 9:16)
 
-Status: **roteiro aguardando aprovação do Fabricio**. Calendário proposto: 29/12, 9h.
+Status (11/12): aprovado. Gerado pela API (vídeo 437552a9451688c719023a800632cfc6). **Agendado no ViralOS**: mentoria 29/12 9h00 teste + 9h15 normal; perfil novo 29/12 (espelho) 10h30/10h45. Trilha + capa (`r12-numeros-2027/capa.jpg`) + rótulo de IA.
 
 ## Configuração (a do r05 em diante)
 - Look "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57` · Avatar 6 Pro · 9:16 · 1080p

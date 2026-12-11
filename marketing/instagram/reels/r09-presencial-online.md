@@ -1,6 +1,6 @@
 # Reels r09 · Presencial x online: quando mudar o peso da agenda (HeyGen via API, ~40s, 9:16)
 
-Status: **roteiro aguardando aprovação do Fabricio**. Calendário proposto: 19/12, 9h.
+Status (11/12): aprovado. Gerado pela API (vídeo 7f5b54a9e0142ab92eda5cadae3cc55e). **Agendado no ViralOS**: mentoria 19/12 9h00 teste + 9h15 normal; perfil novo 19/12 (espelho) 10h30/10h45. Trilha + capa (`r09-presencial-online/capa.jpg`) + rótulo de IA.
 
 ## Configuração (a do r05 em diante)
 - Look "Eu" (camisa preta) `b79fd0826aa14c748ccca1b6a5b2ac57` · Avatar 6 Pro · 9:16 · 1080p
