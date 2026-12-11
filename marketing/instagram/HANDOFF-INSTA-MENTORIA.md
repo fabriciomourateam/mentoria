@@ -147,4 +147,7 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
 - **ViralOS agora agenda reels** (04/12, commit 626f7c9 no vira-los, autorizado pelo Fabricio): `POST /api/ig-accounts/mentoria/schedule`
   com `{ video: base64 mp4, cover?: base64 jpg, thumbOffset?: ms, caption, scheduledFor }` → publica como REELS (share_to_feed).
   Música em alta só pelo app; pela API vai trilha instrumental mixada no arquivo. Agendados: r06 em 11/12 9h e r07 em 15/12 9h (ambos com trilha e capa).
+- **Rótulo de IA** (11/12, vira-los e49df86): `aiGenerated: true` no /schedule de reels manda `is_ai_generated` (v26.0) → rótulo
+  "Info de IA". Num pendente: `PATCH /api/ig-accounts/schedules/:id {"aiGenerated": true}`. Se a Meta recusar, publica sem e
+  grava `aiLabel` no agendamento. Ainda não testado em produção. Reels com avatar devem ir marcados; animados não.
 

@@ -160,8 +160,9 @@ ffmpeg -y -i reel.mp4 -stream_loop -1 -i trilha.wav -filter_complex \
 **Pelo ViralOS (automático, mentoria):** rota da conta extra `mentoria`:
 ```
 POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule
-{ "video": "<mp4 em base64>", "cover": "<jpg em base64>", "caption": "...", "scheduledFor": "2026-12-15T09:00:00-03:00" }
+{ "video": "<mp4 em base64>", "cover": "<jpg em base64>", "caption": "...", "scheduledFor": "2026-12-15T09:00:00-03:00", "aiGenerated": true }
 ```
+- `aiGenerated: true` liga o rótulo oficial "Info de IA" (campo `is_ai_generated` da Meta). Pelo app: configurações avançadas → rótulo de IA.
 - Resposta traz `id`, `videoUrl`, `coverUrl` (conferir que os dois abrem com HTTP 200).
 - Publica no horário pelo agendador interno / `POST /api/ig-accounts/run-due`. Conferir depois em `GET /api/ig-accounts/schedules` (`done` + `mediaId`).
 - **Para a consultoria (@fabriciomourateam):** essa rota `ig-accounts/mentoria` é SÓ da mentoria. A consultoria usa a conexão
