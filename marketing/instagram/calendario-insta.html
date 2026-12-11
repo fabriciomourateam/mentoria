@@ -50,7 +50,7 @@ summary{cursor:pointer;font-weight:700}
 
 <div class="band">
   <h1>Calendário <span>@fabriciomoura.mentoria</span></h1>
-  <p class="sub">Tudo o que vai ao ar: 9h reels com avatar (3 por semana), 12h reels animado de carrossel (7+ dias depois do carrossel), 19h carrossel. Nada vai ao ar sem a sua aprovação.</p>
+  <p class="sub">Tudo o que vai ao ar: 9h reels com avatar (3 por semana), 12h reels animado de carrossel (7+ dias depois do carrossel), 19h carrossel. Todo reels sai 2 vezes: primeiro em modo teste (só pra não seguidores, gancho diferente) e 15 min depois o post normal no perfil. Nada vai ao ar sem a sua aprovação.</p>
   <div class="legend" id="legend"></div>
   <div class="strip" id="strip"></div>
   <div class="days" id="days"></div>
@@ -60,8 +60,8 @@ summary{cursor:pointer;font-weight:700}
 
 <script>
 {
-const UPDATED = "10/12/2026, 00h";
-const TODAY = "2026-12-10";
+const UPDATED = "10/12/2026, 22h30";
+const TODAY = "2026-12-11";
 const ST = {pub:["Publicado","s-pub"], ag:["Agendado","s-ag"], pr:["Pronto, aguarda aprovação/fila","s-pr"], pl:["Planejado","s-pl"], fa:["Falhou","s-fa"], prod:["Em produção","s-pr"]};
 const COL = {pub:"var(--ok)", ag:"var(--or)", pr:"var(--wait)", prod:"var(--wait)", pl:"var(--plan)", fa:"var(--bad)"};
 // [data, hora, formato, título, detalhe, status]
@@ -86,17 +86,17 @@ const P = [
 ["2026-12-07", "12h", "Reels animado", "Agenda cheia (c03 refeito)", "falhou: a Meta não terminou de processar o vídeo · reenviado p/ 10/12", "fa"],
 ["2026-12-07", "19h", "Carrossel", "#4 Mês 2 (Plano mensal)", "publicado", "pub"],
 ["2026-12-09", "9h", "Reels avatar", "r05 Mil curtidas, zero aluno novo", "agendado pelo Fabricio no app", "ag"],
-["2026-12-10", "12h", "Reels animado", "Agenda cheia (c03 refeito)", "reenviado com trilha de áudio muda", "ag"],
-["2026-12-10", "19h", "Carrossel", "#5 Pede (Indicação)", "A conta que ninguém faz · modelo leve", "ag"],
-["2026-12-11", "9h", "Reels avatar", "r06 Aos 30 anos, no topo da carreira (bastidor)", "agendado no ViralOS (primeiro reels automático) · com trilha instrumental, pra comparar com os de música em alta", "ag"],
-["2026-12-11", "12h", "Reels animado", "Refém do WhatsApp (#2)", "", "ag"],
+["2026-12-10", "12h", "Reels animado", "Agenda cheia (c03 refeito)", "publicado (com trilha de áudio muda)", "pub"],
+["2026-12-10", "19h", "Carrossel", "#5 Pede (Indicação)", "publicado", "pub"],
+["2026-12-11", "9h", "Reels avatar", "r06 Aos 30 anos, no topo da carreira (bastidor)", "teste 9h00 (gancho: Esperar 24 anos pra aposentar?) + normal 9h15", "ag"],
+["2026-12-11", "12h", "Reels animado", "Refém do WhatsApp (#2)", "teste 12h00 (gancho: Quanto do seu dia vai pro WhatsApp?) + normal 12h15", "ag"],
 ["2026-12-11", "19h", "Carrossel", "#6 Pró-labore: o seu dinheiro e o da empresa", "finanças", "pl"],
 ["2026-12-12", "12h", "Reels animado", "Estrutura (c01 refeito)", "", "pl"],
 ["2026-12-12", "19h", "Carrossel", "#7 Call de avaliação em 5 passos", "conversão", "pl"],
 ["2026-12-13", "9h", "Reels avatar", "r04 Entrega em PDF: o aluno não enxerga o que paga", "agendado pelo Fabricio no app", "ag"],
-["2026-12-13", "12h", "Reels animado", "Bagunça / check-in (#3)", "7 dias depois do carrossel (saiu 06/12)", "pr"],
+["2026-12-13", "12h", "Reels animado", "Bagunça / check-in (#3)", "teste 12h00 (gancho: 30 min?) + normal 12h15", "ag"],
 ["2026-12-13", "19h", "Carrossel", "#8 O que delegar primeiro", "operação", "pl"],
-["2026-12-14", "12h", "Reels animado", "Mês 2 / plano mensal (#4)", "7 dias depois do carrossel (saiu 07/12)", "pr"],
+["2026-12-14", "12h", "Reels animado", "Mês 2 / plano mensal (#4)", "teste 12h00 (gancho: 15 ficam) + normal 12h15", "ag"],
 ["2026-12-14", "19h", "Carrossel", "#9 Jornada do aluno: onde ele desiste", "retenção", "pl"],
 ["2026-12-15", "9h", "Reels avatar", "r07 Janeiro tá chegando: 3 coisas pra deixar prontas", "agendado no ViralOS · com trilha instrumental", "ag"],
 ["2026-12-15", "12h", "Reels animado", "Quem vende hora (c02 refeito)", "", "pl"],

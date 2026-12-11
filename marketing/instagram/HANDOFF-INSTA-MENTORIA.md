@@ -93,6 +93,18 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
   "Agenda cheia" agendado 07/12 12h (043dcdbf). Reels vão sem música (API não escolhe trilha).
 - Calendário é editado também pelo chat de reels HeyGen (slot 9h, reels avatar): sempre ler a versão publicada antes de republicar.
 
+## 3h. Reels em modo teste (decisão de 10/12)
+- **Todo reels sai 2 vezes**: no horário cheio em **modo teste** (trial, só não seguidores, graduação MANUAL = nunca vai
+  pro perfil sozinho) com **gancho diferente**, e **15 min depois** o post normal no perfil. Nada novo no HeyGen (custo):
+  a variante troca só a capa/abertura. Animados: `VARIANT=variantes/<pasta>.json REEL_MOD=<mod> python3 reel_hora.py` e
+  `REEL_NAME=reel-teste node render-reel.cjs <pasta>`. Avatar: overlay de gancho nos 3 primeiros s (ffmpeg) no MP4 do HeyGen.
+- ViralOS (repo fabriciomourateam/vira-los, commit 88d911b, autorizado pelo Fabricio): POST /schedule aceita
+  `trial:true` + `trialGraduation` (MANUAL|SS_PERFORMANCE) → manda `trial_params` pra Meta. Ainda não testado em produção
+  (primeiro uso: 11/12 9h).
+- Vigias: `trig_01FbgaASdKx3eUws2VDvRX7e` (9h03/12h03/19h03) e `trig_01EFmPBpbDhL9NJZxzUce4Bm` (9h18/12h18/19h18).
+- Todo reels tem trilha de áudio (muda nos animados), senão a Meta pode travar o processamento.
+- Ações externas (agendar/cancelar no ViralOS, criar tarefa) precisam de autorização escrita do Fabricio na conversa.
+
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
 - Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
