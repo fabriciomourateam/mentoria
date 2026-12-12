@@ -104,7 +104,7 @@ def slides():
         '<div class="a B" style="left:80px;top:380px;width:390px;font-size:38px">Quem fala, se convence. <b>Sua parte é perguntar.</b></div>'
         '<div class="a obj ficha" style="left:490px;top:300px;width:550px"><div class="h">Diagnóstico</div>'
         '<div class="q">O que você já tentou?<small>3 dietas, 2 personal</small></div>'
-        '<div class="q">O que travou?<small>' + circ("constância", 10.8) + '</small></div>'
+        '<div class="q">O que travou?<small>' + circ("constância&nbsp;", 10.8) + '</small></div>'
         '<div class="q">Onde quer estar em 3 meses?<small>−8 kg, roupa de volta</small></div></div>'
         '<div class="a hw" style="left:100px;top:1000px;width:420px;font-size:60px;transform:rotate(-4deg)">a resposta dele<br>vira a sua oferta.</div>'
         + arrow(340, 1140, 200, 90)))
