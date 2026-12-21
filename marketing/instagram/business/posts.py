@@ -181,4 +181,77 @@ Na quinta eu falei que faturamento é só o placar. A placa também é. O jogo f
     {"k":"stmt","lab":"Por que eu conto isso","H":"É isso que [[eu ensino.]]","B":"Na mentoria eu passo esse caminho pra treinador e nutricionista que já atende e quer escalar. **No seu negócio, com os seus números.**"},
     {"k":"final","H":"Quer montar [[a sua?]]","B":FINAL_B},
   ]},
+"c18-preco": {
+  "caption": """Seu aluno paga R$ 150 e você atende como se fosse R$ 1.500?
+
+Preço baixo não atrai o aluno certo. Atrai quem compara só o valor e some no primeiro obstáculo. E ainda te deixa sem tempo pra entregar bem.
+
+Antes de mexer no preço, olha 3 coisas:
+1. O que o aluno recebe de verdade: plano, acompanhamento, ajustes, suporte.
+2. Quanto do seu tempo cada aluno consome por mês.
+3. O resultado que ele leva. É isso que ele paga, não as horas.
+
+Cobrar pelo valor da entrega é montar uma entrega que justifique o preço, e saber explicar isso na hora da venda.
+
+Quanto vale, pro seu aluno, o resultado que você entrega hoje?"""+CTA,
+  "slides": [
+    {"k":"cover","kicker":"Seu aluno paga pouco e você","big":"entrega muito?","bs":232,"sub":"Preço baixo não atrai [[o aluno certo.]]","lab":"Preço"},
+    {"k":"stmt","H":"Preço baixo [[não protege.]]","B":"Atrai quem compara só o valor e some no primeiro obstáculo. **E ainda te deixa sem tempo pra entregar bem.**"},
+    {"k":"stmt","H":"Antes de mexer no preço, [[olha 3 coisas.]]","hs":150,"items":["O que o aluno recebe de verdade.","Quanto do seu tempo ele consome.","O resultado que ele leva."]},
+    {"k":"red","lab":"Exemplo ilustrativo","H":"R$ 150 × 40 alunos","nw":1,"hs":132,"big":"= R$ 6.000.","bigs":170,"B":"Com 40 alunos pra acompanhar. **Com R$ 300, 20 alunos faturam o mesmo e você tem o dobro de tempo por aluno.**"},
+    {"k":"stmt","lab":"O que ele paga","H":"Ele não paga [[a sua hora.]]","B":"Paga o resultado que leva pra casa. **Se a entrega muda a vida dele, o preço fala disso.**"},
+    {"k":"dark","H":"Preço sobe quando a entrega [[também sobe.]]","B":"Mais acompanhamento, mais ajuste, mais clareza no processo. **Aí você explica o valor sem pedir desculpa.**"},
+    {"k":"stmt","lab":"Faz agora","H":"Quanto vale o resultado [[que você entrega?]]","B":"Escreve em uma frase o que o aluno ganha no fim do plano. **Se você não consegue, o preço baixo é só sintoma.**"},
+    {"k":"final","H":"Salva pra rever [[o seu preço.]]","B":FINAL_B},
+  ]},
+"c19-lista-espera": {
+  "caption": """Agenda cheia não é motivo pra recusar aluno.
+
+Quando você diz "não tenho vaga" e para por aí, o interessado esfria e vai pro concorrente. Ou desiste de vez.
+
+Uma lista de espera resolve três coisas:
+1. Você não perde o contato de quem queria entrar.
+2. Quando abre vaga, você já tem a venda quase fechada.
+3. A fila mostra pro mercado que sua consultoria tem demanda.
+
+Como montar:
+- Peça nome e WhatsApp e avise quando abre vaga.
+- Diga o prazo provável (ex.: próximo ciclo).
+- Mantenha contato com conteúdo útil enquanto espera.
+
+Quantas pessoas você já deixou escapar por falta de vaga?"""+CTA,
+  "slides": [
+    {"k":"cover","photo":"palco.jpg","kicker":"Agenda cheia não é","big":"dizer não.","bs":260,"sub":"Quem recebe um não [[some.]] Quem entra na fila volta.","lab":"Lista de espera"},
+    {"k":"stmt","H":"\"Não tenho vaga\" e [[acabou?]]","B":"O interessado esfria e vai procurar outro. **Você acabou de perder uma venda que estava pronta.**"},
+    {"k":"stmt","H":"Lista de espera [[resolve 3 coisas.]]","hs":150,"items":["Você guarda o contato de quem queria entrar.","Quando abre vaga, a venda já está quase fechada.","A fila mostra que existe demanda."]},
+    {"k":"red","lab":"Exemplo ilustrativo","H":"10 por mês na fila","nw":1,"hs":132,"big":"= 3 a 5 alunos.","bigs":150,"B":"Se só uma parte converte quando abre vaga, **você já começa o ciclo com aluno entrando, sem gastar com captação.**"},
+    {"k":"stmt","lab":"Como montar","H":"Nome, WhatsApp [[e prazo.]]","B":"Peça os dois contatos e diga **quando deve abrir a próxima vaga.** Prazo claro faz a pessoa esperar."},
+    {"k":"dark","H":"Quem espera [[precisa de contato.]]","B":"Manda um conteúdo útil de vez em quando. **Quando abrir a vaga, ele já confia em você.**"},
+    {"k":"stmt","lab":"Faz agora","H":"Quantos você [[já deixou escapar?]]","B":"Conta os últimos pedidos de vaga que você recusou. **Cada um poderia estar numa lista.**"},
+    {"k":"final","H":"Salva e monta [[a sua fila.]]","B":FINAL_B},
+  ]},
+"c20-prova": {
+  "caption": """Seu aluno emagreceu e você não tem prova nenhuma?
+
+Resultado sem registro vira só memória. E memória não vende pra quem ainda não te conhece.
+
+Como juntar prova sem esforço:
+1. Foto e medidas no dia 1, assim a evolução existe desde o início.
+2. Check-in a cada mês com os mesmos dados, no mesmo padrão.
+3. Pede o depoimento no auge do resultado, quando o aluno está feliz.
+4. Pede autorização antes de publicar qualquer coisa.
+
+Registrar é rotina. Prova é consequência.
+
+Quantos alunos seus já têm antes e depois organizado?"""+CTA,
+  "slides": [
+    {"k":"cover","photo":"retrato.jpg","kicker":"O resultado existe e você","big":"não registrou.","bs":210,"sub":"Memória não vende. [[Prova vende.]]","lab":"Prova de resultado"},
+    {"k":"stmt","H":"Resultado sem registro [[vira memória.]]","B":"E memória não convence quem ainda não te conhece. **Quem não vê prova, não compra.**"},
+    {"k":"stmt","H":"Como juntar prova [[sem sofrer.]]","hs":150,"items":["Foto e medidas no dia 1.","Check-in mensal, sempre no mesmo padrão.","Depoimento pedido no auge do resultado.","Autorização antes de publicar."]},
+    {"k":"red","lab":"Exemplo ilustrativo","H":"30 alunos ativos","nw":1,"hs":132,"big":"= 30 histórias.","bigs":150,"B":"Registradas desde o dia 1. **Cada mês que passa sem registro é uma prova que você deixa de ter.**"},
+    {"k":"stmt","lab":"Quando pedir","H":"Peça no auge, [[não no fim.]]","B":"Quando ele bate a meta e está feliz, **o depoimento sai natural.** Esperar o plano acabar é arriscar o silêncio."},
+    {"k":"dark","H":"Registrar é rotina. [[Prova é consequência.]]","B":"Não precisa de estúdio. **Precisa de um padrão que se repete todo mês.**"},
+    {"k":"stmt","lab":"Faz agora","H":"Quantos têm [[antes e depois?]]","B":"Abre a pasta dos seus alunos ativos e conta. **Esse número mostra o tamanho da sua prova hoje.**"},
+    {"k":"final","H":"Salva pra montar [[a sua prova.]]","B":FINAL_B},
+  ]},
 }
