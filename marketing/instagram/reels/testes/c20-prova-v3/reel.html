@@ -1,0 +1,90 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Inter,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--ink);background:var(--bg)}
+.claro{--bg:#F7F2EB;--ink:#17110c;--mut:rgba(23,17,12,.6);--ac:#F2581F;--card:#fff;--cardink:#17110c}
+.creme{--bg:#EFE7DE;--ink:#17110c;--mut:rgba(23,17,12,.6);--ac:#E8511A;--card:#fff;--cardink:#17110c}
+.escuro{--bg:#111113;--ink:#F4EFE8;--mut:rgba(244,239,232,.62);--ac:#FF8A2A;--card:rgba(255,255,255,.07);--cardink:#F4EFE8}
+.notas{--bg:#17110c;--ink:#F6EEE6;--mut:rgba(246,238,230,.62);--ac:#FFB050;--card:#FFFEFB;--cardink:#17110c}
+.laranja{--bg:#F46A1E;--ink:#140c06;--mut:rgba(20,12,6,.7);--ac:#fff;--card:#fff;--cardink:#140c06}
+.escuro #stage,.notas #stage{background:radial-gradient(90% 50% at 100% 100%,rgba(242,88,31,.32),transparent 60%),var(--bg)}
+.laranja #stage{background:linear-gradient(165deg,#FFA049 0%,#F46A1E 45%,#D9480F 100%)}
+.claro #stage,.creme #stage{background:radial-gradient(60% 30% at 92% 104%,rgba(255,150,60,.2),transparent 70%),var(--bg)}
+.sc{position:absolute;inset:0;padding:150px 80px 190px;opacity:0;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.H{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.06;letter-spacing:.005em}
+.r{color:var(--ac)}
+.laranja .r{color:#fff}
+.lab{font-family:"Space Mono",monospace;font-weight:700;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.laranja .lab{color:#140c06}
+.B{font-size:52px;line-height:1.28;font-weight:600;color:var(--mut)}
+.it{opacity:0}
+.brand{position:absolute;top:70px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:28px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);z-index:5}
+.bar{position:absolute;left:80px;right:80px;bottom:120px;height:8px;border-radius:4px;background:rgba(127,127,127,.25);z-index:5}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--ac)}
+.laranja .bar i{background:#140c06}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,42,.28),transparent 65%);z-index:0;pointer-events:none}
+.sc{z-index:2}
+.hook .H{font-size:128px}
+.hook.sm .H{font-size:104px}
+.word{display:inline-block;opacity:0}
+/* quiz */
+.opt{display:flex;align-items:center;gap:26px;background:var(--card);color:var(--cardink);border:2.5px solid rgba(127,127,127,.2);border-radius:26px;padding:26px 34px;font-family:Anton,sans-serif;font-size:76px;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.opt i{font-style:normal;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Space Mono",monospace;font-weight:700;font-size:34px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A);flex:none}
+/* num */
+.bignum{font-family:Anton,sans-serif;font-size:340px;line-height:1;color:var(--ac);letter-spacing:-.01em}
+/* chat */
+.phone{background:#EFE7DE;border-radius:38px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.phone .hd{background:#1F2C33;color:#E9EDEF;display:flex;align-items:center;gap:20px;padding:22px 30px;font-size:36px;font-weight:600}
+.phone .hd i{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#9fb3bd,#6d8591)}
+.phone .bd{padding:28px 26px;display:flex;flex-direction:column;gap:16px;min-height:520px}
+.bub{align-self:flex-start;background:#fff;color:#111;border-radius:0 22px 22px 22px;padding:20px 28px;font-size:44px;line-height:1.25;max-width:86%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub.m{align-self:flex-end;background:#D9FDD3;border-radius:22px 0 22px 22px}
+.dots{align-self:flex-start;background:#fff;border-radius:0 22px 22px 22px;padding:22px 30px;display:flex;gap:10px}
+.dots b{width:16px;height:16px;border-radius:50%;background:#9aa6ac}
+/* notes */
+.note{background:var(--card);color:var(--cardink);border-radius:36px;box-shadow:0 30px 70px rgba(0,0,0,.28);overflow:hidden}
+.note .tp{display:flex;justify-content:space-between;padding:28px 36px 6px;color:#E0A100;font-size:34px;font-weight:600}
+.note .tt{padding:10px 36px 14px;font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.note .li{display:flex;align-items:center;gap:26px;padding:22px 36px;font-size:44px;font-weight:600;border-top:1.5px solid #eee6dc}
+.note .li i{width:44px;height:44px;border-radius:50%;border:3px solid #cfc6bb;flex:none;position:relative}
+.note .li.ok i{background:#F2581F;border-color:#F2581F}
+.note .li.ok i::after{content:"";position:absolute;left:12px;top:5px;width:11px;height:20px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
+/* contas */
+.row{display:flex;align-items:baseline;gap:24px}
+.cnt{white-space:nowrap;font-family:Anton,sans-serif;font-size:260px;line-height:1;color:var(--ac)}
+.eq{font-family:Anton,sans-serif;font-size:96px;text-transform:uppercase;line-height:1.08}
+/* steps */
+.step{display:flex;align-items:center;gap:30px;background:var(--card);color:var(--cardink);border-radius:28px;padding:30px 36px;font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.12;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.step i{font-style:normal;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-weight:400;font-size:52px;color:#fff;background:linear-gradient(135deg,#F2581F,#FF9A3A);flex:none}
+/* cta */
+.cbox{background:linear-gradient(135deg,#F46A1E,#FF9A3A);border-radius:32px;padding:48px 52px;color:#fff;box-shadow:0 26px 60px rgba(242,88,31,.35)}
+.laranja .cbox{background:#140c06}
+.cbox .lab{color:rgba(255,255,255,.85)}
+.cbox .H{font-size:112px;line-height:1;margin-top:10px;white-space:nowrap}
+.me{width:200px;height:200px;border-radius:50%;background:url(../../../business/fotos/retrato.jpg) 43% 25%/240% auto;box-shadow:0 0 0 7px #fff,0 0 0 11px #FF9A3A;flex:none}
+</style></head><body class="laranja"><div id="stage"><div class="glow" style="left:-200px;top:300px"></div>
+<div class="brand"><span>Fabricio Moura · Mentoria</span><span>3/5</span></div>
+<div class="sc hook"><div class="it " data-d="0" data-a="left"><div class="lab">Prova de resultado</div></div><div class="it " data-d="0.1" data-a="pop"><div class="bignum cn" data-pre="" data-suf="" data-to="30" data-d=".2">0</div></div><div class="H" style="font-size:92px"><span class="it word" data-d="1.30" data-a="up">30</span> <span class="it word" data-d="1.39" data-a="up">alunos,</span> <span class="it word" data-d="1.48" data-a="up">30</span> <span class="it word" data-d="1.57" data-a="up">histórias.</span> <span class="it word" data-d="1.66" data-a="up">Você</span> <span class="it word" data-d="1.75" data-a="up">guardou</span> <span class="it word" data-d="1.84" data-a="up">quantas?</span></div></div><div class="sc"><div class="it " data-d="0" data-a="left"><div class=lab>A conversa de sempre</div></div><div class="H it" data-d="0.15" data-a="up" style="font-size:112px">Sem registro, <span class="r">sem venda.</span></div><div class="phone it" data-d="0.5" data-a="up"><div class="hd"><i></i><div>Contato</div></div><div class="bd"><div class="it " data-d="0.9" data-a="up"><div class="bub ">você tem resultado de alunos?</div></div><div class="it " data-d="1.6" data-a="up"><div class="bub m">tenho vários!</div></div><div class="it " data-d="2.3" data-a="up"><div class="bub ">pode me mandar?</div></div><div class="it " data-d="2.9999999999999996" data-a="up"><div class="bub m">vou achar e já te envio…</div></div></div></div><div class="it " data-d="3.6" data-a="up"><div class=B style=font-size:34px>exemplo ilustrativo</div></div></div><div class="sc"><div class="it " data-d="0" data-a="left"><div class=lab>A conta que ninguém faz</div></div><div class="row it" data-d="0.2" data-a="pop"><div class="cn cnt" data-pre="" data-suf="" data-to="30" data-d="0.4">0</div></div><div class="it " data-d="1.1" data-a="up"><div class=H style=font-size:70px>alunos ativos</div></div><div class="it " data-d="2.0" data-a="pop"><div class=eq>= 30 histórias, se você registrou.</div></div><div class="it " data-d="3.0" data-a="up"><div class=B>Cada mês sem registro é uma prova a menos.</div></div></div><div class="sc"><div class="it " data-d="0" data-a="left"><div class=lab>Faz agora</div></div><div class="H it" data-d="0.15" style="font-size:96px">Registra assim:</div><div style="display:flex;flex-direction:column;gap:26px"><div class="it " data-d="0.9" data-a="left"><div class="step"><i>1</i><span>Foto e medidas no dia 1</span></div></div><div class="it " data-d="1.7000000000000002" data-a="left"><div class="step"><i>2</i><span>Check-in no mesmo padrão todo mês</span></div></div><div class="it " data-d="2.5" data-a="left"><div class="step"><i>3</i><span>Depoimento pedido no auge do resultado</span></div></div></div></div><div class="sc"><div class="it " data-d="0.1" data-a="up"><div class=H style=font-size:104px;line-height:1.15>Quantos alunos têm antes e depois?</div></div><div class="it " data-d="0.9" data-a="pop"><div class=cbox><div class=lab>Quer aplicar isso no seu negócio?</div><div class=H>Comenta MENTORIA</div></div></div><div class="it " data-d="1.7" data-a="up"><div style=display:flex;align-items:center;gap:34px><div class=me></div><div class=B style=font-size:44px;color:var(--ink)>Eu te chamo no direct pra uma <b>avaliação gratuita</b> do seu cenário.</div></div></div></div><div class="bar"><i></i></div></div>
+<script>
+const TOTAL=22.4, SC=[[0, 5.0], [5.0, 9.8], [9.8, 14.4], [14.4, 18.8], [18.8, 22.4]];
+const E=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const B=x=>{x=Math.max(0,Math.min(1,x));const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const scs=[...document.querySelectorAll('.sc')];
+const bar=document.querySelector('.bar i'), glow=document.querySelector('.glow');
+window.setT=function(t){
+  scs.forEach((s,i)=>{const [a,b]=SC[i]; const inn=E((t-a)/.35), out=i<4?E((b-t)/.3):1;
+    const o=(t>=a&&t<b)?Math.min(inn,out):0; s.style.opacity=o; s.style.visibility=o>0?'visible':'hidden';
+    const p=Math.max(0,Math.min(1,(t-a)/(b-a))); s.style.transform=`scale(${1+0.025*p}) translateY(${(1-inn)*30}px)`;
+    s.querySelectorAll('.it').forEach(el=>{const d=parseFloat(el.dataset.d||0), q=B((t-a-d)/.55), q2=E((t-a-d)/.4), k=el.dataset.a||'up';
+      el.style.opacity=q2;
+      el.style.transform= k==='pop'?`scale(${0.7+0.3*q})`: k==='left'?`translateX(${(1-q)*-80}px)`: k==='right'?`translateX(${(1-q)*80}px)`:`translateY(${(1-q)*50}px)`;});
+    s.querySelectorAll('.cn').forEach(el=>{const d=parseFloat(el.dataset.d||0), q=E((t-a-d)/1.4), to=+el.dataset.to; el.textContent=el.dataset.pre+Math.round(to*q).toLocaleString('pt-BR')+el.dataset.suf;});
+    s.querySelectorAll('.dots').forEach(el=>{const d=parseFloat(el.dataset.d||0), dd=parseFloat(el.dataset.u||1);
+      const on=(t-a)>=d&&(t-a)<d+dd; el.style.display=on?'flex':'none'; [...el.children].forEach((c,k)=>c.style.opacity=.35+.65*Math.abs(Math.sin((t*5)-k*.8)));});
+  });
+  bar.style.width=(t/TOTAL*100)+'%'; glow.style.transform=`translate(${Math.sin(t*.5)*80}px,${Math.cos(t*.4)*90}px)`;
+};
+window.COVER_T=3.4; window.TOTAL=TOTAL; document.fonts.ready.then(()=>{setT(0);document.body.dataset.ready='1'});
+</script></body></html>
