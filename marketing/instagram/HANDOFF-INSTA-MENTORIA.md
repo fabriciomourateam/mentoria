@@ -71,7 +71,7 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
 - Vigia da fila: tarefa agendada `trig_01FbgaASdKx3eUws2VDvRX7e` (9h03, 12h03, 19h03 BRT, sessão nova, push):
   roda run-due, confere done+mediaId, avisa token caído e fila vazia. Não cria nem apaga agendamento.
 - 03/12: c09 aprovado e agendado (2e77a91c, 03/12 19h); antigo f3010785 cancelado. Reconexão da conta: link
-  https://vira-los.fly.dev/api/ig-accounts/connect?key=mentoria (conferir se connectedAt mudou em GET /api/ig-accounts).
+  `GET https://qhzifnyjyxdushxorzrk.supabase.co/functions/v1/mentoria-porta/connect?key=mentoria` devolve o link de login (vale 15 min; conferir se connectedAt mudou em `GET https://qhzifnyjyxdushxorzrk.supabase.co/functions/v1/mentoria-porta`).
 - 06/12: c10 (b6620ae3) e c11 (105195b6) falharam 04-05/12 com Meta 190 (token invalidado mesmo após reconexão de 03/12).
   Reagendados com as mesmas imagens/legenda: c10 = e29c0687 (06/12 19h), c11 = a99df248 (07/12 19h). Fabricio precisa reconectar.
 - ViralOS: agendamento de **reels (vídeo)** ainda não confirmado no /api/ig-accounts (só carrossel de imagens conhecido).
@@ -107,13 +107,16 @@ Leia inteiro antes de agir. Atualize este arquivo a cada marco (post publicado, 
 
 ## 4. Publicação (ViralOS — NÃO usar mLabs/Metricool para esta conta)
 
-- Agendar: `POST https://vira-los.fly.dev/api/ig-accounts/mentoria/schedule`
+- **Desde 25/12 a fila é pela porta do Supabase:** `https://qhzifnyjyxdushxorzrk.supabase.co/functions/v1/mentoria-porta`. Mesmas rotas de antes; onde este
+  documento diz `/api/ig-accounts/...`, use essa base. O acesso é automático nos chats do Fabricio (sem chave no pedido).
+  O endereço antigo do ViralOS não aceita mais chamada direta.
+- Agendar: `POST https://qhzifnyjyxdushxorzrk.supabase.co/functions/v1/mentoria-porta/mentoria/schedule`
   JSON `{ images: [base64 JPEG ×8], caption, scheduledFor: "2026-12-05T19:00:00-03:00" }`. Converter PNG→JPEG antes.
-- Publicar o que venceu: `POST https://vira-los.fly.dev/api/ig-accounts/run-due` (acorda a máquina Fly, publica,
-  ela dorme sozinha). Listar: `GET /api/ig-accounts/schedules`. Cancelar: `DELETE /api/ig-accounts/schedules/<id>`.
+  Deu erro ou demorou? Confira a fila antes de repetir, pra não duplicar.
+- Listar: `GET https://qhzifnyjyxdushxorzrk.supabase.co/functions/v1/mentoria-porta/schedules`. Cancelar: `DELETE https://qhzifnyjyxdushxorzrk.supabase.co/functions/v1/mentoria-porta/schedules/<id>`.
+- Publicar o que venceu: ninguém chama; o robô `mentoria-fila` publica as duas contas a cada 15 min (9h03 às 23h48 BRT).
 - **NUNCA usar `/api/instagram/*` nem `/api/platforms`** (são da conta principal).
-- Rotina: horário padrão **19h BRT**; agendar um lembrete (send_later) para 19h01 que roda run-due, confere
-  `status: done` + `mediaId` e avisa o Fabricio. Desde 25/11 o ViralOS repete sozinho quando a Meta dá erro 9007.
+- Rotina: horário padrão **19h BRT**. Falha na publicação vira aviso sozinha no mural do Gerente.
   Para trocar um post na fila: agenda o novo e depois DELETE no antigo (só se pending).
 
 ## 5. O que já foi publicado (série "estrutura de uma boa consultoria online")
