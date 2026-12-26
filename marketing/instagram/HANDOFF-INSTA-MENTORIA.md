@@ -161,6 +161,8 @@ bastidor/prova. Sugerir ritmo e calendário pro Fabricio aprovar.
 - Backlog agendado de 12/12 a 17/12 (10h30, 15h, 19h BRT) + r02/r03/r05/r04 (avatar, teste + normal, rótulo de IA, capa nova
   com texto em `rXX/capa.jpg` e trilha em `rXX/reel-trilha.mp4`) em 18, 20, 22 e 24/12 às 10h30/10h45 com `POST /api/ig-accounts/mentoria2/schedule-copy` (reaproveita os
   arquivos do agendamento original). Carrossel não tem modo teste na API: vai só normal.
+- **26/12 (ok do Fabricio): reel de TESTE não é mais copiado pra .mentor** (a Meta não libera teste nessa conta). Só os posts normais espelham.
+  Não agende teste na `mentoria2`.
 - **Espelho automático ligado** (vira-los ebcf131): `GET/PUT /api/ig-accounts/mirror` = `{from:'mentoria', to:'mentoria2', delayMin:90,
   startAt:'2026-12-18', hourMap:{9:'10:30',12:'15:00',19:'19:00'}}`. Todo agendamento NOVO na mentoria a partir de 18/12 ganha cópia
   em mentoria2 no horário mapeado (9h→10h30, 12h→15h, 19h→19h, mantendo os +15 min do normal; outros horários: +90 min),
